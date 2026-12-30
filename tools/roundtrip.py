@@ -47,10 +47,10 @@ class RoundTripper:
         s = s.strip().lower()
         if not s:
             raise ParseFail("empty noun phrase")
-        m = re.fullmatch(r"(?:the|a)\s+([a-z][a-z0-9_]*)", s)
+        m = re.fullmatch(r"(?:the|a)\s+([a-z][a-z0-9_-]*)", s)
         if m and m.group(1) in self.nouns:
             return ("atom", m.group(1))
-        m = re.fullmatch(rf"({NUMWORD_ALT}|\d+)\s+([a-z][a-z0-9_]*)", s)
+        m = re.fullmatch(rf"({NUMWORD_ALT}|\d+)\s+([a-z][a-z0-9_-]*)", s)
         if m:
             n = int(m.group(1)) if m.group(1).isdigit() else self.t["numword_to_int"][m.group(1)]
             cands = self.plural.get(m.group(2), [])
@@ -187,7 +187,7 @@ class RoundTripper:
                 return ("frame", fname, [left, right])
 
         # set: "Set <name> to <value>."  (connector-lowering may give "set ...")
-        m = re.fullmatch(r"[Ss]et ([A-Za-z_][A-Za-z0-9_]*) to (.+)\.", t)
+        m = re.fullmatch(r"[Ss]et ([A-Za-z_][A-Za-z0-9_-]*) to (.+)\.", t)
         if m:
             name = m.group(1).lower()
             value = self.parse_value(m.group(2))
@@ -208,7 +208,7 @@ class RoundTripper:
                         return ("frame", "quant", [("int", n), ("atom", root)])
 
             # have: "<subj> is <adj>."
-            m = re.fullmatch(r"(.+) is ([a-z][a-z0-9_]*)", s)
+            m = re.fullmatch(r"(.+) is ([a-z][a-z0-9_-]*)", s)
             if m and m.group(2) in self.adjs:
                 subj = self.parse_np(m.group(1))
                 if subj[0] == "atom" and self.v[subj[1]].type == "noun":

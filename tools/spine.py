@@ -121,7 +121,7 @@ def load_vocab(path=None):
 # tokenizer + dense parser
 # --------------------------------------------------------------------------
 
-TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|[0-9]+|[(),]|\S")
+TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_-]*|[0-9]+|[(),]|\S")
 
 
 def _tokenize(s):
@@ -161,7 +161,7 @@ def _parse_value(toks, state):
     if tok.isdigit():
         state["i"] += 1
         return ("int", int(tok))
-    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tok):
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", tok):
         # possibly a frame call
         if state["i"] + 1 < len(toks) and toks[state["i"] + 1] == "(":
             name = tok
@@ -197,7 +197,7 @@ def canonical(ast):
 # validation
 # --------------------------------------------------------------------------
 
-IDENT_RE = re.compile(r"^[a-z_][a-z0-9_]*$")
+IDENT_RE = re.compile(r"^[a-z_][a-z0-9_-]*$")
 
 
 def validate(ast, vocab, top=True):

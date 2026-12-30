@@ -56,6 +56,10 @@ Frames map onto the universal spine primitives:
 
 ## Morphology & numerals
 
+- Compound roots may carry interior hyphens (`collective-illusion`): the
+  hyphen is part of the root identifier in both dense notation and rendered
+  English (one token on each side, so round-trip stays unambiguous); leading
+  or trailing hyphens are not valid.
 - Verb conjugation: `-es` after s/x/z/ss/ch/sh; consonant+y → `-ies`; else
   `-s`. Irregulars: go→goes, be→is, have→has, do→does.
 - Noun plurals are stored explicitly in `vocab.tsv` (column `plural`);
