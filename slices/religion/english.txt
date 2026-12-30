@@ -68,5 +68,9 @@ religion-067	The commandment is the same as the hack.
 religion-068	The god is the same as the ruler.
 religion-069	The god correlates with the crowd.
 religion-070	The immature prefers the god over collective-illusion.
-religion-071	The mature prefers psychoanalysis over populist-religion.
+religion-071	The mature prefers psychoanalysis over demagogy.
 religion-072	The mature enjoys collective-illusion. At the same time, the immature enjoys collective-illusion.
+religion-073	From the immature, the god appears as the father. At the same time, from the mature, the god appears as collective-illusion.
+religion-074	From the crowd, demagogy appears as the truth.
+religion-075	Demagogy is not the same as psychoanalysis.
+religion-076	The immature is not the same as the mature.

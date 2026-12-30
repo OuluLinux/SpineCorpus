@@ -29,17 +29,28 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `cause` | source, result | source: leaf frame; result: noun atom | `<source>. This causes R.` |
 | `ban` | force, rule | both: noun atoms | `F pushes, but R blocks it.` |
 | `prefer` | a, b, c | all: noun atoms | `A prefers B over C.` |
+| `view` | from, a, b | all: noun atoms | `From F, A appears as B.` |
+| `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
 | `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
 | `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
 | `correlate` | a, b: paired factors | both: noun atoms | `The X correlates with the Y.` |
 | `same` | a, b: equivalent kinds | both: noun atoms | `The X is the same as the Y.` |
 
 The relation frames ride the same rails: `need`/`later`/`correlate`/`same` are
-binary over noun atoms like `ban`; `prefer` is ternary —
-`prefer(A,B,C)` renders *"A prefers B over C."* All five are full leaf
-citizens: legal `seq`/`par` members and legal `cause` sources. Their canonical
-English surfaces contain no frame keyword collisions with the older templates
-(verified against every committed `english.txt`).
+binary over noun atoms like `ban`; `prefer(A,B,C)` renders *"A prefers B over
+C."*; `view(from,a,b)` renders *"From F, A appears as B."* — perspective-
+relative predication tying a claim to a standpoint (an entity, a maturity
+stage), the anchor for statements that hold only relative to a position. All
+six are full leaf citizens: legal `seq`/`par` members and legal `cause`
+sources. Their canonical English surfaces contain no frame keyword collisions
+with the older templates (verified against every committed `english.txt`).
+
+`not(frame)` is the first logic frame: its operand must be a `do`, `have`, or
+`same` frame — never another `not`, so double negation cannot arise. Like the
+relation frames it is a leaf (legal `seq`/`par` member and `cause` source).
+Negating other frames would need one new template per frame shape; that
+generalization (along with questions, conjunctions, and arithmetic) is the
+roadmap beyond skeleton v0.
 
 Frames map onto the universal spine primitives:
 
@@ -53,7 +64,7 @@ Frames map onto the universal spine primitives:
 | quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises | chains & delays | citizens & thoughts | years & decades | stages & clauses | gods (three) | berries & stones | coffees & meals | witnesses | planets, stars & comets |
 | causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest | missing file→error | wage-need→anger | fabricate→illusion | unresolved name→error | blocked wish→guilt | cold snow→famine | salt→thirst | arrest→verdict | observation→evidence |
 | constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power | fuel limits | hunger vs rule | truth vs winner | imposition vs substitution | idol vs god; miracle vs rule | fisher vs ice, berry vs frost | sleep vs coffee | thief & crime vs right | moon vs sun; day vs clouds |
-| relation | `need`/`later`/`correlate`/`prefer` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present | need chains, cpp-after-meta | prefer chords of maturity | mushroom–rain coupling & season order | pain–symptom pairing & blood–heart ties | evidence–truth chains | orbit–gravity needs & dawn→dusk order |
+| relation | `need`/`later`/`correlate`/`prefer`/`view` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present | need chains, cpp-after-meta | prefer chords + perspective views | mushroom–rain coupling & season order | pain–symptom pairing & blood–heart ties | evidence–truth chains | orbit–gravity needs & dawn→dusk order |
 | parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter | — | other ↔ self | — | composition ↔ weaving, meta ↔ self | god ↔ father, analyst ↔ priest | frost ↔ ice | hunger ↔ wish, sauna ↔ church | judge ↔ priest, court ↔ temple, thief ↔ sin | star ↔ sun |
 
 ## Morphology & numerals

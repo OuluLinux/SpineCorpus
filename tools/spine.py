@@ -15,13 +15,18 @@ Frames (skeleton v0):
     cause(source, result)         causation / temporal depth
     ban(force, rule)              constraint / inhibition
 
-Relation frames (binary over noun atoms, like ban):
+Relation frames (args are noun atoms, like ban):
 
     need(a, b)                    a requires b
     later(a, b)                   a comes after b
     prefer(a, b, c)               a prefers b over c
     correlate(a, b)               a goes together with b
     same(a, b)                    a is equivalent to b
+    view(from, a, b)              a appears as b from standpoint 'from'
+
+Logic frames:
+
+    not(frame)                    negation; operand is a do/have/same frame
 
 Canonical dense form: no whitespace, e.g.  do(engineer,fix,server)
 The parser is whitespace-tolerant; canonical() always emits the compact form.
@@ -54,8 +59,8 @@ NUMWORDS = {
 
 IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
 
-LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause",
-               "need", "later", "correlate", "same", "prefer")
+LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause", "not",
+               "need", "later", "correlate", "same", "prefer", "view")
 COMPOUND_FRAMES = ("seq", "par")
 
 # frame name -> (min_args, max_args or None)
@@ -73,10 +78,15 @@ FRAME_ARITY = {
     "correlate": (2, 2),
     "same": (2, 2),
     "prefer": (3, 3),
+    "view": (3, 3),
+    "not": (1, 1),
 }
 
 # relation frames: all arguments are noun atoms (like ban)
-RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer")
+RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer", "view")
+
+# frames whose operand `not` may wrap
+NEGATABLE_FRAMES = ("do", "have", "same")
 
 
 class SpineError(Exception):
@@ -263,9 +273,9 @@ def _validate(node, vocab, top, trail):
             raise SpineError(f"quant/kind '{kindv[1]}' is uncountable at {where}")
     elif name == "cause":
         src, res = args
-        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban") + RELATION_FRAMES:
+        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban", "not") + RELATION_FRAMES:
             raise SpineError(
-                f"cause/source must be a leaf frame (do/have/set/quant/ban/"
+                f"cause/source must be a leaf frame (do/have/set/quant/ban/not/"
                 f"{'/'.join(RELATION_FRAMES)}) at {where}, got {_brief(src)}")
         _validate(src, vocab, False, trail + (name, "source"))
         if res[0] != "atom" or res[1] not in vocab or vocab[res[1]].type != "noun":
@@ -274,6 +284,13 @@ def _validate(node, vocab, top, trail):
         force, rule = args
         _require_noun(force, vocab, f"{where}/force")
         _require_noun(rule, vocab, f"{where}/rule")
+    elif name == "not":
+        inner = args[0]
+        if inner[0] != "frame" or inner[1] not in NEGATABLE_FRAMES:
+            raise SpineError(
+                f"not/operand must be a {'/'.join(NEGATABLE_FRAMES)} frame at {where}, "
+                f"got {_brief(inner)}")
+        _validate(inner, vocab, False, trail + (name,))
     elif name in RELATION_FRAMES:
         for idx, a in enumerate(args):
             _require_noun(a, vocab, f"{where}/arg{idx}")
@@ -406,6 +423,20 @@ class Renderer:
         if name == "prefer":
             return (f"{cap(self.np(args[0][1]))} prefers {self.np(args[1][1])} "
                     f"over {self.np(args[2][1])}.")
+        if name == "view":
+            return (f"From {self.np(args[0][1])}, {self.np(args[1][1])} "
+                    f"appears as {self.np(args[2][1])}.")
+        if name == "not":
+            inner = args[0]
+            iname, iargs = inner[1], inner[2]
+            if iname == "do":
+                agent, action, target = iargs
+                return f"{cap(self.np(agent[1]))} does not {action[1]} {self.np(target[1])}."
+            if iname == "have":
+                ent, prop = iargs
+                return f"{cap(self.np(ent[1]))} is not {prop[1]}."
+            a, b = iargs
+            return f"{cap(self.np(a[1]))} is not the same as {self.np(b[1])}."
         if name == "cause":
             src, res = args
             return self._render(src) + f" This causes {self.np(res[1])}."

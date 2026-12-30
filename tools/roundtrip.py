@@ -39,6 +39,7 @@ class RoundTripper:
         self.adjs = self.t["adjs"]
         self.conj = self.t["conj_to_verb"]
         self.plural = self.t["plural_to_noun"]
+        self.verbs = {r for r, e in vocab.items() if e.type == "verb"}
 
     # ------------------------------------------------------------------ NPs
 
@@ -182,6 +183,24 @@ class RoundTripper:
                     raise ParseFail(f"prefer args must be noun atoms: {t!r}")
             return ("frame", "prefer", [lhs, mid, rhs])
 
+        # view: "From <x>, <a> appears as <b>."  (ternary perspective relation)
+        m = re.fullmatch(r"[Ff]rom (.+?), (.+) appears as (.+)\.", t)
+        if m:
+            frm, lhs, rhs = (self.parse_np(g) for g in m.groups())
+            for node in (frm, lhs, rhs):
+                if node[0] != "atom" or self.v[node[1]].type != "noun":
+                    raise ParseFail(f"view args must be noun atoms: {t!r}")
+            return ("frame", "view", [frm, lhs, rhs])
+
+        # not(same(...)): "<a> is not the same as <b>."
+        m = re.fullmatch(r"(.+) is not the same as (.+)\.", t)
+        if m:
+            a, b = (self.parse_np(g) for g in m.groups())
+            for node in (a, b):
+                if node[0] != "atom" or self.v[node[1]].type != "noun":
+                    raise ParseFail(f"not/same args must be noun atoms: {t!r}")
+            return ("frame", "not", [("frame", "same", [a, b])])
+
         # relation frames: "<a> <phrase> <b>."
         for phrase, fname in (("needs", "need"), ("comes after", "later"),
                               ("correlates with", "correlate"),
@@ -216,12 +235,38 @@ class RoundTripper:
                         n = int(num_tok) if num_tok.isdigit() else self.t["numword_to_int"][num_tok]
                         return ("frame", "quant", [("int", n), ("atom", root)])
 
+            # not(have(...)): "<subj> is not <adj>."
+            m = re.fullmatch(r"(.+) is not ([a-z][a-z0-9_-]*)", s)
+            if m and m.group(2) in self.adjs:
+                subj = self.parse_np(m.group(1))
+                if subj[0] == "atom" and self.v[subj[1]].type == "noun":
+                    return ("frame", "not", [("frame", "have", [subj, ("atom", m.group(2))])])
+
             # have: "<subj> is <adj>."
             m = re.fullmatch(r"(.+) is ([a-z][a-z0-9_-]*)", s)
             if m and m.group(2) in self.adjs:
                 subj = self.parse_np(m.group(1))
                 if subj[0] == "atom" and self.v[subj[1]].type == "noun":
                     return ("frame", "have", [subj, ("atom", m.group(2))])
+
+            # not(do(...)): "<subj> does not <verb-base> <obj>."
+            for i in range(2, len(toks) - 2):
+                if toks[i].lower() == "not" and toks[i - 1].lower() == "does":
+                    verb = toks[i + 1].lower()
+                    if verb in self.verbs:
+                        subj_s = " ".join(toks[:i - 1])
+                        obj_s = " ".join(toks[i + 2:])
+                        try:
+                            subj = self.parse_np(subj_s)
+                            obj = self.parse_np(obj_s)
+                        except ParseFail:
+                            continue
+                        cand = ("frame", "not", [("frame", "do", [subj, ("atom", verb), obj])])
+                        try:
+                            spine.validate(cand, self.v)
+                            return cand
+                        except spine.SpineError:
+                            continue
 
             # do: "<subj> <verb-conj> <obj>."
             for i in range(1, len(toks) - 1):

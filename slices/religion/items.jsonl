@@ -68,5 +68,9 @@
 {"id": "religion-068", "domain": "religion", "dense": "same(god,ruler)", "fusion": ["politics"]}
 {"id": "religion-069", "domain": "religion", "dense": "correlate(god,crowd)", "fusion": ["politics"]}
 {"id": "religion-070", "domain": "religion", "dense": "prefer(immature,god,collective-illusion)", "fusion": ["psych"]}
-{"id": "religion-071", "domain": "religion", "dense": "prefer(mature,psychoanalysis,populist-religion)", "fusion": ["psych"]}
+{"id": "religion-071", "domain": "religion", "dense": "prefer(mature,psychoanalysis,demagogy)", "fusion": ["psych", "politics"]}
 {"id": "religion-072", "domain": "religion", "dense": "par(do(mature,enjoy,collective-illusion),do(immature,enjoy,collective-illusion))", "fusion": ["psych"]}
+{"id": "religion-073", "domain": "religion", "dense": "par(view(immature,god,father),view(mature,god,collective-illusion))", "fusion": ["psych"]}
+{"id": "religion-074", "domain": "religion", "dense": "view(crowd,demagogy,truth)", "fusion": ["politics", "times"]}
+{"id": "religion-075", "domain": "religion", "dense": "not(same(demagogy,psychoanalysis))", "fusion": ["politics"]}
+{"id": "religion-076", "domain": "religion", "dense": "not(same(immature,mature))", "fusion": ["psych"]}
