@@ -55,3 +55,15 @@ psych-054	The analyst recalls schooling.
 psych-055	Curiosity pushes, but the rule blocks it.
 psych-056	The memory pushes, but the mind blocks it.
 psych-057	The tension correlates with self.
+psych-058	A symptom needs the definition.
+psych-059	A symptom correlates with the substitution.
+psych-060	The dream is the same as the literal.
+psych-061	The analyst resolves a symptom.
+psych-062	The patient represses the name.
+psych-063	Imposition pushes, but the analyst blocks it.
+psych-064	First, the patient recalls the memory. Then, the memory is actual.
+psych-065	The memory is potential. At the same time, the memory is actual.
+psych-066	The patient avoids the name. This causes a symptom.
+psych-067	The analyst notices the reference.
+psych-068	The analyst expands a symptom.
+psych-069	The analyst notices the reference. At the same time, the patient represses the name.

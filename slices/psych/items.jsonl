@@ -55,3 +55,15 @@
 {"id": "psych-055", "domain": "psych", "dense": "ban(curiosity,rule)"}
 {"id": "psych-056", "domain": "psych", "dense": "ban(memory,mind)"}
 {"id": "psych-057", "domain": "psych", "dense": "correlate(tension,self)", "fusion": ["parallels"]}
+{"id": "psych-058", "domain": "psych", "dense": "need(symptom,definition)", "fusion": ["meta"]}
+{"id": "psych-059", "domain": "psych", "dense": "correlate(symptom,substitution)", "fusion": ["meta"]}
+{"id": "psych-060", "domain": "psych", "dense": "same(dream,literal)", "fusion": ["meta"]}
+{"id": "psych-061", "domain": "psych", "dense": "do(analyst,resolve,symptom)", "fusion": ["meta"]}
+{"id": "psych-062", "domain": "psych", "dense": "do(patient,repress,name)", "fusion": ["meta"]}
+{"id": "psych-063", "domain": "psych", "dense": "ban(imposition,analyst)", "fusion": ["meta"]}
+{"id": "psych-064", "domain": "psych", "dense": "seq(do(patient,recall,memory),have(memory,actual))", "fusion": ["meta"]}
+{"id": "psych-065", "domain": "psych", "dense": "par(have(memory,potential),have(memory,actual))", "fusion": ["meta"]}
+{"id": "psych-066", "domain": "psych", "dense": "cause(do(patient,avoid,name),symptom)", "fusion": ["meta"]}
+{"id": "psych-067", "domain": "psych", "dense": "do(analyst,notice,reference)", "fusion": ["meta"]}
+{"id": "psych-068", "domain": "psych", "dense": "do(analyst,expand,symptom)", "fusion": ["meta"]}
+{"id": "psych-069", "domain": "psych", "dense": "par(do(analyst,notice,reference),do(patient,repress,name))", "fusion": ["meta"]}
