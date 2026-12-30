@@ -320,10 +320,13 @@ def lower1(s):
 class Renderer:
     def __init__(self, vocab):
         self.v = vocab
+        self.proper = {r for r, e in vocab.items() if e.det == "proper"}
 
     def np(self, root):
         """Noun phrase without trailing period, mid-sentence casing."""
         e = self.v[root]
+        if e.det == "proper":
+            return cap(e.root)          # proper nouns stay capitalized
         return e.root if e.det == "none" else f"{e.det} {e.root}"
 
     def quant_phrase(self, n, kind):
@@ -332,6 +335,13 @@ class Renderer:
     def sentence(self, ast):
         """Render any frame as one or more sentences (canonical)."""
         return self._render(ast)
+
+    def _lower_first(self, s):
+        """lower1() but never strips a leading proper-noun capital."""
+        first = s.split(" ", 1)[0].rstrip(".,")
+        if first in self.proper:
+            return s
+        return lower1(s)
 
     def _value_phrase(self, node):
         k = node[0]
@@ -373,17 +383,17 @@ class Renderer:
             out = []
             for i, p in enumerate(parts):
                 if i == 0:
-                    out.append("First, " + lower1(p))
+                    out.append("First, " + self._lower_first(p))
                 elif i == n - 1 and n >= 3:
-                    out.append("Finally, " + lower1(p))
+                    out.append("Finally, " + self._lower_first(p))
                 else:
-                    out.append("Then, " + lower1(p))
+                    out.append("Then, " + self._lower_first(p))
             return " ".join(out)
         if name == "par":
             parts = [self._render(m) for m in args]
             out = [parts[0]]
             for p in parts[1:]:
-                out.append("At the same time, " + lower1(p))
+                out.append("At the same time, " + self._lower_first(p))
             return " ".join(out)
         raise SpineError(f"cannot render frame {name}")
 
@@ -431,7 +441,8 @@ def reverse_tables(vocab):
     }
 
 
-SLICES = ("math", "code", "music", "psych")
+SLICES = ("math", "code", "music", "psych",
+          "history", "cs", "sailing", "physics", "politics")
 
 
 def slice_dir(name):

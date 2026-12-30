@@ -1,0 +1,45 @@
+cs-001	The machine computes the byte.
+cs-002	The machine traverses the graph.
+cs-003	The algorithm prunes the tree.
+cs-004	The machine searches the node.
+cs-005	The machine merges the queue.
+cs-006	The machine recurses the tree.
+cs-007	The machine proves the theorem.
+cs-008	The pointer reads the file.
+cs-009	The program sorts the list.
+cs-010	The tree is finite.
+cs-011	The graph is discrete.
+cs-012	The stack is empty.
+cs-013	The proof is correct.
+cs-014	The pointer is empty.
+cs-015	The network is correct.
+cs-016	Set depth to four trees.
+cs-017	Set index to n.
+cs-018	Set limit to the sum.
+cs-019	Six bits.
+cs-020	Ten bytes.
+cs-021	Two graphs.
+cs-022	Five nodes.
+cs-023	Three trees.
+cs-024	The machine computes the byte. At the same time, the machine traverses the graph.
+cs-025	The algorithm prunes the tree. At the same time, the protocol encodes the bit.
+cs-026	The algorithm pushes, but the rule blocks it. At the same time, the machine pushes, but the limit blocks it.
+cs-027	The stack is empty. At the same time, the proof is correct.
+cs-028	First, the program reads the file. Then, the program sorts the list. Finally, the program prints the file.
+cs-029	First, the machine traverses the graph. Then, the algorithm prunes the tree. Finally, the machine computes the byte.
+cs-030	First, the queue is empty. Then, the machine merges the queue. Finally, the machine traverses the graph.
+cs-031	First, the protocol encodes the byte. Then, the pointer finds the node. Finally, the machine proves the theorem.
+cs-032	First, the tree is finite. Then, the machine searches the node. Finally, the algorithm prunes the tree.
+cs-033	First, the machine recurses the tree. Then, the machine repeats the motif. Finally, the machine computes the byte.
+cs-034	The algorithm prunes the tree. This causes the error.
+cs-035	The protocol encodes the byte. This causes the error.
+cs-036	The machine proves the theorem. This causes the proof.
+cs-037	The machine searches the node. This causes the link.
+cs-038	The tree is finite. This causes the limit.
+cs-039	The algorithm pushes, but the rule blocks it.
+cs-040	The machine pushes, but the limit blocks it.
+cs-041	The queue pushes, but the condition blocks it.
+cs-042	The machine counts the sum.
+cs-043	The machine plays the chord.
+cs-044	The algorithm measures the difference.
+cs-045	Set seed to x.

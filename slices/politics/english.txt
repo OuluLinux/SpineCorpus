@@ -1,0 +1,45 @@
+politics-001	The ruler governs the state.
+politics-002	The opposition opposes the ruler.
+politics-003	The crowd demands the freedom.
+politics-004	The ruler raises the tax.
+politics-005	The party steals the treasury.
+politics-006	The ruler breaks the promise.
+politics-007	The opposition blames the ruler.
+politics-008	The crowd resists the tax.
+politics-009	The ruler raises the price.
+politics-010	The ruler is corrupt.
+politics-011	The promise is false.
+politics-012	The wage is poor.
+politics-013	The price is expensive.
+politics-014	The law is weak.
+politics-015	The party is corrupt.
+politics-016	Set law to the freedom.
+politics-017	Set power to the opposition.
+politics-018	Set election to four years.
+politics-019	Five taxes.
+politics-020	Two elections.
+politics-021	Nine promises.
+politics-022	Three scandals.
+politics-023	Seven rallies.
+politics-024	The ruler raises the tax. At the same time, the ruler raises the price.
+politics-025	The opposition opposes the ruler. At the same time, the crowd demands the freedom.
+politics-026	The power pushes, but the law blocks it. At the same time, the ruler pushes, but the rule blocks it.
+politics-027	The wage is poor. At the same time, the price is expensive.
+politics-028	First, the ruler raises the tax. Then, the ruler breaks the promise. Finally, the voter notices the scandal.
+politics-029	First, the party steals the treasury. Then, the opposition blames the ruler. Finally, the opposition holds the rally.
+politics-030	First, the ruler raises the price. Then, the voter feels the anger. Finally, the crowd resists the tax.
+politics-031	First, the ruler governs the state. Then, the ruler raises the tax. Then, the opposition opposes the ruler. Finally, the crowd demands the freedom.
+politics-032	First, the ruler raises the tax. Then, the ruler breaks the promise. Then, the opposition opposes the ruler. Finally, the crowd demands the freedom.
+politics-033	First, the ruler governs the state. Then, the ruler cuts the wage. Then, the party repeats the promise. Finally, the opposition opposes the ruler.
+politics-034	The ruler raises the tax. This causes the protest.
+politics-035	The party steals the treasury. This causes the scandal.
+politics-036	The wage is poor. This causes the anger.
+politics-037	The ruler raises the tax. This causes the debt.
+politics-038	The crowd resists the tax. This causes the change.
+politics-039	The power pushes, but the law blocks it.
+politics-040	The power pushes, but the rule blocks it.
+politics-041	The tax pushes, but the law blocks it.
+politics-042	The voter counts the promise.
+politics-043	The opposition measures the power.
+politics-044	The ruler recalls the scandal.
+politics-045	The opposition finds the error.

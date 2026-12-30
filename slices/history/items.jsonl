@@ -1,0 +1,45 @@
+{"id": "history-001", "domain": "history", "dense": "do(pharaoh,build,tomb)"}
+{"id": "history-002", "domain": "history", "dense": "do(horde,raid,city)"}
+{"id": "history-003", "domain": "history", "dense": "do(army,cross,river)", "fusion": ["sailing"]}
+{"id": "history-004", "domain": "history", "dense": "do(horde,ride,horse)"}
+{"id": "history-005", "domain": "history", "dense": "do(tsar,burn,camp)"}
+{"id": "history-006", "domain": "history", "dense": "do(khan,pay,tribute)"}
+{"id": "history-007", "domain": "history", "dense": "do(khan,conquer,city)"}
+{"id": "history-008", "domain": "history", "dense": "do(army,flee,winter)"}
+{"id": "history-009", "domain": "history", "dense": "do(tsar,build,moscow)"}
+{"id": "history-010", "domain": "history", "dense": "do(horde,march,border)"}
+{"id": "history-011", "domain": "history", "dense": "have(tomb,ancient)"}
+{"id": "history-012", "domain": "history", "dense": "have(winter,cold)"}
+{"id": "history-013", "domain": "history", "dense": "have(steppe,wild)"}
+{"id": "history-014", "domain": "history", "dense": "have(city,rich)"}
+{"id": "history-015", "domain": "history", "dense": "have(east,cold)"}
+{"id": "history-016", "domain": "history", "dense": "have(moscow,rich)"}
+{"id": "history-017", "domain": "history", "dense": "set(tribute,quant(2,horse))"}
+{"id": "history-018", "domain": "history", "dense": "set(capital,moscow)"}
+{"id": "history-019", "domain": "history", "dense": "set(enemy,horde)"}
+{"id": "history-020", "domain": "history", "dense": "quant(3,horde)"}
+{"id": "history-021", "domain": "history", "dense": "quant(7,horse)"}
+{"id": "history-022", "domain": "history", "dense": "quant(12,camp)"}
+{"id": "history-023", "domain": "history", "dense": "quant(4,winter)"}
+{"id": "history-024", "domain": "history", "dense": "quant(2,tribute)"}
+{"id": "history-025", "domain": "history", "dense": "par(do(horde,raid,city),do(army,flee,winter))"}
+{"id": "history-026", "domain": "history", "dense": "par(do(pharaoh,build,tomb),do(tsar,build,moscow))"}
+{"id": "history-027", "domain": "history", "dense": "par(ban(horde,border),ban(horde,rule))"}
+{"id": "history-028", "domain": "history", "dense": "par(do(khan,pay,tribute),do(horde,ride,horse))"}
+{"id": "history-029", "domain": "history", "dense": "seq(do(horde,raid,city),do(army,cross,border),do(horde,flee,winter))"}
+{"id": "history-030", "domain": "history", "dense": "seq(do(pharaoh,build,tomb),do(khan,pay,tribute),do(tsar,build,moscow))"}
+{"id": "history-031", "domain": "history", "dense": "seq(have(winter,cold),do(army,flee,winter),do(horde,ride,horse))"}
+{"id": "history-032", "domain": "history", "dense": "seq(do(khan,conquer,city),do(horde,march,border),do(army,ride,horse))"}
+{"id": "history-033", "domain": "history", "dense": "seq(do(tsar,build,moscow),do(khan,pay,tribute),do(khan,flee,winter))"}
+{"id": "history-034", "domain": "history", "dense": "seq(do(horde,burn,camp),do(horde,flee,winter),do(army,cross,river))", "fusion": ["sailing"]}
+{"id": "history-035", "domain": "history", "dense": "seq(have(steppe,wild),do(horde,ride,horse),do(horde,march,border),do(army,flee,winter))"}
+{"id": "history-036", "domain": "history", "dense": "cause(do(horde,burn,camp),fire)"}
+{"id": "history-037", "domain": "history", "dense": "cause(do(horde,raid,city),event)"}
+{"id": "history-038", "domain": "history", "dense": "cause(have(winter,cold),famine)"}
+{"id": "history-039", "domain": "history", "dense": "cause(do(khan,conquer,city),tribute)"}
+{"id": "history-040", "domain": "history", "dense": "cause(do(pharaoh,build,tomb),memory)", "fusion": ["psych"]}
+{"id": "history-041", "domain": "history", "dense": "ban(horde,border)"}
+{"id": "history-042", "domain": "history", "dense": "ban(horde,law)", "fusion": ["politics"]}
+{"id": "history-043", "domain": "history", "dense": "do(army,play,drum)", "fusion": ["music"]}
+{"id": "history-044", "domain": "history", "dense": "do(khan,count,horse)", "fusion": ["math"]}
+{"id": "history-045", "domain": "history", "dense": "do(khan,trade,cargo)", "fusion": ["sailing"]}

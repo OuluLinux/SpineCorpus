@@ -31,16 +31,16 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 
 Frames map onto the universal spine primitives:
 
-| Primitive | Frame(s) | math | code | music | psych |
-|---|---|---|---|---|---|
-| process | `do` | operations | statements | playing | behaviors |
-| state | `have` | parity/size | flags | tempo/dynamics | moods |
-| reference | `set` | definitions | assignment | tuning/binding | association |
-| order | `seq` | derivations | execution | phrase motion | narrative arcs |
-| simultaneity | `par` | equation systems | concurrency | chords | co-affect |
-| quantity | `quant` | counts | sizes | beats/bars | episode counts |
-| causation | `cause` | — | error propagation | tension buildup | symptom formation |
-| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition |
+| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics |
+|---|---|---|---|---|---|---|---|---|---|---|
+| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting |
+| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness |
+| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms |
+| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations |
+| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures |
+| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises |
+| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest |
+| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power |
 
 ## Morphology & numerals
 
@@ -48,8 +48,11 @@ Frames map onto the universal spine primitives:
   `-s`. Irregulars: go→goes, be→is, have→has, do→does.
 - Noun plurals are stored explicitly in `vocab.tsv` (column `plural`);
   `--` marks uncountable (rejected by `quant`).
-- Articles come from the vocab `det` column (`the`/`a`/`none`); `none` nouns
-  render bare (identifiers).
+- Articles come from the vocab `det` column (`the`/`a`/`none`/`proper`);
+  `none` nouns render bare (identifiers). `proper` nouns (e.g. `moscow`)
+  render capitalized everywhere, carry no article, are never quantified, and
+  parse back case-insensitively; sequence/parallel connectors never strip a
+  leading proper-noun capital.
 - Numerals render as words for 0–20, digits above. Same rule both directions.
 
 ## Restrictions and why
@@ -81,6 +84,8 @@ once the round-tripper grows corresponding patterns.
 
 An item is fusion when it composes roots from another domain non-trivially
 (e.g., rhythm arithmetic = music×math, algorithmic repetition = music×code,
-symptom counting = psych×math). Fusion tags feed the glue matrix in
-`tools/stats.py`. Target: every slice→slice direction represented; current
-skeleton already covers all six pairs.
+symptom counting = psych×math, tax-hike→anger = politics×psych). Fusion tags
+feed the glue matrix in `tools/stats.py`. The original four slices cover all
+six mutual pairs; the five extension slices (history, cs, sailing, physics,
+politics) glue into the core and each other wherever content calls for it —
+direction coverage is a measurement, not a claim (run `tools/stats.py`).

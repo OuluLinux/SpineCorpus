@@ -26,13 +26,18 @@ def walk_roots(node, out):
     return out
 
 
-def collect(node, frames, roots):
+def collect(node, frames, roots, vocab=None):
     if node[0] == "atom":
         roots.append(node[1])
     elif node[0] == "frame":
         frames.append(node[1])
-        for a in node[2]:
-            collect(a, frames, roots)
+        for i, a in enumerate(node[2]):
+            # set-names may be bare identifiers (grammar-sanctioned), not vocab
+            # roots; skipping them keeps the OUT-OF-VOCAB report meaningful
+            if (vocab is not None and node[1] == "set" and i == 0
+                    and a[0] == "atom" and a[1] not in vocab):
+                continue
+            collect(a, frames, roots, vocab)
 
 
 def main():
@@ -59,7 +64,7 @@ def main():
                 print(f"  [INVALID] {item.get('id')}: {ex}")
                 continue
             f2, r2 = [], []
-            collect(ast, f2, r2)
+            collect(ast, f2, r2, vocab)
             frames.update(f2)
             roots.update(r2)
             all_used.update(r2)

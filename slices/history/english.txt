@@ -1,0 +1,45 @@
+history-001	The pharaoh builds the tomb.
+history-002	The horde raids the city.
+history-003	The army crosses the river.
+history-004	The horde rides the horse.
+history-005	The tsar burns the camp.
+history-006	The khan pays the tribute.
+history-007	The khan conquers the city.
+history-008	The army flees the winter.
+history-009	The tsar builds Moscow.
+history-010	The horde marches the border.
+history-011	The tomb is ancient.
+history-012	The winter is cold.
+history-013	The steppe is wild.
+history-014	The city is rich.
+history-015	The east is cold.
+history-016	Moscow is rich.
+history-017	Set tribute to two horses.
+history-018	Set capital to Moscow.
+history-019	Set enemy to the horde.
+history-020	Three hordes.
+history-021	Seven horses.
+history-022	Twelve camps.
+history-023	Four winters.
+history-024	Two tributes.
+history-025	The horde raids the city. At the same time, the army flees the winter.
+history-026	The pharaoh builds the tomb. At the same time, the tsar builds Moscow.
+history-027	The horde pushes, but the border blocks it. At the same time, the horde pushes, but the rule blocks it.
+history-028	The khan pays the tribute. At the same time, the horde rides the horse.
+history-029	First, the horde raids the city. Then, the army crosses the border. Finally, the horde flees the winter.
+history-030	First, the pharaoh builds the tomb. Then, the khan pays the tribute. Finally, the tsar builds Moscow.
+history-031	First, the winter is cold. Then, the army flees the winter. Finally, the horde rides the horse.
+history-032	First, the khan conquers the city. Then, the horde marches the border. Finally, the army rides the horse.
+history-033	First, the tsar builds Moscow. Then, the khan pays the tribute. Finally, the khan flees the winter.
+history-034	First, the horde burns the camp. Then, the horde flees the winter. Finally, the army crosses the river.
+history-035	First, the steppe is wild. Then, the horde rides the horse. Then, the horde marches the border. Finally, the army flees the winter.
+history-036	The horde burns the camp. This causes the fire.
+history-037	The horde raids the city. This causes the event.
+history-038	The winter is cold. This causes the famine.
+history-039	The khan conquers the city. This causes the tribute.
+history-040	The pharaoh builds the tomb. This causes the memory.
+history-041	The horde pushes, but the border blocks it.
+history-042	The horde pushes, but the law blocks it.
+history-043	The army plays the drum.
+history-044	The khan counts the horse.
+history-045	The khan trades the cargo.

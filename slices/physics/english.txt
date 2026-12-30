@@ -1,0 +1,45 @@
+physics-001	The detector detects the photon.
+physics-002	The nucleus binds the electron.
+physics-003	The nucleus emits the photon.
+physics-004	The positron scatters the electron.
+physics-005	The proton collides the neutron.
+physics-006	The nucleus absorbs the neutrino.
+physics-007	The particle decays the neutrino.
+physics-008	The detector detects the neutrino.
+physics-009	The beam scatters the atom.
+physics-010	The proton is positive.
+physics-011	The electron is negative.
+physics-012	The neutrino is neutral.
+physics-013	The nucleus is heavy.
+physics-014	The photon is light.
+physics-015	The atom is stable.
+physics-016	Set charge to positive.
+physics-017	Set mass to two protons.
+physics-018	Set field to neutral.
+physics-019	Four protons.
+physics-020	Six neutrons.
+physics-021	Two electrons.
+physics-022	Eight photons.
+physics-023	Three atoms.
+physics-024	The nucleus emits the photon. At the same time, the nucleus emits the neutrino.
+physics-025	The proton collides the neutron. At the same time, the positron scatters the electron.
+physics-026	The proton is positive. At the same time, the electron is negative.
+physics-027	The beam scatters the atom. At the same time, the nucleus absorbs the neutrino.
+physics-028	First, the particle decays the neutrino. Then, the nucleus absorbs the neutrino. Finally, the nucleus emits the photon.
+physics-029	First, the atom is stable. Then, the nucleus binds the electron. Finally, the atom emits the photon.
+physics-030	First, the beam scatters the atom. Then, the detector detects the photon. Finally, the particle decays the neutrino.
+physics-031	First, the positron scatters the electron. Then, the electron emits the photon. Finally, the detector detects the photon.
+physics-032	First, the photon is light. Then, the particle decays the photon. Finally, the detector detects the photon.
+physics-033	First, the nucleus is heavy. Then, the proton collides the neutron. Finally, the nucleus emits the neutrino.
+physics-034	The proton collides the neutron. This causes the energy.
+physics-035	The nucleus absorbs the neutrino. This causes the energy.
+physics-036	The electron is negative. This causes the charge.
+physics-037	The detector detects the photon. This causes the flash.
+physics-038	The beam scatters the atom. This causes the event.
+physics-039	The charge pushes, but the rule blocks it.
+physics-040	The energy pushes, but the rule blocks it.
+physics-041	The neutrino pushes, but the field blocks it.
+physics-042	The detector counts the particle.
+physics-043	The atom measures the mass.
+physics-044	The atom sounds the note.
+physics-045	The detector writes the file.

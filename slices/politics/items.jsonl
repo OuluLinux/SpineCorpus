@@ -1,0 +1,45 @@
+{"id": "politics-001", "domain": "politics", "dense": "do(ruler,govern,state)"}
+{"id": "politics-002", "domain": "politics", "dense": "do(opposition,oppose,ruler)"}
+{"id": "politics-003", "domain": "politics", "dense": "do(crowd,demand,freedom)"}
+{"id": "politics-004", "domain": "politics", "dense": "do(ruler,raise,tax)"}
+{"id": "politics-005", "domain": "politics", "dense": "do(party,steal,treasury)"}
+{"id": "politics-006", "domain": "politics", "dense": "do(ruler,break,promise)"}
+{"id": "politics-007", "domain": "politics", "dense": "do(opposition,blame,ruler)"}
+{"id": "politics-008", "domain": "politics", "dense": "do(crowd,resist,tax)"}
+{"id": "politics-009", "domain": "politics", "dense": "do(ruler,raise,price)"}
+{"id": "politics-010", "domain": "politics", "dense": "have(ruler,corrupt)"}
+{"id": "politics-011", "domain": "politics", "dense": "have(promise,false)"}
+{"id": "politics-012", "domain": "politics", "dense": "have(wage,poor)"}
+{"id": "politics-013", "domain": "politics", "dense": "have(price,expensive)"}
+{"id": "politics-014", "domain": "politics", "dense": "have(law,weak)"}
+{"id": "politics-015", "domain": "politics", "dense": "have(party,corrupt)"}
+{"id": "politics-016", "domain": "politics", "dense": "set(law,freedom)"}
+{"id": "politics-017", "domain": "politics", "dense": "set(power,opposition)"}
+{"id": "politics-018", "domain": "politics", "dense": "set(election,quant(4,year))"}
+{"id": "politics-019", "domain": "politics", "dense": "quant(5,tax)"}
+{"id": "politics-020", "domain": "politics", "dense": "quant(2,election)"}
+{"id": "politics-021", "domain": "politics", "dense": "quant(9,promise)"}
+{"id": "politics-022", "domain": "politics", "dense": "quant(3,scandal)"}
+{"id": "politics-023", "domain": "politics", "dense": "quant(7,rally)"}
+{"id": "politics-024", "domain": "politics", "dense": "par(do(ruler,raise,tax),do(ruler,raise,price))"}
+{"id": "politics-025", "domain": "politics", "dense": "par(do(opposition,oppose,ruler),do(crowd,demand,freedom))"}
+{"id": "politics-026", "domain": "politics", "dense": "par(ban(power,law),ban(ruler,rule))"}
+{"id": "politics-027", "domain": "politics", "dense": "par(have(wage,poor),have(price,expensive))"}
+{"id": "politics-028", "domain": "politics", "dense": "seq(do(ruler,raise,tax),do(ruler,break,promise),do(voter,notice,scandal))", "fusion": ["psych"]}
+{"id": "politics-029", "domain": "politics", "dense": "seq(do(party,steal,treasury),do(opposition,blame,ruler),do(opposition,hold,rally))", "fusion": ["music"]}
+{"id": "politics-030", "domain": "politics", "dense": "seq(do(ruler,raise,price),do(voter,feel,anger),do(crowd,resist,tax))", "fusion": ["psych"]}
+{"id": "politics-031", "domain": "politics", "dense": "seq(do(ruler,govern,state),do(ruler,raise,tax),do(opposition,oppose,ruler),do(crowd,demand,freedom))"}
+{"id": "politics-032", "domain": "politics", "dense": "seq(do(ruler,raise,tax),do(ruler,break,promise),do(opposition,oppose,ruler),do(crowd,demand,freedom))"}
+{"id": "politics-033", "domain": "politics", "dense": "seq(do(ruler,govern,state),do(ruler,cut,wage),do(party,repeat,promise),do(opposition,oppose,ruler))", "fusion": ["music"]}
+{"id": "politics-034", "domain": "politics", "dense": "cause(do(ruler,raise,tax),protest)"}
+{"id": "politics-035", "domain": "politics", "dense": "cause(do(party,steal,treasury),scandal)"}
+{"id": "politics-036", "domain": "politics", "dense": "cause(have(wage,poor),anger)", "fusion": ["psych"]}
+{"id": "politics-037", "domain": "politics", "dense": "cause(do(ruler,raise,tax),debt)"}
+{"id": "politics-038", "domain": "politics", "dense": "cause(do(crowd,resist,tax),change)"}
+{"id": "politics-039", "domain": "politics", "dense": "ban(power,law)"}
+{"id": "politics-040", "domain": "politics", "dense": "ban(power,rule)"}
+{"id": "politics-041", "domain": "politics", "dense": "ban(tax,law)"}
+{"id": "politics-042", "domain": "politics", "dense": "do(voter,count,promise)", "fusion": ["math"]}
+{"id": "politics-043", "domain": "politics", "dense": "do(opposition,measure,power)", "fusion": ["math"]}
+{"id": "politics-044", "domain": "politics", "dense": "do(ruler,recall,scandal)", "fusion": ["psych"]}
+{"id": "politics-045", "domain": "politics", "dense": "do(opposition,find,error)", "fusion": ["code"]}

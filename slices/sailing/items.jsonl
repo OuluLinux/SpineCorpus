@@ -1,0 +1,45 @@
+{"id": "sailing-001", "domain": "sailing", "dense": "do(sailor,hoist,sail)"}
+{"id": "sailing-002", "domain": "sailing", "dense": "do(sailor,steer,boat)"}
+{"id": "sailing-003", "domain": "sailing", "dense": "do(captain,repair,boat)"}
+{"id": "sailing-004", "domain": "sailing", "dense": "do(sailor,row,boat)"}
+{"id": "sailing-005", "domain": "sailing", "dense": "do(sailor,meet,captain)"}
+{"id": "sailing-006", "domain": "sailing", "dense": "do(merchant,trade,cargo)", "fusion": ["history"]}
+{"id": "sailing-007", "domain": "sailing", "dense": "do(sailor,greet,merchant)"}
+{"id": "sailing-008", "domain": "sailing", "dense": "do(sailor,pass,harbor)"}
+{"id": "sailing-009", "domain": "sailing", "dense": "do(sailor,tie,anchor)"}
+{"id": "sailing-010", "domain": "sailing", "dense": "have(boat,lone)"}
+{"id": "sailing-011", "domain": "sailing", "dense": "have(river,shallow)"}
+{"id": "sailing-012", "domain": "sailing", "dense": "have(night,dark)"}
+{"id": "sailing-013", "domain": "sailing", "dense": "have(wind,still)"}
+{"id": "sailing-014", "domain": "sailing", "dense": "have(captain,lone)"}
+{"id": "sailing-015", "domain": "sailing", "dense": "have(fog,dark)"}
+{"id": "sailing-016", "domain": "sailing", "dense": "set(port,dock)"}
+{"id": "sailing-017", "domain": "sailing", "dense": "set(home,city)", "fusion": ["history"]}
+{"id": "sailing-018", "domain": "sailing", "dense": "set(destination,harbor)"}
+{"id": "sailing-019", "domain": "sailing", "dense": "quant(2,bank)"}
+{"id": "sailing-020", "domain": "sailing", "dense": "quant(5,harbor)"}
+{"id": "sailing-021", "domain": "sailing", "dense": "quant(3,storm)"}
+{"id": "sailing-022", "domain": "sailing", "dense": "quant(8,night)"}
+{"id": "sailing-023", "domain": "sailing", "dense": "quant(2,captain)"}
+{"id": "sailing-024", "domain": "sailing", "dense": "par(do(sailor,hoist,sail),do(current,drift,boat))"}
+{"id": "sailing-025", "domain": "sailing", "dense": "par(do(fisher,meet,captain),do(sailor,greet,merchant))"}
+{"id": "sailing-026", "domain": "sailing", "dense": "par(ban(current,anchor),ban(storm,anchor))"}
+{"id": "sailing-027", "domain": "sailing", "dense": "par(have(night,dark),have(wind,still))"}
+{"id": "sailing-028", "domain": "sailing", "dense": "seq(do(sailor,hoist,sail),do(sailor,steer,boat),do(sailor,moor,boat))"}
+{"id": "sailing-029", "domain": "sailing", "dense": "seq(do(fisher,meet,captain),do(sailor,greet,merchant),do(merchant,trade,cargo))", "fusion": ["history"]}
+{"id": "sailing-030", "domain": "sailing", "dense": "seq(have(river,shallow),do(sailor,row,boat),do(sailor,repair,boat))"}
+{"id": "sailing-031", "domain": "sailing", "dense": "seq(have(fog,dark),do(sailor,steer,boat),do(sailor,pass,harbor))"}
+{"id": "sailing-032", "domain": "sailing", "dense": "seq(do(sailor,row,boat),do(fisher,meet,captain),do(sailor,hoist,sail),do(sailor,moor,boat))"}
+{"id": "sailing-033", "domain": "sailing", "dense": "seq(do(merchant,trade,cargo),do(sailor,greet,merchant),do(sailor,repair,boat))", "fusion": ["history"]}
+{"id": "sailing-034", "domain": "sailing", "dense": "cause(do(sailor,hoist,sail),storm)"}
+{"id": "sailing-035", "domain": "sailing", "dense": "cause(have(wind,still),fog)"}
+{"id": "sailing-036", "domain": "sailing", "dense": "cause(do(sailor,meet,captain),friend)"}
+{"id": "sailing-037", "domain": "sailing", "dense": "cause(do(sailor,greet,merchant),friend)"}
+{"id": "sailing-038", "domain": "sailing", "dense": "cause(have(night,dark),fear)", "fusion": ["psych"]}
+{"id": "sailing-039", "domain": "sailing", "dense": "cause(do(merchant,trade,cargo),price)", "fusion": ["politics"]}
+{"id": "sailing-040", "domain": "sailing", "dense": "ban(storm,rule)"}
+{"id": "sailing-041", "domain": "sailing", "dense": "ban(current,rule)"}
+{"id": "sailing-042", "domain": "sailing", "dense": "ban(wish,harbor)", "fusion": ["psych"]}
+{"id": "sailing-043", "domain": "sailing", "dense": "do(sailor,recall,harbor)", "fusion": ["psych"]}
+{"id": "sailing-044", "domain": "sailing", "dense": "do(captain,measure,current)", "fusion": ["math"]}
+{"id": "sailing-045", "domain": "sailing", "dense": "par(do(sailor,navigate,river),do(sailor,play,flute))", "fusion": ["music"]}

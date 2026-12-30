@@ -1,7 +1,8 @@
 # SpineCorpus closed vocabulary (skeleton v0)
 # columns: root	domain	type	det	plural	gloss
-# type: noun|verb|adj   det: the|a|none (nouns) or "-"   plural: "--" = uncountable
-# domain: spine|math|code|music|psych
+# type: noun|verb|adj   det: the|a|none|proper (nouns) or "-"   plural: "--" = uncountable
+# proper nouns render capitalized everywhere; parse back case-insensitively
+# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics
 thing	spine	noun	the	things	generic object
 part	spine	noun	the	parts	component
 group	spine	noun	the	groups	collection
@@ -113,3 +114,160 @@ avoid	psych	verb	-	-	keep away from
 repress	psych	verb	-	-	push out of awareness
 feel	psych	verb	-	-	experience emotionally
 notice	psych	verb	-	-	become aware of
+# --- history: ancient egypt, turkish hordes, pre-revolution russia ---
+pharaoh	history	noun	the	pharaohs	ruler of ancient Egypt
+tomb	history	noun	the	tombs	burial chamber
+horde	history	noun	the	hordes	mobile war band
+horse	history	noun	the	horses	riding animal
+khan	history	noun	the	khans	turkish steppe ruler
+tsar	history	noun	the	tsars	russian ruler
+army	history	noun	the	armies	organized fighters
+city	history	noun	the	cities	walled settlement
+camp	history	noun	the	camps	encampment site
+steppe	history	noun	the	--	open grassland (uncountable)
+tribute	history	noun	the	tributes	goods paid in submission
+winter	history	noun	the	winters	cold season
+border	history	noun	the	borders	edge between lands
+moscow	history	noun	proper	--	russian capital city
+east	history	noun	the	--	far-eastern lands (uncountable)
+fire	history	noun	the	fires	burning destruction
+famine	history	noun	the	--	starvation (uncountable)
+march	history	verb	-	-	move as a war party
+raid	history	verb	-	-	attack and withdraw
+trade	history	verb	-	-	exchange goods
+build	history	verb	-	-	construct
+conquer	history	verb	-	-	take by force
+pay	history	verb	-	-	deliver tribute
+flee	history	verb	-	-	run away
+cross	history	verb	-	-	pass over
+burn	history	verb	-	-	set alight
+ride	history	verb	-	-	cover on horseback
+ancient	history	adj	-	-	very old
+rich	history	adj	-	-	holding much wealth
+cold	history	adj	-	-	low temperature
+wild	history	adj	-	-	uncontrolled nature
+# --- cs: algorithms, proofs, structures ---
+algorithm	cs	noun	the	algorithms	finite procedure
+proof	cs	noun	the	proofs	deductive argument
+theorem	cs	noun	the	theorems	stated-and-proved truth
+graph	cs	noun	the	graphs	nodes-and-links structure
+node	cs	noun	the	nodes	graph point
+tree	cs	noun	the	trees	acyclic graph
+stack	cs	noun	the	stacks	lifo collection
+queue	cs	noun	the	queues	fifo collection
+bit	cs	noun	the	bits	binary digit
+byte	cs	noun	the	bytes	eight-bit unit
+pointer	cs	noun	the	pointers	address reference
+network	cs	noun	the	networks	connected machines
+protocol	cs	noun	the	protocols	agreed message rules
+machine	cs	noun	the	machines	computing device
+prove	cs	verb	-	-	establish by deduction
+compute	cs	verb	-	-	calculate
+traverse	cs	verb	-	-	walk through every part
+prune	cs	verb	-	-	cut away branches
+recurse	cs	verb	-	-	call upon itself
+merge	cs	verb	-	-	combine into order
+encode	cs	verb	-	-	convert to transmittable form
+search	cs	verb	-	-	look for
+finite	cs	adj	-	-	bounded in size
+discrete	cs	adj	-	-	separable into units
+empty	cs	adj	-	-	holding nothing
+correct	cs	adj	-	-	free of error
+# --- sailing: small wooden sailboat on the rivers, alone, meeting people ---
+boat	sailing	noun	the	boats	small wooden sailboat
+sail	sailing	noun	the	sails	cloth driving surface
+anchor	sailing	noun	the	anchors	holding weight
+harbor	sailing	noun	the	harbors	sheltered mooring place
+river	sailing	noun	the	rivers	inland waterway
+bank	sailing	noun	the	banks	river-edge land
+current	sailing	noun	the	currents	one-way water flow
+wind	sailing	noun	the	winds	moving air
+fog	sailing	noun	the	fogs	low visibility veil
+dock	sailing	noun	the	docks	mooring structure
+captain	sailing	noun	the	captains	boat commander
+sailor	sailing	noun	the	sailors	boat crew member
+fisher	sailing	noun	the	fishers	river net-hauler
+merchant	sailing	noun	the	merchants	cargo trader on the river
+cargo	sailing	noun	the	--	goods carried (uncountable)
+storm	sailing	noun	the	storms	bad weather event
+night	sailing	noun	the	nights	dark hours
+friend	sailing	noun	the	friends	met river companion
+navigate	sailing	verb	-	-	travel a way under power
+row	sailing	verb	-	-	propel by pulling
+moor	sailing	verb	-	-	secure at rest
+steer	sailing	verb	-	-	direct the course
+drift	sailing	verb	-	-	move without power
+tie	sailing	verb	-	-	secure with rope
+hoist	sailing	verb	-	-	raise aloft
+meet	sailing	verb	-	-	come upon
+greet	sailing	verb	-	-	say hello to
+pass	sailing	verb	-	-	go by
+repair	sailing	verb	-	-	fix
+lone	sailing	adj	-	-	without company
+dark	sailing	adj	-	-	without light
+shallow	sailing	adj	-	-	not deep
+still	sailing	adj	-	-	without motion
+# --- particle physics: nothing smaller than proton/neutron/electron/positron/neutrino ---
+proton	physics	noun	the	protons	positive nucleon
+neutron	physics	noun	the	neutrons	neutral nucleon
+electron	physics	noun	the	electrons	negative lepton
+positron	physics	noun	the	positrons	positive electron
+neutrino	physics	noun	the	neutrinos	barely-interacting particle
+photon	physics	noun	the	photons	light quantum
+atom	physics	noun	the	atoms	nucleus-with-electrons unit
+nucleus	physics	noun	the	nuclei	atom core
+charge	physics	noun	the	charges	electric property
+mass	physics	noun	the	--	amount of matter (uncountable)
+energy	physics	noun	the	energies	capacity to do work
+field	physics	noun	the	fields	influence region
+particle	physics	noun	the	particles	countable quantum object
+detector	physics	noun	the	detectors	recording instrument
+beam	physics	noun	the	beams	collimated particle stream
+flash	physics	noun	the	flashes	brief scintillation light
+collide	physics	verb	-	-	strike head-on
+decay	physics	verb	-	-	break down into other particles
+emit	physics	verb	-	-	send out
+absorb	physics	verb	-	-	take in
+detect	physics	verb	-	-	register a hit
+scatter	physics	verb	-	-	deflect sideways
+bind	physics	verb	-	-	hold together
+positive	physics	adj	-	-	charge plus
+negative	physics	adj	-	-	charge minus
+neutral	physics	adj	-	-	charge zero
+heavy	physics	adj	-	-	high in mass
+light	physics	adj	-	-	low in mass
+stable	physics	adj	-	-	not decaying
+# --- politics: commentary from the opposition of the elected power ---
+power	politics	noun	the	powers	ruling capacity
+ruler	politics	noun	the	rulers	office holder on top
+party	politics	noun	the	parties	organized political machine
+voter	politics	noun	the	voters	ballot caster
+election	politics	noun	the	elections	vote contest
+tax	politics	noun	the	taxes	compulsory levy
+price	politics	noun	the	prices	market cost figure
+wage	politics	noun	the	wages	pay for labor
+promise	politics	noun	the	promises	pledge made before voting
+debt	politics	noun	the	debts	money owed
+scandal	politics	noun	the	scandals	revealed wrongdoing
+protest	politics	noun	the	protests	public refusal event
+rally	politics	noun	the	rallies	crowd gathering
+crowd	politics	noun	the	crowds	gathered people
+freedom	politics	noun	the	--	liberty (uncountable)
+law	politics	noun	the	laws	ruling norms
+opposition	politics	noun	the	--	challenging side (uncountable)
+treasury	politics	noun	the	treasuries	public money vault
+year	politics	noun	the	years	twelve-month cycle
+oppose	politics	verb	-	-	resist from outside
+govern	politics	verb	-	-	run the affairs of state
+raise	politics	verb	-	-	increase tax or price
+cut	politics	verb	-	-	reduce
+steal	politics	verb	-	-	take wrongly
+break	politics	verb	-	-	fail to keep
+resist	politics	verb	-	-	push back
+demand	politics	verb	-	-	require loudly
+blame	politics	verb	-	-	assign fault to
+corrupt	politics	adj	-	-	dishonest in office
+expensive	politics	adj	-	-	high in price
+false	politics	adj	-	-	not true
+poor	politics	adj	-	-	holding little wealth
+weak	politics	adj	-	-	lacking strength

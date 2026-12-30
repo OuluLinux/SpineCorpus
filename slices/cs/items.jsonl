@@ -1,0 +1,45 @@
+{"id": "cs-001", "domain": "cs", "dense": "do(machine,compute,byte)"}
+{"id": "cs-002", "domain": "cs", "dense": "do(machine,traverse,graph)"}
+{"id": "cs-003", "domain": "cs", "dense": "do(algorithm,prune,tree)"}
+{"id": "cs-004", "domain": "cs", "dense": "do(machine,search,node)"}
+{"id": "cs-005", "domain": "cs", "dense": "do(machine,merge,queue)"}
+{"id": "cs-006", "domain": "cs", "dense": "do(machine,recurse,tree)"}
+{"id": "cs-007", "domain": "cs", "dense": "do(machine,prove,theorem)"}
+{"id": "cs-008", "domain": "cs", "dense": "do(pointer,read,file)", "fusion": ["code"]}
+{"id": "cs-009", "domain": "cs", "dense": "do(program,sort,list)", "fusion": ["code"]}
+{"id": "cs-010", "domain": "cs", "dense": "have(tree,finite)"}
+{"id": "cs-011", "domain": "cs", "dense": "have(graph,discrete)"}
+{"id": "cs-012", "domain": "cs", "dense": "have(stack,empty)"}
+{"id": "cs-013", "domain": "cs", "dense": "have(proof,correct)"}
+{"id": "cs-014", "domain": "cs", "dense": "have(pointer,empty)"}
+{"id": "cs-015", "domain": "cs", "dense": "have(network,correct)"}
+{"id": "cs-016", "domain": "cs", "dense": "set(depth,quant(4,tree))"}
+{"id": "cs-017", "domain": "cs", "dense": "set(index,n)", "fusion": ["code"]}
+{"id": "cs-018", "domain": "cs", "dense": "set(limit,sum)", "fusion": ["math"]}
+{"id": "cs-019", "domain": "cs", "dense": "quant(6,bit)"}
+{"id": "cs-020", "domain": "cs", "dense": "quant(10,byte)"}
+{"id": "cs-021", "domain": "cs", "dense": "quant(2,graph)"}
+{"id": "cs-022", "domain": "cs", "dense": "quant(5,node)"}
+{"id": "cs-023", "domain": "cs", "dense": "quant(3,tree)"}
+{"id": "cs-024", "domain": "cs", "dense": "par(do(machine,compute,byte),do(machine,traverse,graph))"}
+{"id": "cs-025", "domain": "cs", "dense": "par(do(algorithm,prune,tree),do(protocol,encode,bit))"}
+{"id": "cs-026", "domain": "cs", "dense": "par(ban(algorithm,rule),ban(machine,limit))", "fusion": ["math"]}
+{"id": "cs-027", "domain": "cs", "dense": "par(have(stack,empty),have(proof,correct))"}
+{"id": "cs-028", "domain": "cs", "dense": "seq(do(program,read,file),do(program,sort,list),do(program,print,file))", "fusion": ["code"]}
+{"id": "cs-029", "domain": "cs", "dense": "seq(do(machine,traverse,graph),do(algorithm,prune,tree),do(machine,compute,byte))"}
+{"id": "cs-030", "domain": "cs", "dense": "seq(have(queue,empty),do(machine,merge,queue),do(machine,traverse,graph))"}
+{"id": "cs-031", "domain": "cs", "dense": "seq(do(protocol,encode,byte),do(pointer,find,node),do(machine,prove,theorem))", "fusion": ["code"]}
+{"id": "cs-032", "domain": "cs", "dense": "seq(have(tree,finite),do(machine,search,node),do(algorithm,prune,tree))"}
+{"id": "cs-033", "domain": "cs", "dense": "seq(do(machine,recurse,tree),do(machine,repeat,motif),do(machine,compute,byte))", "fusion": ["music"]}
+{"id": "cs-034", "domain": "cs", "dense": "cause(do(algorithm,prune,tree),error)", "fusion": ["code"]}
+{"id": "cs-035", "domain": "cs", "dense": "cause(do(protocol,encode,byte),error)", "fusion": ["code"]}
+{"id": "cs-036", "domain": "cs", "dense": "cause(do(machine,prove,theorem),proof)"}
+{"id": "cs-037", "domain": "cs", "dense": "cause(do(machine,search,node),link)"}
+{"id": "cs-038", "domain": "cs", "dense": "cause(have(tree,finite),limit)", "fusion": ["math"]}
+{"id": "cs-039", "domain": "cs", "dense": "ban(algorithm,rule)"}
+{"id": "cs-040", "domain": "cs", "dense": "ban(machine,limit)", "fusion": ["math"]}
+{"id": "cs-041", "domain": "cs", "dense": "ban(queue,condition)", "fusion": ["code"]}
+{"id": "cs-042", "domain": "cs", "dense": "do(machine,count,sum)", "fusion": ["math"]}
+{"id": "cs-043", "domain": "cs", "dense": "do(machine,play,chord)", "fusion": ["music"]}
+{"id": "cs-044", "domain": "cs", "dense": "do(algorithm,measure,difference)", "fusion": ["math"]}
+{"id": "cs-045", "domain": "cs", "dense": "set(seed,x)", "fusion": ["code"]}

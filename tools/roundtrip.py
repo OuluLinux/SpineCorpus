@@ -58,7 +58,7 @@ class RoundTripper:
                 if self.v[root].countable:
                     return ("frame", "quant", [("int", n), ("atom", root)])
             raise ParseFail(f"uncountable or unknown kind '{m.group(2)}'")
-        if s in self.nouns and self.v[s].det == "none":
+        if s in self.nouns and self.v[s].det in ("none", "proper"):
             return ("atom", s)
         raise ParseFail(f"not a noun phrase: {s!r}")
 

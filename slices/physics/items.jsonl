@@ -1,0 +1,45 @@
+{"id": "physics-001", "domain": "physics", "dense": "do(detector,detect,photon)"}
+{"id": "physics-002", "domain": "physics", "dense": "do(nucleus,bind,electron)"}
+{"id": "physics-003", "domain": "physics", "dense": "do(nucleus,emit,photon)"}
+{"id": "physics-004", "domain": "physics", "dense": "do(positron,scatter,electron)"}
+{"id": "physics-005", "domain": "physics", "dense": "do(proton,collide,neutron)"}
+{"id": "physics-006", "domain": "physics", "dense": "do(nucleus,absorb,neutrino)"}
+{"id": "physics-007", "domain": "physics", "dense": "do(particle,decay,neutrino)"}
+{"id": "physics-008", "domain": "physics", "dense": "do(detector,detect,neutrino)"}
+{"id": "physics-009", "domain": "physics", "dense": "do(beam,scatter,atom)"}
+{"id": "physics-010", "domain": "physics", "dense": "have(proton,positive)"}
+{"id": "physics-011", "domain": "physics", "dense": "have(electron,negative)"}
+{"id": "physics-012", "domain": "physics", "dense": "have(neutrino,neutral)"}
+{"id": "physics-013", "domain": "physics", "dense": "have(nucleus,heavy)"}
+{"id": "physics-014", "domain": "physics", "dense": "have(photon,light)"}
+{"id": "physics-015", "domain": "physics", "dense": "have(atom,stable)"}
+{"id": "physics-016", "domain": "physics", "dense": "set(charge,positive)"}
+{"id": "physics-017", "domain": "physics", "dense": "set(mass,quant(2,proton))"}
+{"id": "physics-018", "domain": "physics", "dense": "set(field,neutral)"}
+{"id": "physics-019", "domain": "physics", "dense": "quant(4,proton)"}
+{"id": "physics-020", "domain": "physics", "dense": "quant(6,neutron)"}
+{"id": "physics-021", "domain": "physics", "dense": "quant(2,electron)"}
+{"id": "physics-022", "domain": "physics", "dense": "quant(8,photon)"}
+{"id": "physics-023", "domain": "physics", "dense": "quant(3,atom)"}
+{"id": "physics-024", "domain": "physics", "dense": "par(do(nucleus,emit,photon),do(nucleus,emit,neutrino))"}
+{"id": "physics-025", "domain": "physics", "dense": "par(do(proton,collide,neutron),do(positron,scatter,electron))"}
+{"id": "physics-026", "domain": "physics", "dense": "par(have(proton,positive),have(electron,negative))"}
+{"id": "physics-027", "domain": "physics", "dense": "par(do(beam,scatter,atom),do(nucleus,absorb,neutrino))"}
+{"id": "physics-028", "domain": "physics", "dense": "seq(do(particle,decay,neutrino),do(nucleus,absorb,neutrino),do(nucleus,emit,photon))"}
+{"id": "physics-029", "domain": "physics", "dense": "seq(have(atom,stable),do(nucleus,bind,electron),do(atom,emit,photon))"}
+{"id": "physics-030", "domain": "physics", "dense": "seq(do(beam,scatter,atom),do(detector,detect,photon),do(particle,decay,neutrino))"}
+{"id": "physics-031", "domain": "physics", "dense": "seq(do(positron,scatter,electron),do(electron,emit,photon),do(detector,detect,photon))"}
+{"id": "physics-032", "domain": "physics", "dense": "seq(have(photon,light),do(particle,decay,photon),do(detector,detect,photon))"}
+{"id": "physics-033", "domain": "physics", "dense": "seq(have(nucleus,heavy),do(proton,collide,neutron),do(nucleus,emit,neutrino))"}
+{"id": "physics-034", "domain": "physics", "dense": "cause(do(proton,collide,neutron),energy)"}
+{"id": "physics-035", "domain": "physics", "dense": "cause(do(nucleus,absorb,neutrino),energy)"}
+{"id": "physics-036", "domain": "physics", "dense": "cause(have(electron,negative),charge)"}
+{"id": "physics-037", "domain": "physics", "dense": "cause(do(detector,detect,photon),flash)"}
+{"id": "physics-038", "domain": "physics", "dense": "cause(do(beam,scatter,atom),event)"}
+{"id": "physics-039", "domain": "physics", "dense": "ban(charge,rule)"}
+{"id": "physics-040", "domain": "physics", "dense": "ban(energy,rule)"}
+{"id": "physics-041", "domain": "physics", "dense": "ban(neutrino,field)"}
+{"id": "physics-042", "domain": "physics", "dense": "do(detector,count,particle)", "fusion": ["math"]}
+{"id": "physics-043", "domain": "physics", "dense": "do(atom,measure,mass)", "fusion": ["math"]}
+{"id": "physics-044", "domain": "physics", "dense": "do(atom,sound,note)", "fusion": ["music"]}
+{"id": "physics-045", "domain": "physics", "dense": "do(detector,write,file)", "fusion": ["code"]}

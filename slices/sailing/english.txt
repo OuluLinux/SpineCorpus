@@ -1,0 +1,45 @@
+sailing-001	The sailor hoists the sail.
+sailing-002	The sailor steers the boat.
+sailing-003	The captain repairs the boat.
+sailing-004	The sailor rows the boat.
+sailing-005	The sailor meets the captain.
+sailing-006	The merchant trades the cargo.
+sailing-007	The sailor greets the merchant.
+sailing-008	The sailor passes the harbor.
+sailing-009	The sailor ties the anchor.
+sailing-010	The boat is lone.
+sailing-011	The river is shallow.
+sailing-012	The night is dark.
+sailing-013	The wind is still.
+sailing-014	The captain is lone.
+sailing-015	The fog is dark.
+sailing-016	Set port to the dock.
+sailing-017	Set home to the city.
+sailing-018	Set destination to the harbor.
+sailing-019	Two banks.
+sailing-020	Five harbors.
+sailing-021	Three storms.
+sailing-022	Eight nights.
+sailing-023	Two captains.
+sailing-024	The sailor hoists the sail. At the same time, the current drifts the boat.
+sailing-025	The fisher meets the captain. At the same time, the sailor greets the merchant.
+sailing-026	The current pushes, but the anchor blocks it. At the same time, the storm pushes, but the anchor blocks it.
+sailing-027	The night is dark. At the same time, the wind is still.
+sailing-028	First, the sailor hoists the sail. Then, the sailor steers the boat. Finally, the sailor moors the boat.
+sailing-029	First, the fisher meets the captain. Then, the sailor greets the merchant. Finally, the merchant trades the cargo.
+sailing-030	First, the river is shallow. Then, the sailor rows the boat. Finally, the sailor repairs the boat.
+sailing-031	First, the fog is dark. Then, the sailor steers the boat. Finally, the sailor passes the harbor.
+sailing-032	First, the sailor rows the boat. Then, the fisher meets the captain. Then, the sailor hoists the sail. Finally, the sailor moors the boat.
+sailing-033	First, the merchant trades the cargo. Then, the sailor greets the merchant. Finally, the sailor repairs the boat.
+sailing-034	The sailor hoists the sail. This causes the storm.
+sailing-035	The wind is still. This causes the fog.
+sailing-036	The sailor meets the captain. This causes the friend.
+sailing-037	The sailor greets the merchant. This causes the friend.
+sailing-038	The night is dark. This causes the fear.
+sailing-039	The merchant trades the cargo. This causes the price.
+sailing-040	The storm pushes, but the rule blocks it.
+sailing-041	The current pushes, but the rule blocks it.
+sailing-042	A wish pushes, but the harbor blocks it.
+sailing-043	The sailor recalls the harbor.
+sailing-044	The captain measures the current.
+sailing-045	The sailor navigates the river. At the same time, the sailor plays the flute.
