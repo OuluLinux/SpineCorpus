@@ -10,7 +10,7 @@
 {"id": "times-010", "domain": "times", "dense": "later(car,boat)", "fusion": ["sailing"]}
 {"id": "times-011", "domain": "times", "dense": "later(car,balloon)"}
 {"id": "times-012", "domain": "times", "dense": "later(machine,beast)", "fusion": ["cs"]}
-{"id": "times-013", "domain": "times", "dense": "later(iron,bronze)"}
+{"id": "times-013", "domain": "times", "dense": "later(bronze,iron)"}
 {"id": "times-014", "domain": "times", "dense": "later(steel,iron)"}
 {"id": "times-015", "domain": "times", "dense": "later(writing,speech)"}
 {"id": "times-016", "domain": "times", "dense": "later(crucifix,jesus)"}
