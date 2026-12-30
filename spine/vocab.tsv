@@ -553,3 +553,28 @@ insult	world-hierarchy	verb	-	-	to say the wound out loud
 publish	world-hierarchy	verb	-	-	to release the approved version
 create	world-hierarchy	verb	-	-	to bring a country into being
 fence	world-hierarchy	verb	-	-	to enclose citizens culturally or monetarily
+reinforcement	psych	noun	none	--	strength poured in from outside after an act
+under-reinforcement	psych	noun	none	--	strength poured in too little
+self-learning	psych	noun	none	--	learning answered to no outside strength
+drill	psych	noun	none	--	learning by strict overt rule
+feedback	psych	noun	none	--	answer sent back to the doer
+peer-feedback	psych	noun	none	--	answer exchanged between equals
+encouragement	psych	noun	none	--	push given toward the good
+sadness	psych	noun	none	--	weight worn inward with no answer
+hope	psych	noun	none	--	good expected against sight
+suffering	psych	noun	none	--	pain kept and spent for a cause
+stunted-learning	psych	noun	none	--	learning held small by starved encouragement
+joke	psych	noun	the	jokes	mirth spoken as a cover
+cover	psych	verb	-	-	to draw over out of sight
+foreign-critic	world-hierarchy	noun	the	foreign-critics	one who reviews another country down from safe distance
+home-critic	world-hierarchy	noun	the	home-critics	one who reviews own country down at risk
+kept-belief	world-hierarchy	noun	none	--	teaching believed because it keeps being fed
+unprofessional	world-hierarchy	adj	-	-	wanting the polish countries demand
+protect	politics	verb	-	-	to keep safe from loss
+invest	politics	verb	-	-	to lay worth into
+government	politics	noun	the	governments	body that fixes the course
+favorite	politics	noun	the	favorites	one kept near the ear without merit
+courageous	politics	adj	-	-	fear set aside before naming wrong
+cowardly	politics	adj	-	-	fear kept before naming wrong
+good	spine	adj	-	-	right-seeming to the crowd
+bad	spine	adj	-	-	wrong-seeming to the crowd

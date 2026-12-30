@@ -20,3 +20,13 @@
 {"id": "world-020", "domain": "world-hierarchy", "dense": "correlate(media,interest)"}
 {"id": "world-021", "domain": "world-hierarchy", "dense": "what(do(media,notice,_))", "fusion": ["psych"]}
 {"id": "world-022", "domain": "world-hierarchy", "dense": "what(do(country,blame,_))", "fusion": ["politics"]}
+{"id": "world-023", "domain": "world-hierarchy", "dense": "do(reinforcement,insult,under-reinforcement)", "fusion": ["psych"]}
+{"id": "world-024", "domain": "world-hierarchy", "dense": "do(reinforcement,insult,self-learning)", "fusion": ["psych"]}
+{"id": "world-025", "domain": "world-hierarchy", "dense": "par(do(country,protect,reinforcement),not(do(country,protect,self-learning)))", "fusion": ["politics", "psych"]}
+{"id": "world-026", "domain": "world-hierarchy", "dense": "view(country,under-reinforcement,unprofessional)", "fusion": ["psych"]}
+{"id": "world-027", "domain": "world-hierarchy", "dense": "par(view(country,drill,good),view(psychoanalysis,drill,bad))", "fusion": ["psych"]}
+{"id": "world-028", "domain": "world-hierarchy", "dense": "par(not(have(foreign-critic,courageous)),have(home-critic,courageous))", "fusion": ["politics"]}
+{"id": "world-029", "domain": "world-hierarchy", "dense": "ban(home-critic,reinforcement)", "fusion": ["psych"]}
+{"id": "world-030", "domain": "world-hierarchy", "dense": "cause(and(do(country,invest,suffering),do(country,invest,hope)),kept-belief)", "fusion": ["politics", "psych"]}
+{"id": "world-031", "domain": "world-hierarchy", "dense": "par(ban(feedback,weapon),prefer(power,favorite,citizen))", "fusion": ["psych", "politics", "parallels"]}
+{"id": "world-032", "domain": "world-hierarchy", "dense": "cause(ban(encouragement,government),stunted-learning)", "fusion": ["politics", "psych"]}

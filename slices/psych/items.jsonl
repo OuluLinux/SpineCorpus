@@ -71,3 +71,4 @@
 {"id": "psych-071", "domain": "psych", "dense": "ask(same(dream,literal))"}
 {"id": "psych-072", "domain": "psych", "dense": "seq(ask(have(patient,sick)),do(doctor,heal,pain))", "fusion": ["body"]}
 {"id": "psych-073", "domain": "psych", "dense": "what(do(patient,recall,_))"}
+{"id": "psych-074", "domain": "psych", "dense": "par(do(joke,cover,sadness),correlate(sadness,peer-feedback))"}

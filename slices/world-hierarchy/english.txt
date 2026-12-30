@@ -20,3 +20,13 @@ world-019	The country does not describe the tension.
 world-020	Media correlates with the interest.
 world-021	What does media notice?
 world-022	What does the country blame?
+world-023	Reinforcement insults under-reinforcement.
+world-024	Reinforcement insults self-learning.
+world-025	The country protects reinforcement. At the same time, the country does not protect self-learning.
+world-026	From the country, under-reinforcement appears as unprofessional.
+world-027	From the country, drill appears as good. At the same time, from psychoanalysis, drill appears as bad.
+world-028	The foreign-critic is not courageous. At the same time, the home-critic is courageous.
+world-029	The home-critic pushes, but reinforcement blocks it.
+world-030	The country invests suffering, and the country invests hope. This causes kept-belief.
+world-031	Feedback pushes, but the weapon blocks it. At the same time, the power prefers the favorite over the citizen.
+world-032	Encouragement pushes, but the government blocks it. This causes stunted-learning.

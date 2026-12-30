@@ -71,3 +71,4 @@ psych-070	If a wish pushes, but the rule blocks it, then the patient feels a sym
 psych-071	Is the dream the same as the literal?
 psych-072	First, is the patient sick? Then, the doctor heals the pain.
 psych-073	What does the patient recall?
+psych-074	The joke covers sadness. At the same time, sadness correlates with peer-feedback.

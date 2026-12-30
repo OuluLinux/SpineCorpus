@@ -66,13 +66,13 @@ python3 tools/notlint.py         # census of negations; flags vocabulary gaps
 
 ## Skeleton status (measured 2026-12-30)
 
-- 931 items across nineteen slices: math 50, code 44, music 45, psych 73,
+- 942 items across nineteen slices: math 50, code 44, music 45, psych 74,
   history 45, cs 45, sailing 46, physics 45, politics 52, deps 45,
   parallels 45, times 45, meta 59, religion 78, nature 50, body 46,
-  law 49, space 47, world-hierarchy 22
-- 534 vocabulary roots (hyphenated compounds allowed); 98.9% used anywhere
-  (6 dormant reserved roots)
-- Round-trip: 931/931 passed, 0 invalid, 0 render failures
+  law 49, space 47, world-hierarchy 32
+- 559 vocabulary roots (hyphenated compounds allowed); 98.7% used anywhere
+  (7 dormant reserved roots)
+- Round-trip: 942/942 passed, 0 invalid, 0 render failures
 - meta was the first slice using all twelve frames; religion now spans all
   fifteen (it carries `prefer`, `view` and `not`: "From the immature, the
   god appears as the father. At the same time, from the mature, the god
@@ -81,7 +81,7 @@ python3 tools/notlint.py         # census of negations; flags vocabulary gaps
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 330 fusion-tagged items (cross-domain glue); the original four slices still
+- 340 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it — e.g. `same(sauna,church)` (body↔religion),
   `need(verdict,evidence)`+`do(astronomer,check,telescope)` chains
