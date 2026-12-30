@@ -1,0 +1,43 @@
+code-001	Set i to zero.
+code-002	Set flag to on.
+code-003	Set n to ten.
+code-004	Set x to the file.
+code-005	Set flag to off.
+code-006	Set x to the index.
+code-007	The program sorts the list.
+code-008	The program finds the index.
+code-009	The program prints the file.
+code-010	The program reads the file.
+code-011	The program writes the file.
+code-012	The program checks the condition.
+code-013	The program assigns the variable.
+code-014	The program calls the function.
+code-015	The program finds the error.
+code-016	Flag is on.
+code-017	Flag is off.
+code-018	The file is broken.
+code-019	The program is ready.
+code-020	Three lists.
+code-021	Two files.
+code-022	Five indexes.
+code-023	One errors.
+code-024	First, set i to zero. Then, the program checks the condition.
+code-025	First, set i to zero. Then, the program reads the file. Finally, the program prints the file.
+code-026	First, the program reads the file. Then, the program checks the condition. Finally, the program writes the file.
+code-027	First, set n to three. Then, the program sorts the list. Finally, the program prints the file.
+code-028	First, the program is ready. Then, the program calls the function.
+code-029	First, set flag to on. Then, the program checks the condition. Then, the program prints the file. Finally, the program assigns the variable.
+code-030	The program reads the file. At the same time, the program writes the file.
+code-031	The program checks the condition. At the same time, the program prints the file.
+code-032	The program finds the index. At the same time, the program replaces the error.
+code-033	The program sorts the list. This causes the error.
+code-034	The program reads the file. This causes the error.
+code-035	Set i to nine. This causes the limit.
+code-036	The force pushes, but the rule blocks it.
+code-037	The error pushes, but the rule blocks it.
+code-038	The error pushes, but the condition blocks it.
+code-039	The program counts the beat.
+code-040	Set tempo to 120 beats.
+code-041	Four bars.
+code-042	The function doubles the value.
+code-043	The list measures the total.

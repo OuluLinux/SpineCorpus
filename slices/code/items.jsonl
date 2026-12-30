@@ -1,0 +1,43 @@
+{"id": "code-001", "domain": "code", "dense": "set(i,0)"}
+{"id": "code-002", "domain": "code", "dense": "set(flag,on)"}
+{"id": "code-003", "domain": "code", "dense": "set(n,10)"}
+{"id": "code-004", "domain": "code", "dense": "set(x,file)"}
+{"id": "code-005", "domain": "code", "dense": "set(flag,off)"}
+{"id": "code-006", "domain": "code", "dense": "set(x,index)"}
+{"id": "code-007", "domain": "code", "dense": "do(program,sort,list)"}
+{"id": "code-008", "domain": "code", "dense": "do(program,find,index)"}
+{"id": "code-009", "domain": "code", "dense": "do(program,print,file)"}
+{"id": "code-010", "domain": "code", "dense": "do(program,read,file)"}
+{"id": "code-011", "domain": "code", "dense": "do(program,write,file)"}
+{"id": "code-012", "domain": "code", "dense": "do(program,check,condition)"}
+{"id": "code-013", "domain": "code", "dense": "do(program,assign,variable)"}
+{"id": "code-014", "domain": "code", "dense": "do(program,call,function)"}
+{"id": "code-015", "domain": "code", "dense": "do(program,find,error)"}
+{"id": "code-016", "domain": "code", "dense": "have(flag,on)"}
+{"id": "code-017", "domain": "code", "dense": "have(flag,off)"}
+{"id": "code-018", "domain": "code", "dense": "have(file,broken)"}
+{"id": "code-019", "domain": "code", "dense": "have(program,ready)"}
+{"id": "code-020", "domain": "code", "dense": "quant(3,list)"}
+{"id": "code-021", "domain": "code", "dense": "quant(2,file)"}
+{"id": "code-022", "domain": "code", "dense": "quant(5,index)"}
+{"id": "code-023", "domain": "code", "dense": "quant(1,error)"}
+{"id": "code-024", "domain": "code", "dense": "seq(set(i,0),do(program,check,condition))"}
+{"id": "code-025", "domain": "code", "dense": "seq(set(i,0),do(program,read,file),do(program,print,file))"}
+{"id": "code-026", "domain": "code", "dense": "seq(do(program,read,file),do(program,check,condition),do(program,write,file))"}
+{"id": "code-027", "domain": "code", "dense": "seq(set(n,3),do(program,sort,list),do(program,print,file))"}
+{"id": "code-028", "domain": "code", "dense": "seq(have(program,ready),do(program,call,function))"}
+{"id": "code-029", "domain": "code", "dense": "seq(set(flag,on),do(program,check,condition),do(program,print,file),do(program,assign,variable))"}
+{"id": "code-030", "domain": "code", "dense": "par(do(program,read,file),do(program,write,file))"}
+{"id": "code-031", "domain": "code", "dense": "par(do(program,check,condition),do(program,print,file))"}
+{"id": "code-032", "domain": "code", "dense": "par(do(program,find,index),do(program,replace,error))"}
+{"id": "code-033", "domain": "code", "dense": "cause(do(program,sort,list),error)"}
+{"id": "code-034", "domain": "code", "dense": "cause(do(program,read,file),error)"}
+{"id": "code-035", "domain": "code", "dense": "cause(set(i,9),limit)", "fusion": ["math"]}
+{"id": "code-036", "domain": "code", "dense": "ban(force,rule)"}
+{"id": "code-037", "domain": "code", "dense": "ban(error,rule)"}
+{"id": "code-038", "domain": "code", "dense": "ban(error,condition)"}
+{"id": "code-039", "domain": "code", "dense": "do(program,count,beat)", "fusion": ["music"]}
+{"id": "code-040", "domain": "code", "dense": "set(tempo,quant(120,beat))", "fusion": ["music"]}
+{"id": "code-041", "domain": "code", "dense": "quant(4,bar)", "fusion": ["music"]}
+{"id": "code-042", "domain": "code", "dense": "do(function,double,value)", "fusion": ["math"]}
+{"id": "code-043", "domain": "code", "dense": "do(list,measure,total)", "fusion": ["math"]}

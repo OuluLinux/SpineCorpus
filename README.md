@@ -1,0 +1,77 @@
+# SpineCorpus
+
+A dense core dataset for small, toy-scale AI demonstrations — built so that a
+tiny model can look *seriously smart* on stage.
+
+The idea: natural language like English is information-dense per syllable but
+wasteful for machines (ambiguity, function words, irregular morphology). So we
+synthesized a **shared spine grammar** — eight universal frames over a closed
+vocabulary — and instantiated it in four **domain-native vocabularies**:
+math, code, music, and psychoanalysis. Every item exists twice: once as
+compact dense notation (source of truth), once as mechanically rendered
+canonical English (`tools/render.py` generates it; nothing is hand-written
+prose). The renderer doubles as the executable specification of the grammar,
+and `tools/roundtrip.py` proves the pairing both ways.
+
+```
+seq(do(patient,recall,memory), do(patient,avoid,fear), do(patient,repeat,habit))
+```
+→ *"First, the patient recalls the memory. Then, the patient avoids the fear.
+Finally, the patient repeats the habit."*
+
+Chords, concurrency, and equation systems are all the same `par` frame wearing
+different domain vocabularies. That shared composition rule is the glue.
+
+## Layout
+
+```
+spine/vocab.tsv        closed vocabulary (root, domain, type, det, plural, gloss)
+slices/<domain>/       items.jsonl (dense source of truth) + english.txt (generated)
+tools/spine.py         grammar engine: parser, validator, canonicalizer, renderer
+tools/render.py        dense -> English expansion (--check verifies committed output)
+tools/roundtrip.py     English -> dense reparse; canonical diff vs. source
+tools/stats.py         coverage / frame-use / glue-matrix measurements
+demos/                 per-slice demonstration recipes
+```
+
+## Quickstart
+
+```bash
+python3 tools/render.py          # regenerate slices/*/english.txt
+python3 tools/render.py --check  # verify committed english.txt matches (CI-style)
+python3 tools/roundtrip.py       # prove dense <-> English integrity (-v for detail)
+python3 tools/stats.py           # measure the corpus before trusting any claim about it
+```
+
+## Skeleton status (measured 2026-12-30)
+
+- 177 items: math 45, code 43, music 44, psych 45
+- 111 vocabulary roots; 91.0% used anywhere (10 reserved for growth)
+- Round-trip: 177/177 passed, 0 invalid, 0 render failures
+- 21 fusion-tagged items (cross-domain glue); glue matrix covers every
+  slice-to-slice direction
+
+## Grammar restrictions (skeleton v0)
+
+Deliberately narrow, because unambiguous beats expressive at toy scale:
+
+- top level is a single frame
+- `seq`/`par` members are leaf frames only (no compound nesting)
+- `cause` sources are leaf frames only — otherwise
+  `seq(A, cause(B,R))` and `cause(seq(A,B), R)` would render identically
+- `do` agents/targets are noun atoms; numerals render as words up to twenty
+- no negation, questions, or recursion yet
+
+Full specification with the ambiguity argument: [spine/grammar.md](spine/grammar.md).
+
+## Roadmap
+
+- Negation + question frames; recursive `loop`/`repeat` frames
+- Plural-agreement rendering; richer nesting once the round-tripper scales
+- More slices (the schema generalizes); deeper fusion census per the
+  measure-don't-assume rule
+- Wire slices into tiny-model demos (see [demos/](demos/))
+
+## License
+
+MIT — see [LICENSE](LICENSE).

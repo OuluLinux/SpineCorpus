@@ -1,0 +1,45 @@
+{"id": "psych-001", "domain": "psych", "dense": "do(patient,recall,memory)"}
+{"id": "psych-002", "domain": "psych", "dense": "do(patient,avoid,fear)"}
+{"id": "psych-003", "domain": "psych", "dense": "do(patient,repress,wish)"}
+{"id": "psych-004", "domain": "psych", "dense": "do(patient,feel,anger)"}
+{"id": "psych-005", "domain": "psych", "dense": "do(analyst,notice,symptom)"}
+{"id": "psych-006", "domain": "psych", "dense": "do(patient,notice,dream)"}
+{"id": "psych-007", "domain": "psych", "dense": "do(child,feel,fear)"}
+{"id": "psych-008", "domain": "psych", "dense": "do(patient,feel,wish)"}
+{"id": "psych-009", "domain": "psych", "dense": "do(child,repress,fear)"}
+{"id": "psych-010", "domain": "psych", "dense": "have(mind,quiet)"}
+{"id": "psych-011", "domain": "psych", "dense": "have(mind,tense)"}
+{"id": "psych-012", "domain": "psych", "dense": "have(memory,sad)"}
+{"id": "psych-013", "domain": "psych", "dense": "have(patient,calm)"}
+{"id": "psych-014", "domain": "psych", "dense": "have(session,tense)"}
+{"id": "psych-015", "domain": "psych", "dense": "have(child,quiet)"}
+{"id": "psych-016", "domain": "psych", "dense": "set(link,wish)"}
+{"id": "psych-017", "domain": "psych", "dense": "set(link,memory)"}
+{"id": "psych-018", "domain": "psych", "dense": "set(state,calm)"}
+{"id": "psych-019", "domain": "psych", "dense": "quant(3,dream)"}
+{"id": "psych-020", "domain": "psych", "dense": "quant(2,symptom)"}
+{"id": "psych-021", "domain": "psych", "dense": "quant(5,session)"}
+{"id": "psych-022", "domain": "psych", "dense": "quant(1,habit)"}
+{"id": "psych-023", "domain": "psych", "dense": "quant(4,dream)"}
+{"id": "psych-024", "domain": "psych", "dense": "par(do(patient,feel,fear),do(patient,feel,anger))"}
+{"id": "psych-025", "domain": "psych", "dense": "par(do(patient,recall,memory),do(patient,notice,dream))"}
+{"id": "psych-026", "domain": "psych", "dense": "par(ban(wish,rule),ban(fear,rule))"}
+{"id": "psych-027", "domain": "psych", "dense": "par(do(child,feel,fear),do(analyst,notice,symptom))"}
+{"id": "psych-028", "domain": "psych", "dense": "seq(do(patient,recall,memory),do(patient,avoid,fear),do(patient,repeat,habit))", "fusion": ["music"]}
+{"id": "psych-029", "domain": "psych", "dense": "seq(do(patient,repress,wish),do(patient,feel,anger),do(analyst,notice,symptom))"}
+{"id": "psych-030", "domain": "psych", "dense": "seq(have(mind,tense),do(patient,avoid,fear))"}
+{"id": "psych-031", "domain": "psych", "dense": "seq(do(child,feel,fear),do(patient,notice,dream),do(patient,repress,wish),do(analyst,notice,symptom))"}
+{"id": "psych-032", "domain": "psych", "dense": "seq(set(link,wish),do(patient,repress,wish))"}
+{"id": "psych-033", "domain": "psych", "dense": "seq(do(patient,feel,anger),do(patient,repress,wish),do(patient,avoid,fear))"}
+{"id": "psych-034", "domain": "psych", "dense": "cause(ban(wish,rule),symptom)"}
+{"id": "psych-035", "domain": "psych", "dense": "cause(do(patient,repress,wish),symptom)"}
+{"id": "psych-036", "domain": "psych", "dense": "cause(have(mind,tense),symptom)"}
+{"id": "psych-037", "domain": "psych", "dense": "cause(do(child,feel,fear),habit)"}
+{"id": "psych-038", "domain": "psych", "dense": "cause(do(patient,avoid,fear),habit)"}
+{"id": "psych-039", "domain": "psych", "dense": "ban(wish,rule)"}
+{"id": "psych-040", "domain": "psych", "dense": "ban(fear,rule)"}
+{"id": "psych-041", "domain": "psych", "dense": "ban(tension,rule)", "fusion": ["music"]}
+{"id": "psych-042", "domain": "psych", "dense": "do(patient,repeat,motif)", "fusion": ["music"]}
+{"id": "psych-043", "domain": "psych", "dense": "do(analyst,count,symptom)", "fusion": ["math"]}
+{"id": "psych-044", "domain": "psych", "dense": "do(session,measure,fear)", "fusion": ["math"]}
+{"id": "psych-045", "domain": "psych", "dense": "set(link,quant(3,dream))", "fusion": ["math"]}

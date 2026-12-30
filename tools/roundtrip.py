@@ -1,0 +1,270 @@
+"""Round-trip validator: dense -> English (mechanical) -> dense (parsed back).
+
+The English renderer is template-driven, so every canonical surface pattern is
+recognizable. This module parses canonical English back into spine ASTs and
+compares the canonical re-render against the source item. Any mismatch means
+either the corpus drifted or the grammar grew an underspecified construct.
+
+Usage:
+    python3 tools/roundtrip.py            # all slices, summary
+    python3 tools/roundtrip.py -v         # per-item detail
+"""
+
+import argparse
+import os
+import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import spine
+
+
+class ParseFail(Exception):
+    pass
+
+
+SENT_SPLIT_RE = re.compile(r"(?<=\.)\s+")
+SEQ_MARKERS = ("First, ", "Then, ", "Finally, ")
+PAR_MARKER = "At the same time, "
+CAUSE_SEP = " This causes "
+NUMWORD_ALT = "|".join(sorted(spine.NUMWORDS.values(), key=len, reverse=True))
+NUMBER_RE = re.compile(rf"(?:{NUMWORD_ALT}|\d+)")
+
+
+class RoundTripper:
+    def __init__(self, vocab):
+        self.v = vocab
+        self.t = spine.reverse_tables(vocab)
+        self.nouns = self.t["nouns"]
+        self.adjs = self.t["adjs"]
+        self.conj = self.t["conj_to_verb"]
+        self.plural = self.t["plural_to_noun"]
+
+    # ------------------------------------------------------------------ NPs
+
+    def parse_np(self, s):
+        """Parse 'the note' / 'a wish' / 'three notes' / 'p' into a node."""
+        s = s.strip().lower()
+        if not s:
+            raise ParseFail("empty noun phrase")
+        m = re.fullmatch(r"(?:the|a)\s+([a-z][a-z0-9_]*)", s)
+        if m and m.group(1) in self.nouns:
+            return ("atom", m.group(1))
+        m = re.fullmatch(rf"({NUMWORD_ALT}|\d+)\s+([a-z][a-z0-9_]*)", s)
+        if m:
+            n = int(m.group(1)) if m.group(1).isdigit() else self.t["numword_to_int"][m.group(1)]
+            cands = self.plural.get(m.group(2), [])
+            for root in cands:
+                if self.v[root].countable:
+                    return ("frame", "quant", [("int", n), ("atom", root)])
+            raise ParseFail(f"uncountable or unknown kind '{m.group(2)}'")
+        if s in self.nouns and self.v[s].det == "none":
+            return ("atom", s)
+        raise ParseFail(f"not a noun phrase: {s!r}")
+
+    def parse_value(self, s):
+        """Parse a set() value: int | adj | noun-with-det | bare-none-noun | quant phrase."""
+        s = s.strip().lower()
+        if NUMBER_RE.fullmatch(s):
+            n = int(s) if s.isdigit() else self.t["numword_to_int"][s]
+            return ("int", n)
+        if s in self.adjs:
+            return ("atom", s)
+        try:
+            node = self.parse_np(s)
+        except ParseFail:
+            raise
+        return node
+
+    # ------------------------------------------------------------- sentences
+
+    @staticmethod
+    def split_sentences(text):
+        return [s for s in SENT_SPLIT_RE.split(text.strip()) if s]
+
+    def parse_block(self, text, top=True):
+        text = text.strip()
+        sents = self.split_sentences(text)
+        if not sents:
+            raise ParseFail("empty block")
+
+        if sents[0].startswith(SEQ_MARKERS[0]):
+            return self._parse_seq(sents)
+        if any(s.startswith(PAR_MARKER) for s in sents):
+            return self._parse_par(sents)
+        return self._parse_frame_text(text, top)
+
+    def _consume_marker(self, sent, marker):
+        if not sent.startswith(marker):
+            return None
+        return sent[len(marker):]
+
+    def _parse_seq(self, sents):
+        chunks = []   # (marker, [sentences])
+        for s in sents:
+            hit = None
+            for mk in SEQ_MARKERS:
+                body = self._consume_marker(s, mk)
+                if body is not None:
+                    hit = (mk, body)
+                    break
+            if hit:
+                chunks.append([hit])
+            else:
+                if not chunks:
+                    raise ParseFail(f"seq chunk has no opening marker: {s!r}")
+                chunks[-1].append(("cont", s))
+        n = len(chunks)
+        kinds = [c[0][0] for c in chunks]
+        expected_first = SEQ_MARKERS[0]
+        if kinds[0] != expected_first:
+            raise ParseFail("seq does not open with 'First,'")
+        if n >= 3:
+            if kinds[-1] != SEQ_MARKERS[2] or any(k != SEQ_MARKERS[1] for k in kinds[1:-1]):
+                raise ParseFail(f"bad seq marker sequence: {kinds}")
+        elif n == 2:
+            if kinds[1] != SEQ_MARKERS[1]:
+                raise ParseFail("two-member seq must be First,/Then,")
+        members = []
+        for chunk in chunks:
+            body = " ".join(b for _, b in chunk)
+            members.append(self._parse_frame_text(body, top=False))
+        return ("frame", "seq", members)
+
+    def _parse_par(self, sents):
+        chunks = []
+        cur = []
+        for s in sents:
+            body = self._consume_marker(s, PAR_MARKER)
+            if body is not None:
+                chunks.append(cur)
+                cur = [body]
+            else:
+                cur.append(s)
+        chunks.append(cur)
+        if len(chunks) < 2:
+            raise ParseFail("par marker found but fewer than 2 chunks")
+        members = [self._parse_frame_text(" ".join(c), top=False) for c in chunks if c]
+        if len(members) < 2:
+            raise ParseFail("par needs >= 2 members")
+        return ("frame", "par", members)
+
+    def _parse_frame_text(self, t, top=True):
+        t = t.strip()
+
+        # cause: "<source> This causes <result>."
+        if CAUSE_SEP in t:
+            left, _, right = t.rpartition(CAUSE_SEP)
+            if not right.endswith("."):
+                raise ParseFail("cause tail missing period")
+            result = self.parse_np(right[:-1])
+            if result[0] != "atom" or self.v[result[1]].type != "noun":
+                raise ParseFail(f"cause result must be a noun: {right!r}")
+            source = self.parse_block(left, top=top)
+            return ("frame", "cause", [source, result])
+
+        # ban: "<force> pushes, but <rule> blocks it."
+        m = re.fullmatch(r"(.+) pushes, but (.+) blocks it\.", t)
+        if m:
+            force = self.parse_np(m.group(1))
+            rule = self.parse_np(m.group(2))
+            for node in (force, rule):
+                if node[0] != "atom" or self.v[node[1]].type != "noun":
+                    raise ParseFail(f"ban args must be noun atoms: {t!r}")
+            return ("frame", "ban", [force, rule])
+
+        # set: "Set <name> to <value>."  (connector-lowering may give "set ...")
+        m = re.fullmatch(r"[Ss]et ([A-Za-z_][A-Za-z0-9_]*) to (.+)\.", t)
+        if m:
+            name = m.group(1).lower()
+            value = self.parse_value(m.group(2))
+            return ("frame", "set", [("atom", name), value])
+
+        sents = self.split_sentences(t)
+        if len(sents) == 1:
+            s = sents[0][:-1] if sents[0].endswith(".") else sents[0]
+            toks = s.split(" ")
+
+            # quant: "<number> <plural>."
+            num_tok = toks[0].lower()
+            if len(toks) == 2 and (num_tok.isdigit() or num_tok in self.t["numword_to_int"]):
+                cands = self.plural.get(toks[1], [])
+                for root in cands:
+                    if self.v[root].countable:
+                        n = int(num_tok) if num_tok.isdigit() else self.t["numword_to_int"][num_tok]
+                        return ("frame", "quant", [("int", n), ("atom", root)])
+
+            # have: "<subj> is <adj>."
+            m = re.fullmatch(r"(.+) is ([a-z][a-z0-9_]*)", s)
+            if m and m.group(2) in self.adjs:
+                subj = self.parse_np(m.group(1))
+                if subj[0] == "atom" and self.v[subj[1]].type == "noun":
+                    return ("frame", "have", [subj, ("atom", m.group(2))])
+
+            # do: "<subj> <verb-conj> <obj>."
+            for i in range(1, len(toks) - 1):
+                for verb in sorted(self.conj.get(toks[i].lower(), [])):
+                    subj_s = " ".join(toks[:i])
+                    obj_s = " ".join(toks[i + 1:])
+                    try:
+                        subj = self.parse_np(subj_s)
+                        obj = self.parse_np(obj_s)
+                    except ParseFail:
+                        continue
+                    cand = ("frame", "do", [subj, ("atom", verb), obj])
+                    try:
+                        spine.validate(cand, self.v)
+                        return cand
+                    except spine.SpineError:
+                        continue
+
+        raise ParseFail(f"unrecognized pattern: {t!r}")
+
+    # ---------------------------------------------------------------- driver
+
+    def roundtrip(self, dense):
+        """dense -> english -> ast; returns (canonical_dense, english)."""
+        orig = spine.parse_dense(dense)
+        english = spine.render(orig, self.v)
+        parsed = self.parse_block(english, top=True)
+        spine.validate(parsed, self.v)
+        canon = spine.canonical(parsed)
+        orig_canon = spine.canonical(orig)
+        if canon != orig_canon:
+            raise ParseFail(f"canonical mismatch:\n  source: {orig_canon}\n  reparse: {canon}")
+        return canon, english
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("-v", "--verbose", action="store_true")
+    args = ap.parse_args()
+
+    vocab = spine.load_vocab()
+    rt = RoundTripper(vocab)
+    total = passed = failed = 0
+
+    for name in spine.SLICES:
+        items = spine.load_items(name)
+        sp = sf = 0
+        for item in items:
+            total += 1
+            iid = item.get("id", "?")
+            try:
+                rt.roundtrip(item["dense"])
+                sp += 1
+                passed += 1
+                if args.verbose:
+                    print(f"[PASS] {name}/{iid}")
+            except (spine.SpineError, ParseFail) as ex:
+                sf += 1
+                failed += 1
+                print(f"[FAIL] {name}/{iid}: {ex}", file=sys.stderr)
+        print(f"{name}: round-trip {sp}/{len(items)}")
+
+    print(f"roundtrip TOTAL: {passed}/{total} passed, {failed} failed")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()

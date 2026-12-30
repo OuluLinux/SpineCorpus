@@ -1,0 +1,86 @@
+# Spine grammar specification (skeleton v0)
+
+## Notation
+
+Dense form is positional and typed: each frame declares its roles by fixed
+position, so no role keywords are needed and parses are deterministic.
+
+```
+value   := atom | int | frame
+frame   := name '(' value (',' value)* ')'
+atom    := [a-z_][a-z0-9_]*        (must be a vocab root, except set-names)
+int     := [0-9]+
+```
+
+Canonical form has no whitespace: `do(engineer,fix,server)`. The parser is
+whitespace-tolerant; `canonical()` always emits the compact form. Stored
+`items.jsonl` strings must be canonical (enforced by `render_dense`).
+
+## Frames
+
+| Frame | Roles (positional) | Type constraints | Canonical English |
+|---|---|---|---|
+| `do` | agent, action, target | agent/target: noun atoms; action: verb atom | `The X <verb>s the Y.` |
+| `have` | entity, property | entity: noun; property: adj | `The X is P.` |
+| `set` | name, value | name: identifier or noun atom; value: int/noun/adj/quant | `Set N to V.` |
+| `seq` | members ≥2 | each member: leaf frame | `First, M1. Then, M2. Finally, M3.` |
+| `par` | members ≥2 | each member: leaf frame | `M1. At the same time, M2.` |
+| `quant` | count, kind | count: int ≥1; kind: countable noun | `<numword> <plurals>.` |
+| `cause` | source, result | source: leaf frame; result: noun atom | `<source>. This causes R.` |
+| `ban` | force, rule | both: noun atoms | `F pushes, but R blocks it.` |
+
+Frames map onto the universal spine primitives:
+
+| Primitive | Frame(s) | math | code | music | psych |
+|---|---|---|---|---|---|
+| process | `do` | operations | statements | playing | behaviors |
+| state | `have` | parity/size | flags | tempo/dynamics | moods |
+| reference | `set` | definitions | assignment | tuning/binding | association |
+| order | `seq` | derivations | execution | phrase motion | narrative arcs |
+| simultaneity | `par` | equation systems | concurrency | chords | co-affect |
+| quantity | `quant` | counts | sizes | beats/bars | episode counts |
+| causation | `cause` | — | error propagation | tension buildup | symptom formation |
+| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition |
+
+## Morphology & numerals
+
+- Verb conjugation: `-es` after s/x/z/ss/ch/sh; consonant+y → `-ies`; else
+  `-s`. Irregulars: go→goes, be→is, have→has, do→does.
+- Noun plurals are stored explicitly in `vocab.tsv` (column `plural`);
+  `--` marks uncountable (rejected by `quant`).
+- Articles come from the vocab `det` column (`the`/`a`/`none`); `none` nouns
+  render bare (identifiers).
+- Numerals render as words for 0–20, digits above. Same rule both directions.
+
+## Restrictions and why
+
+1. **Top level is a single frame.** Bare juxtaposition would need an implicit
+   "also" connective — ambiguous surface, deferred.
+2. **`seq`/`par` members are leaves.** Nesting compounds makes the connector
+   markers (`First,` / `At the same time,`) ambiguous for the reparsing side.
+3. **`cause` sources are leaves.** Decisive: `seq(A, cause(B,R))` and
+   `cause(seq(A,B), R)` render to the *identical* sentence
+   `"First, A. Then, B. This causes R."` One reading had to go; we kept the
+   nested-member reading (richer semantics) and forbade compound sources.
+4. **`do` arguments are atoms, not quant frames.** Number agreement
+   ("three notes count...") is deferred with recursion.
+
+These are skeleton boundaries, not design dogma — each lifts independently
+once the round-tripper grows corresponding patterns.
+
+## Adding content
+
+1. New roots → append rows to `spine/vocab.tsv` (6 tab-separated columns).
+2. New items → append JSON lines to `slices/<domain>/items.jsonl`:
+   `{"id": "<domain>-NNN", "domain": "<domain>", "dense": "...", "fusion": ["<other>"]}`
+   (`fusion` optional; list other domains whose roots the item uses).
+3. Run `tools/render.py`, then `tools/roundtrip.py` and `tools/stats.py`.
+   Everything must stay green; measure before claiming any corpus property.
+
+## Fusion policy
+
+An item is fusion when it composes roots from another domain non-trivially
+(e.g., rhythm arithmetic = music×math, algorithmic repetition = music×code,
+symptom counting = psych×math). Fusion tags feed the glue matrix in
+`tools/stats.py`. Target: every slice→slice direction represented; current
+skeleton already covers all six pairs.

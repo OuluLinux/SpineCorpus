@@ -1,0 +1,45 @@
+{"id": "math-001", "domain": "math", "dense": "quant(3,term)"}
+{"id": "math-002", "domain": "math", "dense": "quant(5,number)"}
+{"id": "math-003", "domain": "math", "dense": "quant(2,half)"}
+{"id": "math-004", "domain": "math", "dense": "quant(7,prime)"}
+{"id": "math-005", "domain": "math", "dense": "quant(10,number)"}
+{"id": "math-006", "domain": "math", "dense": "quant(1,difference)"}
+{"id": "math-007", "domain": "math", "dense": "quant(6,term)"}
+{"id": "math-008", "domain": "math", "dense": "quant(4,sum)"}
+{"id": "math-009", "domain": "math", "dense": "have(number,even)"}
+{"id": "math-010", "domain": "math", "dense": "have(number,odd)"}
+{"id": "math-011", "domain": "math", "dense": "have(total,larger)"}
+{"id": "math-012", "domain": "math", "dense": "have(value,smaller)"}
+{"id": "math-013", "domain": "math", "dense": "have(sum,even)"}
+{"id": "math-014", "domain": "math", "dense": "set(p,3)"}
+{"id": "math-015", "domain": "math", "dense": "set(q,7)"}
+{"id": "math-016", "domain": "math", "dense": "set(s,12)"}
+{"id": "math-017", "domain": "math", "dense": "set(t,p)"}
+{"id": "math-018", "domain": "math", "dense": "set(p,21)"}
+{"id": "math-019", "domain": "math", "dense": "set(t,100)"}
+{"id": "math-020", "domain": "math", "dense": "do(pattern,count,term)"}
+{"id": "math-021", "domain": "math", "dense": "do(sum,equal,total)"}
+{"id": "math-022", "domain": "math", "dense": "do(pattern,double,value)"}
+{"id": "math-023", "domain": "math", "dense": "do(sequence,measure,total)"}
+{"id": "math-024", "domain": "math", "dense": "do(total,count,number)"}
+{"id": "math-025", "domain": "math", "dense": "do(pattern,double,term)"}
+{"id": "math-026", "domain": "math", "dense": "do(number,multiply,total)"}
+{"id": "math-027", "domain": "math", "dense": "do(sequence,add,sum)"}
+{"id": "math-028", "domain": "math", "dense": "seq(set(p,2),set(q,3))"}
+{"id": "math-029", "domain": "math", "dense": "seq(quant(3,term),quant(4,term))"}
+{"id": "math-030", "domain": "math", "dense": "seq(have(number,even),set(p,8))"}
+{"id": "math-031", "domain": "math", "dense": "seq(set(p,1),do(pattern,double,value),do(pattern,double,value))"}
+{"id": "math-032", "domain": "math", "dense": "seq(do(pattern,count,term),do(total,double,value))"}
+{"id": "math-033", "domain": "math", "dense": "seq(have(total,larger),quant(5,number))"}
+{"id": "math-034", "domain": "math", "dense": "seq(set(s,4),set(t,s),do(pattern,count,term))"}
+{"id": "math-035", "domain": "math", "dense": "seq(quant(6,term),do(sequence,measure,total),have(total,larger))"}
+{"id": "math-036", "domain": "math", "dense": "par(do(pattern,double,value),do(sequence,measure,total))"}
+{"id": "math-037", "domain": "math", "dense": "par(do(sum,equal,total),do(pattern,count,term))"}
+{"id": "math-038", "domain": "math", "dense": "par(quant(3,term),have(value,smaller))"}
+{"id": "math-039", "domain": "math", "dense": "cause(set(p,9),limit)"}
+{"id": "math-040", "domain": "math", "dense": "ban(limit,rule)"}
+{"id": "math-041", "domain": "math", "dense": "do(pattern,repeat,term)", "fusion": ["music"]}
+{"id": "math-042", "domain": "math", "dense": "do(pattern,count,beat)", "fusion": ["music"]}
+{"id": "math-043", "domain": "math", "dense": "do(sequence,measure,tempo)", "fusion": ["music"]}
+{"id": "math-044", "domain": "math", "dense": "set(bar,quant(4,beat))", "fusion": ["music"]}
+{"id": "math-045", "domain": "math", "dense": "set(index,p)", "fusion": ["code"]}

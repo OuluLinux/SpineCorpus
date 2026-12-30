@@ -1,0 +1,45 @@
+math-001	Three terms.
+math-002	Five numbers.
+math-003	Two halves.
+math-004	Seven primes.
+math-005	Ten numbers.
+math-006	One differences.
+math-007	Six terms.
+math-008	Four sums.
+math-009	The number is even.
+math-010	The number is odd.
+math-011	The total is larger.
+math-012	The value is smaller.
+math-013	The sum is even.
+math-014	Set p to three.
+math-015	Set q to seven.
+math-016	Set s to twelve.
+math-017	Set t to p.
+math-018	Set p to 21.
+math-019	Set t to 100.
+math-020	The pattern counts the term.
+math-021	The sum equals the total.
+math-022	The pattern doubles the value.
+math-023	The sequence measures the total.
+math-024	The total counts the number.
+math-025	The pattern doubles the term.
+math-026	The number multiplies the total.
+math-027	The sequence adds the sum.
+math-028	First, set p to two. Then, set q to three.
+math-029	First, three terms. Then, four terms.
+math-030	First, the number is even. Then, set p to eight.
+math-031	First, set p to one. Then, the pattern doubles the value. Finally, the pattern doubles the value.
+math-032	First, the pattern counts the term. Then, the total doubles the value.
+math-033	First, the total is larger. Then, five numbers.
+math-034	First, set s to four. Then, set t to s. Finally, the pattern counts the term.
+math-035	First, six terms. Then, the sequence measures the total. Finally, the total is larger.
+math-036	The pattern doubles the value. At the same time, the sequence measures the total.
+math-037	The sum equals the total. At the same time, the pattern counts the term.
+math-038	Three terms. At the same time, the value is smaller.
+math-039	Set p to nine. This causes the limit.
+math-040	The limit pushes, but the rule blocks it.
+math-041	The pattern repeats the term.
+math-042	The pattern counts the beat.
+math-043	The sequence measures the tempo.
+math-044	Set bar to four beats.
+math-045	Set index to p.

@@ -1,0 +1,44 @@
+{"id": "music-001", "domain": "music", "dense": "do(bassoon,play,note)"}
+{"id": "music-002", "domain": "music", "dense": "do(flute,play,motif)"}
+{"id": "music-003", "domain": "music", "dense": "do(voice,sound,chord)"}
+{"id": "music-004", "domain": "music", "dense": "do(drum,play,beat)"}
+{"id": "music-005", "domain": "music", "dense": "do(clarinet,repeat,motif)"}
+{"id": "music-006", "domain": "music", "dense": "do(voice,play,scale)"}
+{"id": "music-007", "domain": "music", "dense": "do(oboe,play,melody)"}
+{"id": "music-008", "domain": "music", "dense": "do(voice,hold,note)"}
+{"id": "music-009", "domain": "music", "dense": "do(drum,play,rest)"}
+{"id": "music-010", "domain": "music", "dense": "do(bassoon,play,chord)"}
+{"id": "music-011", "domain": "music", "dense": "have(rhythm,fast)"}
+{"id": "music-012", "domain": "music", "dense": "have(melody,slow)"}
+{"id": "music-013", "domain": "music", "dense": "have(chord,loud)"}
+{"id": "music-014", "domain": "music", "dense": "have(note,soft)"}
+{"id": "music-015", "domain": "music", "dense": "have(tempo,fast)"}
+{"id": "music-016", "domain": "music", "dense": "have(scale,soft)"}
+{"id": "music-017", "domain": "music", "dense": "quant(4,beat)"}
+{"id": "music-018", "domain": "music", "dense": "quant(3,note)"}
+{"id": "music-019", "domain": "music", "dense": "quant(2,chord)"}
+{"id": "music-020", "domain": "music", "dense": "quant(8,bar)"}
+{"id": "music-021", "domain": "music", "dense": "quant(1,rest)"}
+{"id": "music-022", "domain": "music", "dense": "quant(5,voice)"}
+{"id": "music-023", "domain": "music", "dense": "quant(6,note)"}
+{"id": "music-024", "domain": "music", "dense": "par(do(bassoon,play,note),do(flute,play,note))"}
+{"id": "music-025", "domain": "music", "dense": "par(do(clarinet,play,motif),do(oboe,play,motif))"}
+{"id": "music-026", "domain": "music", "dense": "par(do(drum,play,beat),do(voice,sound,note))"}
+{"id": "music-027", "domain": "music", "dense": "par(do(voice,play,chord),do(drum,play,beat))"}
+{"id": "music-028", "domain": "music", "dense": "par(do(flute,play,scale),do(bassoon,play,scale))"}
+{"id": "music-029", "domain": "music", "dense": "seq(do(bassoon,play,note),do(flute,play,note))"}
+{"id": "music-030", "domain": "music", "dense": "seq(do(voice,play,scale),do(voice,play,motif),do(voice,hold,note))"}
+{"id": "music-031", "domain": "music", "dense": "seq(quant(4,beat),do(drum,play,beat))"}
+{"id": "music-032", "domain": "music", "dense": "seq(have(rhythm,fast),do(drum,play,beat))"}
+{"id": "music-033", "domain": "music", "dense": "seq(do(clarinet,repeat,motif),do(clarinet,repeat,motif))"}
+{"id": "music-034", "domain": "music", "dense": "seq(do(oboe,play,melody),do(voice,hold,note),do(drum,play,rest))"}
+{"id": "music-035", "domain": "music", "dense": "seq(do(flute,play,motif),do(bassoon,play,motif),do(voice,sound,chord),do(drum,play,beat))"}
+{"id": "music-036", "domain": "music", "dense": "cause(do(drum,play,beat),tension)"}
+{"id": "music-037", "domain": "music", "dense": "cause(do(clarinet,repeat,motif),tension)"}
+{"id": "music-038", "domain": "music", "dense": "ban(tension,rule)"}
+{"id": "music-039", "domain": "music", "dense": "ban(tension,key)"}
+{"id": "music-040", "domain": "music", "dense": "ban(motif,rule)"}
+{"id": "music-041", "domain": "music", "dense": "do(voice,count,beat)", "fusion": ["math"]}
+{"id": "music-042", "domain": "music", "dense": "do(melody,double,motif)", "fusion": ["math"]}
+{"id": "music-043", "domain": "music", "dense": "do(program,repeat,motif)", "fusion": ["code"]}
+{"id": "music-044", "domain": "music", "dense": "seq(do(program,repeat,motif),do(voice,play,motif))", "fusion": ["code"]}

@@ -1,0 +1,45 @@
+psych-001	The patient recalls the memory.
+psych-002	The patient avoids the fear.
+psych-003	The patient represses a wish.
+psych-004	The patient feels the anger.
+psych-005	The analyst notices a symptom.
+psych-006	The patient notices the dream.
+psych-007	A child feels the fear.
+psych-008	The patient feels a wish.
+psych-009	A child represses the fear.
+psych-010	The mind is quiet.
+psych-011	The mind is tense.
+psych-012	The memory is sad.
+psych-013	The patient is calm.
+psych-014	The session is tense.
+psych-015	A child is quiet.
+psych-016	Set link to a wish.
+psych-017	Set link to the memory.
+psych-018	Set state to calm.
+psych-019	Three dreams.
+psych-020	Two symptoms.
+psych-021	Five sessions.
+psych-022	One habits.
+psych-023	Four dreams.
+psych-024	The patient feels the fear. At the same time, the patient feels the anger.
+psych-025	The patient recalls the memory. At the same time, the patient notices the dream.
+psych-026	A wish pushes, but the rule blocks it. At the same time, the fear pushes, but the rule blocks it.
+psych-027	A child feels the fear. At the same time, the analyst notices a symptom.
+psych-028	First, the patient recalls the memory. Then, the patient avoids the fear. Finally, the patient repeats the habit.
+psych-029	First, the patient represses a wish. Then, the patient feels the anger. Finally, the analyst notices a symptom.
+psych-030	First, the mind is tense. Then, the patient avoids the fear.
+psych-031	First, a child feels the fear. Then, the patient notices the dream. Then, the patient represses a wish. Finally, the analyst notices a symptom.
+psych-032	First, set link to a wish. Then, the patient represses a wish.
+psych-033	First, the patient feels the anger. Then, the patient represses a wish. Finally, the patient avoids the fear.
+psych-034	A wish pushes, but the rule blocks it. This causes a symptom.
+psych-035	The patient represses a wish. This causes a symptom.
+psych-036	The mind is tense. This causes a symptom.
+psych-037	A child feels the fear. This causes the habit.
+psych-038	The patient avoids the fear. This causes the habit.
+psych-039	A wish pushes, but the rule blocks it.
+psych-040	The fear pushes, but the rule blocks it.
+psych-041	The tension pushes, but the rule blocks it.
+psych-042	The patient repeats the motif.
+psych-043	The analyst counts a symptom.
+psych-044	The session measures the fear.
+psych-045	Set link to three dreams.

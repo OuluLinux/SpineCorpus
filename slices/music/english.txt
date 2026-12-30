@@ -1,0 +1,44 @@
+music-001	The bassoon plays the note.
+music-002	The flute plays the motif.
+music-003	The voice sounds the chord.
+music-004	The drum plays the beat.
+music-005	The clarinet repeats the motif.
+music-006	The voice plays the scale.
+music-007	The oboe plays the melody.
+music-008	The voice holds the note.
+music-009	The drum plays the rest.
+music-010	The bassoon plays the chord.
+music-011	The rhythm is fast.
+music-012	The melody is slow.
+music-013	The chord is loud.
+music-014	The note is soft.
+music-015	The tempo is fast.
+music-016	The scale is soft.
+music-017	Four beats.
+music-018	Three notes.
+music-019	Two chords.
+music-020	Eight bars.
+music-021	One rests.
+music-022	Five voices.
+music-023	Six notes.
+music-024	The bassoon plays the note. At the same time, the flute plays the note.
+music-025	The clarinet plays the motif. At the same time, the oboe plays the motif.
+music-026	The drum plays the beat. At the same time, the voice sounds the note.
+music-027	The voice plays the chord. At the same time, the drum plays the beat.
+music-028	The flute plays the scale. At the same time, the bassoon plays the scale.
+music-029	First, the bassoon plays the note. Then, the flute plays the note.
+music-030	First, the voice plays the scale. Then, the voice plays the motif. Finally, the voice holds the note.
+music-031	First, four beats. Then, the drum plays the beat.
+music-032	First, the rhythm is fast. Then, the drum plays the beat.
+music-033	First, the clarinet repeats the motif. Then, the clarinet repeats the motif.
+music-034	First, the oboe plays the melody. Then, the voice holds the note. Finally, the drum plays the rest.
+music-035	First, the flute plays the motif. Then, the bassoon plays the motif. Then, the voice sounds the chord. Finally, the drum plays the beat.
+music-036	The drum plays the beat. This causes the tension.
+music-037	The clarinet repeats the motif. This causes the tension.
+music-038	The tension pushes, but the rule blocks it.
+music-039	The tension pushes, but the key blocks it.
+music-040	The motif pushes, but the rule blocks it.
+music-041	The voice counts the beat.
+music-042	The melody doubles the motif.
+music-043	The program repeats the motif.
+music-044	First, the program repeats the motif. Then, the voice plays the motif.

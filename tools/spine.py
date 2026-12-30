@@ -1,0 +1,454 @@
+"""SpineCorpus spine grammar engine.
+
+Dense notation: positional, typed frames over a closed vocabulary.
+
+    frame(arg, arg, ...)      args are atoms, integers, or nested frames
+
+Frames (skeleton v0):
+
+    do(agent, action, target)     process applied to an entity
+    have(entity, property)        state attribution
+    set(name, value)              binding / reference
+    seq(a, b, ...)                ordered composition   (>= 2 leaf members)
+    par(a, b, ...)                simultaneous parts    (>= 2 leaf members)
+    quant(count, kind)            quantity + kind
+    cause(source, result)         causation / temporal depth
+    ban(force, rule)              constraint / inhibition
+
+Canonical dense form: no whitespace, e.g.  do(engineer,fix,server)
+The parser is whitespace-tolerant; canonical() always emits the compact form.
+
+Skeleton restrictions (see spine/grammar.md):
+  * top level is a single frame (no bare juxtaposition lists)
+  * seq/par members are leaf frames only: do/have/set/quant/ban/cause
+  * cause sources are leaf frames only (never seq/par) -- otherwise
+    "First, A. Then, B. This causes R." would be ambiguous between
+    seq(A, cause(B, R)) and cause(seq(A, B), R)
+  * do agents/targets are noun atoms (no quant frames inside do)
+  * numerals render as words up to twenty, digits above
+"""
+
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+VOCAB_PATH = os.path.join(ROOT, "spine", "vocab.tsv")
+
+NUMWORDS = {
+    0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+    6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+    11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen",
+    15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen",
+    19: "nineteen", 20: "twenty",
+}
+
+IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
+
+LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause")
+COMPOUND_FRAMES = ("seq", "par")
+
+# frame name -> (min_args, max_args or None)
+FRAME_ARITY = {
+    "do": (3, 3),
+    "have": (2, 2),
+    "set": (2, 2),
+    "seq": (2, None),
+    "par": (2, None),
+    "quant": (2, 2),
+    "cause": (2, 2),
+    "ban": (2, 2),
+}
+
+
+class SpineError(Exception):
+    pass
+
+
+class VocabEntry:
+    __slots__ = ("root", "domain", "type", "det", "plural", "gloss")
+
+    def __init__(self, root, domain, type_, det, plural, gloss):
+        self.root = root
+        self.domain = domain
+        self.type = type_          # noun | verb | adj
+        self.det = det             # the | a | none
+        self.plural = plural       # display plural, "--" if uncountable/na
+        self.gloss = gloss
+
+    @property
+    def countable(self):
+        return self.type == "noun" and self.plural != "--"
+
+
+def load_vocab(path=None):
+    path = path or VOCAB_PATH
+    entries = {}
+    with open(path, encoding="utf-8") as fh:
+        for lineno, line in enumerate(fh, 1):
+            line = line.rstrip("\n")
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) != 6:
+                raise SpineError(f"vocab.tsv:{lineno}: expected 6 tab-separated columns, got {len(parts)}")
+            root, domain, type_, det, plural, gloss = parts
+            if root in entries:
+                raise SpineError(f"vocab.tsv:{lineno}: duplicate root '{root}'")
+            entries[root] = VocabEntry(root, domain, type_, det, plural, gloss)
+    if not entries:
+        raise SpineError(f"vocab.tsv: no entries loaded from {path}")
+    return entries
+
+
+# --------------------------------------------------------------------------
+# tokenizer + dense parser
+# --------------------------------------------------------------------------
+
+TOKEN_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*|[0-9]+|[(),]|\S")
+
+
+def _tokenize(s):
+    toks = []
+    pos = 0
+    while pos < len(s):
+        if s[pos].isspace():
+            pos += 1
+            continue
+        m = TOKEN_RE.match(s, pos)
+        if not m:
+            raise SpineError(f"unexpected character {s[pos]!r} at offset {pos}")
+        toks.append(m.group(0))
+        pos = m.end()
+    return toks
+
+
+def parse_dense(s):
+    """Parse a dense string into an AST.
+
+    AST nodes: ("int", n) | ("atom", word) | ("frame", name, [values])
+    """
+    toks = _tokenize(s)
+    if not toks:
+        raise SpineError("empty dense string")
+    state = {"i": 0}
+    ast = _parse_value(toks, state)
+    if state["i"] != len(toks):
+        raise SpineError(f"trailing tokens after frame: {toks[state['i']:]!r}")
+    return ast
+
+
+def _parse_value(toks, state):
+    if state["i"] >= len(toks):
+        raise SpineError("unexpected end of input")
+    tok = toks[state["i"]]
+    if tok.isdigit():
+        state["i"] += 1
+        return ("int", int(tok))
+    if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", tok):
+        # possibly a frame call
+        if state["i"] + 1 < len(toks) and toks[state["i"] + 1] == "(":
+            name = tok
+            state["i"] += 2  # skip name and '('
+            args = []
+            if toks[state["i"]] != ")":
+                while True:
+                    args.append(_parse_value(toks, state))
+                    if toks[state["i"]] == ",":
+                        state["i"] += 1
+                        continue
+                    break
+            if toks[state["i"]] != ")":
+                raise SpineError(f"missing ',' or ')' in frame {name}(...)")
+            state["i"] += 1  # skip ')'
+            return ("frame", name, args)
+        state["i"] += 1
+        return ("atom", tok)
+    raise SpineError(f"unexpected token {tok!r}")
+
+
+def canonical(ast):
+    kind = ast[0]
+    if kind == "int":
+        return str(ast[1])
+    if kind == "atom":
+        return ast[1]
+    name, args = ast[1], ast[2]
+    return name + "(" + ",".join(canonical(a) for a in args) + ")"
+
+
+# --------------------------------------------------------------------------
+# validation
+# --------------------------------------------------------------------------
+
+IDENT_RE = re.compile(r"^[a-z_][a-z0-9_]*$")
+
+
+def validate(ast, vocab, top=True):
+    """Type-check an AST against the vocabulary. Raises SpineError."""
+    _validate(ast, vocab, top, trail=())
+
+
+def _validate(node, vocab, top, trail):
+    kind = node[0]
+    if kind == "int":
+        return
+    if kind == "atom":
+        if node[1] not in vocab:
+            raise SpineError(f"unknown root '{node[1]}' {'->'.join(trail) or '(top)'}")
+        return
+    name, args = node[1], node[2]
+    where = "->".join(trail + (name,)) or "(top)"
+
+    if name not in FRAME_ARITY:
+        raise SpineError(f"unknown frame '{name}' at {where}")
+    lo, hi = FRAME_ARITY[name]
+    if len(args) < lo or (hi is not None and len(args) > hi):
+        raise SpineError(f"frame {name} expects {lo}..{hi or 'inf'} args, got {len(args)} at {where}")
+
+    if name == "do":
+        agent, action, target = args
+        _require_noun(agent, vocab, f"{where}/agent")
+        if action[0] != "atom" or action[1] not in vocab or vocab[action[1]].type != "verb":
+            raise SpineError(f"do/action must be a known verb atom at {where}, got {_brief(action)}")
+        _require_noun(target, vocab, f"{where}/target")
+    elif name == "have":
+        ent, prop = args
+        _require_noun(ent, vocab, f"{where}/entity")
+        if prop[0] != "atom" or prop[1] not in vocab or vocab[prop[1]].type != "adj":
+            raise SpineError(f"have/property must be a known adj atom at {where}, got {_brief(prop)}")
+    elif name == "set":
+        nm, val = args
+        if nm[0] != "atom":
+            raise SpineError(f"set/name must be an atom at {where}")
+        ok = nm[1] in vocab and vocab[nm[1]].type == "noun"
+        ident = bool(IDENT_RE.fullmatch(nm[1])) and nm[1] not in vocab
+        if not (ok or ident):
+            raise SpineError(f"set/name '{nm[1]}' must be a known noun or a lowercase identifier at {where}")
+        _check_settable(val, vocab, where)
+    elif name in COMPOUND_FRAMES:
+        for idx, a in enumerate(args):
+            if a[0] != "frame":
+                raise SpineError(f"{name} member {idx} must be a frame at {where}, got {_brief(a)}")
+            if a[1] in COMPOUND_FRAMES:
+                raise SpineError(
+                    f"{name} member {idx} must be a leaf frame "
+                    f"(nested {a[1]} forbidden in skeleton) at {where}")
+            _validate(a, vocab, False, trail + (name, f"#{idx}"))
+    elif name == "quant":
+        cnt, kindv = args
+        if cnt[0] != "int" or cnt[1] < 1:
+            raise SpineError(f"quant/count must be a positive integer at {where}, got {_brief(cnt)}")
+        if kindv[0] != "atom" or kindv[1] not in vocab:
+            raise SpineError(f"quant/kind must be a known root atom at {where}, got {_brief(kindv)}")
+        elif not vocab[kindv[1]].countable:
+            raise SpineError(f"quant/kind '{kindv[1]}' is uncountable at {where}")
+    elif name == "cause":
+        src, res = args
+        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban"):
+            raise SpineError(
+                f"cause/source must be a leaf frame (do/have/set/quant/ban) at {where}, got {_brief(src)}")
+        _validate(src, vocab, False, trail + (name, "source"))
+        if res[0] != "atom" or res[1] not in vocab or vocab[res[1]].type != "noun":
+            raise SpineError(f"cause/result must be a known noun atom at {where}, got {_brief(res)}")
+    elif name == "ban":
+        force, rule = args
+        _require_noun(force, vocab, f"{where}/force")
+        _require_noun(rule, vocab, f"{where}/rule")
+
+    for idx, a in enumerate(args if name not in COMPOUND_FRAMES else args):
+        if a[0] == "frame":
+            _validate(a, vocab, False, trail + (name, f"#{idx}"))
+
+
+def _require_noun(node, vocab, where):
+    if node[0] != "atom" or node[1] not in vocab or vocab[node[1]].type != "noun":
+        raise SpineError(f"{where} must be a known noun atom, got {_brief(node)}")
+
+
+def _check_settable(val, vocab, where):
+    k = val[0]
+    if k == "int":
+        return
+    if k == "atom":
+        if val[1] not in vocab:
+            raise SpineError(f"set/value unknown root '{val[1]}' at {where}")
+        if vocab[val[1]].type not in ("noun", "adj"):
+            raise SpineError(f"set/value must be noun/adj/int/quant at {where}, got verb '{val[1]}'")
+        return
+    if k == "frame" and val[1] == "quant":
+        _validate(val, vocab, False, ("set", "value"))
+        return
+    raise SpineError(f"set/value must be noun/adj/int/quant at {where}, got {_brief(val)}")
+
+
+def _brief(node):
+    if node[0] == "atom":
+        return f"atom({node[1]})"
+    if node[0] == "int":
+        return f"int({node[1]})"
+    return f"frame({node[1]},...)"
+
+
+# --------------------------------------------------------------------------
+# morphology + rendering
+# --------------------------------------------------------------------------
+
+def conjugate(verb):
+    if verb in IRREGULAR_VERBS:
+        return IRREGULAR_VERBS[verb]
+    if verb.endswith(("s", "x", "z", "ss", "ch", "sh")):
+        return verb + "es"
+    if verb.endswith("y") and len(verb) > 1 and verb[-2] not in "aeiou":
+        return verb[:-1] + "ies"
+    return verb + "s"
+
+
+def numword(n):
+    return NUMWORDS.get(n, str(n))
+
+
+def cap(s):
+    return s[:1].upper() + s[1:] if s else s
+
+
+def lower1(s):
+    return s[:1].lower() + s[1:] if s else s
+
+
+class Renderer:
+    def __init__(self, vocab):
+        self.v = vocab
+
+    def np(self, root):
+        """Noun phrase without trailing period, mid-sentence casing."""
+        e = self.v[root]
+        return e.root if e.det == "none" else f"{e.det} {e.root}"
+
+    def quant_phrase(self, n, kind):
+        return f"{numword(n)} {self.v[kind].plural}"
+
+    def sentence(self, ast):
+        """Render any frame as one or more sentences (canonical)."""
+        return self._render(ast)
+
+    def _value_phrase(self, node):
+        k = node[0]
+        if k == "int":
+            return numword(node[1])
+        if k == "atom":
+            e = self.v[node[1]]
+            if e.type == "noun":
+                return self.np(node[1])
+            return node[1]  # adj bare
+        if k == "frame" and node[1] == "quant":
+            return self.quant_phrase(node[2][0][1], node[2][1][1])
+        raise SpineError(f"cannot render value {_brief(node)}")
+
+    def _render(self, ast):
+        name = ast[1]
+        args = ast[2]
+        if name == "do":
+            agent, action, target = args
+            return f"{cap(self.np(agent[1]))} {conjugate(action[1])} {self.np(target[1])}."
+        if name == "have":
+            ent, prop = args
+            return f"{cap(self.np(ent[1]))} is {prop[1]}."
+        if name == "set":
+            nm, val = args
+            return f"Set {nm[1]} to {self._value_phrase(val)}."
+        if name == "quant":
+            n, kind = args
+            return f"{cap(self.quant_phrase(n[1], kind[1]))}."
+        if name == "ban":
+            force, rule = args
+            return f"{cap(self.np(force[1]))} pushes, but {self.np(rule[1])} blocks it."
+        if name == "cause":
+            src, res = args
+            return self._render(src) + f" This causes {self.np(res[1])}."
+        if name == "seq":
+            parts = [self._render(m) for m in args]
+            n = len(parts)
+            out = []
+            for i, p in enumerate(parts):
+                if i == 0:
+                    out.append("First, " + lower1(p))
+                elif i == n - 1 and n >= 3:
+                    out.append("Finally, " + lower1(p))
+                else:
+                    out.append("Then, " + lower1(p))
+            return " ".join(out)
+        if name == "par":
+            parts = [self._render(m) for m in args]
+            out = [parts[0]]
+            for p in parts[1:]:
+                out.append("At the same time, " + lower1(p))
+            return " ".join(out)
+        raise SpineError(f"cannot render frame {name}")
+
+
+def render(ast, vocab):
+    """Validate + canonically render a parsed AST. Returns English text."""
+    validate(ast, vocab)
+    r = Renderer(vocab)
+    text = r.sentence(ast)
+    # collapse accidental double spaces, keep single spacing canonical
+    return re.sub(r" {2,}", " ", text).strip()
+
+
+def render_dense(dense, vocab):
+    """ Convenience: dense string -> validated canonical dense + English. """
+    ast = parse_dense(dense)
+    can = canonical(ast)
+    if can != dense.strip():
+        raise SpineError(f"dense string is not canonical:\n  stored: {dense}\n  canon : {can}")
+    return can, render(ast, vocab)
+
+
+# --------------------------------------------------------------------------
+# shared lookup tables for the English parser (used by roundtrip.py)
+# --------------------------------------------------------------------------
+
+def reverse_tables(vocab):
+    conj_to_verb = {}
+    for root, e in vocab.items():
+        if e.type == "verb":
+            conj_to_verb.setdefault(conjugate(root), []).append(root)
+    plural_to_noun = {}
+    for root, e in vocab.items():
+        if e.type == "noun" and e.plural != "--":
+            plural_to_noun.setdefault(e.plural, []).append(root)
+    numword_to_int = {w: n for n, w in NUMWORDS.items()}
+    nouns = {r for r, e in vocab.items() if e.type == "noun"}
+    adjs = {r for r, e in vocab.items() if e.type == "adj"}
+    return {
+        "conj_to_verb": conj_to_verb,
+        "plural_to_noun": plural_to_noun,
+        "numword_to_int": numword_to_int,
+        "nouns": nouns,
+        "adjs": adjs,
+    }
+
+
+SLICES = ("math", "code", "music", "psych")
+
+
+def slice_dir(name):
+    return os.path.join(ROOT, "slices", name)
+
+
+def load_items(slice_name):
+    import json
+    path = os.path.join(slice_dir(slice_name), "items.jsonl")
+    items = []
+    with open(path, encoding="utf-8") as fh:
+        for lineno, line in enumerate(fh, 1):
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                items.append(json.loads(line))
+            except json.JSONDecodeError as ex:
+                raise SpineError(f"{slice_name}/items.jsonl:{lineno}: bad JSON ({ex})")
+    return items

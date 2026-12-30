@@ -1,0 +1,115 @@
+# SpineCorpus closed vocabulary (skeleton v0)
+# columns: root	domain	type	det	plural	gloss
+# type: noun|verb|adj   det: the|a|none (nouns) or "-"   plural: "--" = uncountable
+# domain: spine|math|code|music|psych
+thing	spine	noun	the	things	generic object
+part	spine	noun	the	parts	component
+group	spine	noun	the	groups	collection
+force	spine	noun	the	forces	driving pressure
+rule	spine	noun	the	rules	constraint or norm
+event	spine	noun	the	events	occurrence
+state	spine	noun	the	states	condition
+change	spine	noun	the	changes	transformation
+link	spine	noun	the	links	connection
+sign	spine	noun	the	signs	indicator
+number	math	noun	the	numbers	count or numeral
+sum	math	noun	the	sums	addition result
+term	math	noun	the	terms	sequence element
+sequence	math	noun	the	sequences	ordered list
+pattern	math	noun	the	patterns	regularity
+prime	math	noun	the	primes	divisible-only-by-one number
+total	math	noun	the	totals	grand amount
+value	math	noun	the	values	assigned quantity
+half	math	noun	the	halves	one of two parts
+difference	math	noun	the	differences	subtraction result
+limit	math	noun	the	limits	boundary value
+even	math	adj	-	-	divisible by two
+odd	math	adj	-	-	not divisible by two
+larger	math	adj	-	-	greater in size
+smaller	math	adj	-	-	lesser in size
+add	math	verb	-	-	combine quantities
+multiply	math	verb	-	-	scale by repeated addition
+divide	math	verb	-	-	split into equal parts
+equal	math	verb	-	-	match in value
+count	math	verb	-	-	recur over items
+measure	math	verb	-	-	assign a quantity to
+double	math	verb	-	-	two-times
+p	math	noun	none	-	loop identifier
+q	math	noun	none	-	loop identifier
+s	math	noun	none	-	sequence position identifier
+t	math	noun	none	-	timer identifier
+program	code	noun	the	programs	runnable instruction set
+function	code	noun	the	functions	named reusable block
+variable	code	noun	the	variables	named storage slot
+list	code	noun	the	lists	ordered collection
+index	code	noun	the	indexes	position marker
+error	code	noun	the	errors	failure signal
+file	code	noun	the	files	stored data container
+loop	code	noun	the	loops	repeating structure
+condition	code	noun	the	conditions	true-false test
+i	code	noun	none	-	loop counter identifier
+n	code	noun	none	-	integer identifier
+x	code	noun	none	-	generic value identifier
+flag	code	noun	none	-	on-off identifier
+on	code	adj	-	-	active state
+off	code	adj	-	-	inactive state
+broken	code	adj	-	-	not working
+ready	code	adj	-	-	prepared to run
+call	code	verb	-	-	invoke a function
+assign	code	verb	-	-	bind value to name
+read	code	verb	-	-	fetch from source
+write	code	verb	-	-	send to destination
+print	code	verb	-	-	display output
+check	code	verb	-	-	verify a condition
+sort	code	verb	-	-	order a list
+find	code	verb	-	-	locate an item
+replace	code	verb	-	-	substitute one item for another
+note	music	noun	the	notes	pitched sound unit
+chord	music	noun	the	chords	simultaneous notes
+scale	music	noun	the	scales	ascending note ladder
+motif	music	noun	the	motifs	short recurring figure
+melody	music	noun	the	melodies	tuneful line
+rhythm	music	noun	the	rhythms	duration pattern
+beat	music	noun	the	beats	time-unit pulse
+bar	music	noun	the	bars	measure span
+key	music	noun	the	keys	pitch-center system
+tempo	music	noun	the	tempos	speed marking
+voice	music	noun	the	voices	singer or player line
+bassoon	music	noun	the	bassoons	double-reed instrument
+flute	music	noun	the	flutes	woodwind instrument
+oboe	music	noun	the	oboes	woodwind instrument
+clarinet	music	noun	the	clarinets	woodwind instrument
+drum	music	noun	the	drums	percussion instrument
+rest	music	noun	the	rests	silence span
+tension	music	noun	the	tensions	dissonant pressure
+loud	music	adj	-	-	volume high
+soft	music	adj	-	-	volume low
+fast	music	adj	-	-	speed high
+slow	music	adj	-	-	speed low
+play	music	verb	-	-	produce a note or figure
+sound	music	verb	-	-	emit audibly
+rise	music	verb	-	-	go upward in pitch
+fall	music	verb	-	-	go downward in pitch
+hold	music	verb	-	-	sustain a duration
+repeat	music	verb	-	-	do again
+wish	psych	noun	a	wishes	desiring impulse
+fear	psych	noun	the	--	alarm response (uncountable)
+anger	psych	noun	the	--	hostile impulse (uncountable)
+memory	psych	noun	the	memories	past record
+dream	psych	noun	the	dreams	sleep narrative
+symptom	psych	noun	a	symptoms	expressed conflict
+habit	psych	noun	the	habits	repeated behavior
+patient	psych	noun	the	patients	person in treatment
+analyst	psych	noun	the	analysts	treating listener
+session	psych	noun	the	sessions	talking hour
+mind	psych	noun	the	minds	mental organ
+child	psych	noun	a	children	young person
+quiet	psych	adj	-	-	at peace
+calm	psych	adj	-	-	untroubled
+tense	psych	adj	-	-	stretched with strain
+sad	psych	adj	-	-	low in mood
+recall	psych	verb	-	-	bring back to mind
+avoid	psych	verb	-	-	keep away from
+repress	psych	verb	-	-	push out of awareness
+feel	psych	verb	-	-	experience emotionally
+notice	psych	verb	-	-	become aware of
