@@ -28,6 +28,8 @@ Relation frames (args are noun atoms, like ban):
 Logic frames:
 
     not(frame)                    negation; operand is a do/have/same frame
+    if(test, then, else)          conditional; operands are single-sentence
+                                  leaf frames (never cause, never nested if)
 
 Canonical dense form: no whitespace, e.g.  do(engineer,fix,server)
 The parser is whitespace-tolerant; canonical() always emits the compact form.
@@ -60,7 +62,7 @@ NUMWORDS = {
 
 IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
 
-LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause", "not",
+LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause", "not", "if",
                "need", "later", "correlate", "same", "prefer", "view")
 COMPOUND_FRAMES = ("seq", "par")
 
@@ -81,6 +83,7 @@ FRAME_ARITY = {
     "prefer": (3, 3),
     "view": (3, 3),
     "not": (1, 1),
+    "if": (3, 3),
 }
 
 # relation frames: arguments are noun atoms (like ban); view/b may also be an adj
@@ -88,6 +91,12 @@ RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer", "view")
 
 # frames whose operand `not` may wrap
 NEGATABLE_FRAMES = ("do", "have", "same")
+
+# frames usable as if()-operands: single-sentence leaves only. `cause` is
+# excluded because its surface is two sentences ("... This causes R.") which
+# cannot join into one comma-linked conditional; nested `if` forbidden too.
+IF_OPERAND_FRAMES = ("do", "have", "set", "quant", "ban", "not",
+                     "need", "later", "correlate", "same", "prefer", "view")
 
 
 class SpineError(Exception):
@@ -292,6 +301,14 @@ def _validate(node, vocab, top, trail):
                 f"not/operand must be a {'/'.join(NEGATABLE_FRAMES)} frame at {where}, "
                 f"got {_brief(inner)}")
         _validate(inner, vocab, False, trail + (name,))
+    elif name == "if":
+        role = ("test", "then", "else")
+        for idx, a in enumerate(args):
+            if a[0] != "frame" or a[1] not in IF_OPERAND_FRAMES:
+                raise SpineError(
+                    f"if/{role[idx]} must be a single-sentence leaf frame "
+                    f"(at {where}), got {_brief(a)}")
+            _validate(a, vocab, False, trail + (name, f"#{idx}"))
     elif name == "view":
         # perspective relation: from/a are noun standpoints; b may also be an
         # adjective ("From above, the river appears shallow.")
@@ -448,6 +465,9 @@ class Renderer:
                 return f"{cap(self.np(ent[1]))} is not {prop[1]}."
             a, b = iargs
             return f"{cap(self.np(a[1]))} is not the same as {self.np(b[1])}."
+        if name == "if":
+            parts = [self._lower_first(self._render(a)[:-1]) for a in args]
+            return f"If {parts[0]}, then {parts[1]}, otherwise {parts[2]}."
         if name == "cause":
             src, res = args
             return self._render(src) + f" This causes {self.np(res[1])}."

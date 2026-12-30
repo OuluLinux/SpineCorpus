@@ -67,3 +67,4 @@
 {"id": "psych-067", "domain": "psych", "dense": "do(analyst,notice,reference)", "fusion": ["meta"]}
 {"id": "psych-068", "domain": "psych", "dense": "do(analyst,expand,symptom)", "fusion": ["meta"]}
 {"id": "psych-069", "domain": "psych", "dense": "par(do(analyst,notice,reference),do(patient,repress,name))", "fusion": ["meta"]}
+{"id": "psych-070", "domain": "psych", "dense": "if(ban(wish,rule),do(patient,feel,symptom),have(patient,healthy))"}

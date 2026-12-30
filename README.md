@@ -5,7 +5,7 @@ tiny model can look *seriously smart* on stage.
 
 The idea: natural language like English is information-dense per syllable but
 wasteful for machines (ambiguity, function words, irregular morphology). So we
-synthesized a **shared spine grammar** — fifteen universal frames over a
+synthesized a **shared spine grammar** — sixteen universal frames over a
 closed vocabulary — and instantiated it in eighteen **domain-native
 vocabularies**:
 math, code, music, psychoanalysis, history, computer science, sailing,
@@ -36,11 +36,13 @@ and reparse identically. Even dates fit: `set(war,1939)` → *Set war to 1939.*
 
 ```
 spine/vocab.tsv        closed vocabulary (root, domain, type, det, plural, gloss)
+spine/antonyms.tsv     antonym registry (pair + binary/scalar class) for the not-lint
 slices/<domain>/       items.jsonl (dense source of truth) + english.txt (generated)
 tools/spine.py         grammar engine: parser, validator, canonicalizer, renderer
 tools/render.py        dense -> English expansion (--check verifies committed output)
 tools/roundtrip.py     English -> dense reparse; canonical diff vs. source
 tools/stats.py         coverage / frame-use / glue-matrix measurements
+tools/notlint.py       negation census: FLIP/SCALAR/GAP per not(...) occurrence
 demos/                 per-slice demonstration recipes
 ```
 
@@ -51,17 +53,18 @@ python3 tools/render.py          # regenerate slices/*/english.txt
 python3 tools/render.py --check  # verify committed english.txt matches (CI-style)
 python3 tools/roundtrip.py       # prove dense <-> English integrity (-v for detail)
 python3 tools/stats.py           # measure the corpus before trusting any claim about it
+python3 tools/notlint.py         # census of negations; flags vocabulary gaps
 ```
 
 ## Skeleton status (measured 2026-12-30)
 
-- 883 items across eighteen slices: math 45, code 43, music 44, psych 69,
+- 886 items across eighteen slices: math 45, code 43, music 44, psych 70,
   history 45, cs 45, sailing 46, physics 45, politics 49, deps 45,
-  parallels 45, times 45, meta 57, religion 76, nature 47, body 45,
-  law 45, space 47
+  parallels 45, times 45, meta 57, religion 76, nature 48, body 45,
+  law 46, space 47
 - 506 vocabulary roots (hyphenated compounds allowed); 98.8% used anywhere
   (6 dormant reserved roots)
-- Round-trip: 883/883 passed, 0 invalid, 0 render failures
+- Round-trip: 886/886 passed, 0 invalid, 0 render failures
 - meta was the first slice using all twelve frames; religion now spans all
   fifteen (it carries `prefer`, `view` and `not`: "From the immature, the
   god appears as the father. At the same time, from the mature, the god
@@ -70,7 +73,7 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 308 fusion-tagged items (cross-domain glue); the original four slices still
+- 309 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it — e.g. `same(sauna,church)` (body↔religion),
   `need(verdict,evidence)`+`do(astronomer,check,telescope)` chains

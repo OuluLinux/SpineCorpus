@@ -43,3 +43,4 @@ law-042	The judge is the same as the priest. At the same time, the court is the 
 law-043	The verdict is fair. At the same time, the judge is fair.
 law-044	First, the witness describes the crime. Then, the judge checks the evidence. Finally, the verdict is fair.
 law-045	The witness accuses the thief. This causes the trial.
+law-046	If the thief is guilty, then the judge arrests the thief, otherwise the judge defends the right.

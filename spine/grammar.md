@@ -31,6 +31,7 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `prefer` | a, b, c | all: noun atoms | `A prefers B over C.` |
 | `view` | from, a, b | from/a: noun atoms; b: noun or adj atom | `From F, A appears as B.` |
 | `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
+| `if` | test, then, else | each operand: single-sentence leaf frame | `If A, then B, otherwise C.` |
 | `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
 | `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
 | `correlate` | a, b: paired factors | both: noun atoms | `The X correlates with the Y.` |
@@ -49,9 +50,22 @@ with the older templates (verified against every committed `english.txt`).
 `not(frame)` is the first logic frame: its operand must be a `do`, `have`, or
 `same` frame — never another `not`, so double negation cannot arise. Like the
 relation frames it is a leaf (legal `seq`/`par` member and `cause` source).
-Negating other frames would need one new template per frame shape; that
-generalization (along with questions, conjunctions, and arithmetic) is the
-roadmap beyond skeleton v0.
+
+`if(test, then, else)` is the second: a conditional *operator* over
+propositions — distinct from the ternary *relations* (`prefer`/`view`), which
+assert facts between noun atoms. Its operands must be single-sentence leaf
+frames; `cause` is excluded because its surface is two sentences
+("... This causes R.") that cannot join into one comma-linked conditional,
+and nested `if` is forbidden until recursion lifts. `if` is a legal
+`seq`/`par` member but not a `cause` source. Negating other frame shapes
+would need one new template per shape; conjunctions (`and`/`or`) and
+arithmetic remain the roadmap beyond skeleton v0.
+
+Negation governance: an occurrence of `not` signals a property whose positive
+term may be missing. `tools/notlint.py` censuses every negation against
+`spine/antonyms.tsv` (pairs tagged `binary` = safely restatable, `scalar` =
+opposing ends of a scale where flipping would be unsound) and reports GAPs —
+register an antonym there or consciously keep the negative form.
 
 Frames map onto the universal spine primitives:
 
@@ -107,7 +121,8 @@ once the round-tripper grows corresponding patterns.
 2. New items → append JSON lines to `slices/<domain>/items.jsonl`:
    `{"id": "<domain>-NNN", "domain": "<domain>", "dense": "...", "fusion": ["<other>"]}`
    (`fusion` optional; list other domains whose roots the item uses).
-3. Run `tools/render.py`, then `tools/roundtrip.py` and `tools/stats.py`.
+3. Run `tools/render.py`, then `tools/roundtrip.py` and `tools/stats.py`
+   (plus `tools/notlint.py` when touching negations).
    Everything must stay green; measure before claiming any corpus property.
 
 ## Fusion policy

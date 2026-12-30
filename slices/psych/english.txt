@@ -67,3 +67,4 @@ psych-066	The patient avoids the name. This causes a symptom.
 psych-067	The analyst notices the reference.
 psych-068	The analyst expands a symptom.
 psych-069	The analyst notices the reference. At the same time, the patient represses the name.
+psych-070	If a wish pushes, but the rule blocks it, then the patient feels a symptom, otherwise the patient is healthy.

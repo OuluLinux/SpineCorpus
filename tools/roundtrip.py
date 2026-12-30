@@ -153,6 +153,22 @@ class RoundTripper:
     def _parse_frame_text(self, t, top=True):
         t = t.strip()
 
+        # if: "If <test>, then <b1>, otherwise <b2>."  (conditional operator;
+        # branches render as period-stripped single sentences, so re-append
+        # the period before parsing each clause back)
+        m = re.fullmatch(r"[Ii]f (.+), then (.+), otherwise (.+)\.", t)
+        if m:
+            parts = []
+            for g in m.groups():
+                clause = g.strip()
+                node = self.parse_block(clause if clause.endswith(".") else clause + ".",
+                                        top=False)
+                if node[0] != "frame" or node[1] not in spine.IF_OPERAND_FRAMES:
+                    raise ParseFail(
+                        f"if operands must be single-sentence leaf frames: {t!r}")
+                parts.append(node)
+            return ("frame", "if", parts)
+
         # cause: "<source> This causes <result>."
         if CAUSE_SEP in t:
             left, _, right = t.rpartition(CAUSE_SEP)

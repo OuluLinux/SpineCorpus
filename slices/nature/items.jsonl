@@ -45,3 +45,4 @@
 {"id": "nature-045", "domain": "nature", "dense": "seq(later(autumn,summer),later(winter,autumn))", "fusion": ["history"]}
 {"id": "nature-046", "domain": "nature", "dense": "par(view(summer,forest,green),view(winter,forest,bare))"}
 {"id": "nature-047", "domain": "nature", "dense": "view(above,river,shallow)", "fusion": ["sailing", "space"]}
+{"id": "nature-048", "domain": "nature", "dense": "if(do(sun,melt,ice),have(ground,wet),have(ground,dry))", "fusion": ["space"]}

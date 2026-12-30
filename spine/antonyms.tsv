@@ -1,0 +1,10 @@
+# Antonym registry for the not-lint (tools/notlint.py).
+# Columns: root_a <TAB> root_b <TAB> class
+#   binary — complementary pair; "not B" may be restated as "A" in this corpus
+#   scalar — opposing ends of a scale; flipping is UNSOUND (middle values exist)
+# A property used under not(have(X,p)) with no row here is a vocabulary gap:
+# the negation signals a missing proper positive term.
+guilty	innocent	binary
+sick	healthy	binary
+warm	cold	scalar
+wet	dry	scalar

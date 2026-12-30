@@ -45,3 +45,4 @@ nature-044	The winter freezes the lake. At the same time, the person walks the f
 nature-045	First, the autumn comes after the summer. Then, the winter comes after the autumn.
 nature-046	From the summer, the forest appears as green. At the same time, from the winter, the forest appears as bare.
 nature-047	From above, the river appears as shallow.
+nature-048	If the sun melts the ice, then the ground is wet, otherwise the ground is dry.
