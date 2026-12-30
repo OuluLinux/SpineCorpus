@@ -1,0 +1,45 @@
+{"id": "space-001", "domain": "space", "dense": "same(star,sun)"}
+{"id": "space-002", "domain": "space", "dense": "do(sun,shine,sky)"}
+{"id": "space-003", "domain": "space", "dense": "do(moon,reflect,sun)"}
+{"id": "space-004", "domain": "space", "dense": "do(moon,circle,earth)"}
+{"id": "space-005", "domain": "space", "dense": "do(astronomer,check,telescope)", "fusion": ["code"]}
+{"id": "space-006", "domain": "space", "dense": "do(astronomer,spin,telescope)"}
+{"id": "space-007", "domain": "space", "dense": "need(orbit,gravity)"}
+{"id": "space-008", "domain": "space", "dense": "need(moon,earth)"}
+{"id": "space-009", "domain": "space", "dense": "need(astronomer,telescope)"}
+{"id": "space-010", "domain": "space", "dense": "later(dawn,dusk)"}
+{"id": "space-011", "domain": "space", "dense": "later(dawn,night)", "fusion": ["sailing"]}
+{"id": "space-012", "domain": "space", "dense": "later(dusk,day)", "fusion": ["sailing"]}
+{"id": "space-013", "domain": "space", "dense": "par(have(day,bright),have(night,dark))", "fusion": ["sailing"]}
+{"id": "space-014", "domain": "space", "dense": "correlate(cloud,rain)", "fusion": ["nature"]}
+{"id": "space-015", "domain": "space", "dense": "correlate(sun,day)"}
+{"id": "space-016", "domain": "space", "dense": "correlate(dusk,night)", "fusion": ["sailing"]}
+{"id": "space-017", "domain": "space", "dense": "correlate(gravity,earth)"}
+{"id": "space-018", "domain": "space", "dense": "correlate(planet,earth)"}
+{"id": "space-019", "domain": "space", "dense": "ban(day,cloud)"}
+{"id": "space-020", "domain": "space", "dense": "ban(moon,sun)"}
+{"id": "space-021", "domain": "space", "dense": "set(year,365)", "fusion": ["politics"]}
+{"id": "space-022", "domain": "space", "dense": "quant(7,planet)"}
+{"id": "space-023", "domain": "space", "dense": "quant(3,star)"}
+{"id": "space-024", "domain": "space", "dense": "quant(10,comet)"}
+{"id": "space-025", "domain": "space", "dense": "have(sky,black)"}
+{"id": "space-026", "domain": "space", "dense": "have(star,bright)"}
+{"id": "space-027", "domain": "space", "dense": "have(comet,distant)"}
+{"id": "space-028", "domain": "space", "dense": "have(earth,distant)"}
+{"id": "space-029", "domain": "space", "dense": "have(dawn,bright)"}
+{"id": "space-030", "domain": "space", "dense": "have(dusk,dark)", "fusion": ["sailing"]}
+{"id": "space-031", "domain": "space", "dense": "seq(do(sun,shine,sky),do(moon,circle,earth))"}
+{"id": "space-032", "domain": "space", "dense": "seq(do(astronomer,check,telescope),do(astronomer,spin,telescope))"}
+{"id": "space-033", "domain": "space", "dense": "seq(later(dawn,night),later(dusk,day))", "fusion": ["sailing"]}
+{"id": "space-034", "domain": "space", "dense": "par(do(sun,shine,sky),do(moon,reflect,sun))"}
+{"id": "space-035", "domain": "space", "dense": "par(need(orbit,gravity),need(moon,earth))"}
+{"id": "space-036", "domain": "space", "dense": "par(have(sky,black),have(star,bright))"}
+{"id": "space-037", "domain": "space", "dense": "par(ban(moon,sun),ban(day,cloud))"}
+{"id": "space-038", "domain": "space", "dense": "par(have(day,bright),have(dawn,bright))", "fusion": ["sailing"]}
+{"id": "space-039", "domain": "space", "dense": "seq(have(sky,black),do(astronomer,check,telescope),have(star,bright))", "fusion": ["code"]}
+{"id": "space-040", "domain": "space", "dense": "seq(do(sun,shine,sky),do(astronomer,check,telescope),do(moon,circle,earth))", "fusion": ["code"]}
+{"id": "space-041", "domain": "space", "dense": "seq(do(moon,reflect,sun),do(moon,circle,earth),do(astronomer,check,telescope))", "fusion": ["code"]}
+{"id": "space-042", "domain": "space", "dense": "cause(do(astronomer,check,telescope),evidence)", "fusion": ["code", "law"]}
+{"id": "space-043", "domain": "space", "dense": "need(telescope,evidence)", "fusion": ["law"]}
+{"id": "space-044", "domain": "space", "dense": "do(moon,shine,sky)"}
+{"id": "space-045", "domain": "space", "dense": "seq(have(dusk,dark),have(night,black))", "fusion": ["sailing"]}

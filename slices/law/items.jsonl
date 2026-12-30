@@ -1,0 +1,45 @@
+{"id": "law-001", "domain": "law", "dense": "seq(do(witness,accuse,thief),do(judge,check,evidence),have(verdict,fair))", "fusion": ["code"]}
+{"id": "law-002", "domain": "law", "dense": "need(verdict,evidence)"}
+{"id": "law-003", "domain": "law", "dense": "correlate(crime,punishment)", "fusion": ["religion"]}
+{"id": "law-004", "domain": "law", "dense": "same(thief,sin)", "fusion": ["religion"]}
+{"id": "law-005", "domain": "law", "dense": "same(witness,eye)", "fusion": ["body"]}
+{"id": "law-006", "domain": "law", "dense": "same(judge,priest)", "fusion": ["religion"]}
+{"id": "law-007", "domain": "law", "dense": "same(court,temple)", "fusion": ["religion"]}
+{"id": "law-008", "domain": "law", "dense": "same(law,right)", "fusion": ["politics"]}
+{"id": "law-009", "domain": "law", "dense": "later(trial,crime)"}
+{"id": "law-010", "domain": "law", "dense": "later(verdict,trial)"}
+{"id": "law-011", "domain": "law", "dense": "need(right,evidence)"}
+{"id": "law-012", "domain": "law", "dense": "ban(thief,right)"}
+{"id": "law-013", "domain": "law", "dense": "ban(crime,right)"}
+{"id": "law-014", "domain": "law", "dense": "have(thief,guilty)"}
+{"id": "law-015", "domain": "law", "dense": "have(thief,innocent)"}
+{"id": "law-016", "domain": "law", "dense": "have(judge,fair)"}
+{"id": "law-017", "domain": "law", "dense": "have(verdict,fair)"}
+{"id": "law-018", "domain": "law", "dense": "do(judge,check,evidence)", "fusion": ["code"]}
+{"id": "law-019", "domain": "law", "dense": "do(witness,describe,crime)", "fusion": ["religion"]}
+{"id": "law-020", "domain": "law", "dense": "do(judge,arrest,thief)"}
+{"id": "law-021", "domain": "law", "dense": "do(witness,accuse,thief)"}
+{"id": "law-022", "domain": "law", "dense": "do(judge,defend,right)"}
+{"id": "law-023", "domain": "law", "dense": "cause(do(judge,arrest,thief),verdict)"}
+{"id": "law-024", "domain": "law", "dense": "need(trial,witness)"}
+{"id": "law-025", "domain": "law", "dense": "need(judge,right)"}
+{"id": "law-026", "domain": "law", "dense": "need(evidence,witness)"}
+{"id": "law-027", "domain": "law", "dense": "correlate(evidence,truth)", "fusion": ["times"]}
+{"id": "law-028", "domain": "law", "dense": "correlate(crime,guilt)", "fusion": ["religion"]}
+{"id": "law-029", "domain": "law", "dense": "correlate(verdict,truth)", "fusion": ["times"]}
+{"id": "law-030", "domain": "law", "dense": "correlate(thief,night)", "fusion": ["sailing"]}
+{"id": "law-031", "domain": "law", "dense": "correlate(thief,risk)", "fusion": ["religion"]}
+{"id": "law-032", "domain": "law", "dense": "quant(3,witness)"}
+{"id": "law-033", "domain": "law", "dense": "par(have(thief,innocent),have(thief,guilty))"}
+{"id": "law-034", "domain": "law", "dense": "par(ban(thief,right),ban(crime,right))"}
+{"id": "law-035", "domain": "law", "dense": "par(need(verdict,evidence),need(trial,witness))"}
+{"id": "law-036", "domain": "law", "dense": "par(do(witness,accuse,thief),do(judge,defend,right))"}
+{"id": "law-037", "domain": "law", "dense": "par(do(judge,defend,right),do(witness,describe,crime))", "fusion": ["religion"]}
+{"id": "law-038", "domain": "law", "dense": "seq(do(witness,accuse,thief),do(judge,arrest,thief),have(thief,guilty))"}
+{"id": "law-039", "domain": "law", "dense": "seq(do(judge,defend,right),do(judge,check,evidence))", "fusion": ["code"]}
+{"id": "law-040", "domain": "law", "dense": "seq(later(verdict,trial),later(trial,crime))"}
+{"id": "law-041", "domain": "law", "dense": "par(do(witness,accuse,thief),do(judge,check,evidence))", "fusion": ["code"]}
+{"id": "law-042", "domain": "law", "dense": "par(same(judge,priest),same(court,temple))", "fusion": ["religion"]}
+{"id": "law-043", "domain": "law", "dense": "par(have(verdict,fair),have(judge,fair))"}
+{"id": "law-044", "domain": "law", "dense": "seq(do(witness,describe,crime),do(judge,check,evidence),have(verdict,fair))", "fusion": ["code", "religion"]}
+{"id": "law-045", "domain": "law", "dense": "cause(do(witness,accuse,thief),trial)"}

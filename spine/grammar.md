@@ -28,31 +28,33 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `quant` | count, kind | count: int ≥1; kind: countable noun | `<numword> <plurals>.` |
 | `cause` | source, result | source: leaf frame; result: noun atom | `<source>. This causes R.` |
 | `ban` | force, rule | both: noun atoms | `F pushes, but R blocks it.` |
+| `prefer` | a, b, c | all: noun atoms | `A prefers B over C.` |
 | `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
 | `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
 | `correlate` | a, b: paired factors | both: noun atoms | `The X correlates with the Y.` |
 | `same` | a, b: equivalent kinds | both: noun atoms | `The X is the same as the Y.` |
 
-The four relation frames (`need`/`later`/`correlate`/`same`) are binary over
-noun atoms like `ban`, and are full leaf citizens: legal `seq`/`par` members
-and legal `cause` sources. Their canonical English surfaces contain no frame
-keyword collisions with the older templates (verified against every committed
-`english.txt`).
+The relation frames ride the same rails: `need`/`later`/`correlate`/`same` are
+binary over noun atoms like `ban`; `prefer` is ternary —
+`prefer(A,B,C)` renders *"A prefers B over C."* All five are full leaf
+citizens: legal `seq`/`par` members and legal `cause` sources. Their canonical
+English surfaces contain no frame keyword collisions with the older templates
+(verified against every committed `english.txt`).
 
 Frames map onto the universal spine primitives:
 
-| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics | deps | parallels | times | meta | religion |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting | supply chains | recalling | record-editing | prep & derivation ops | worship & confession |
-| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness | broken/finite sources | lone self | modernity | potential↔actual declarations | sacredness & tension |
-| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms | source wiring | identity | era anchors (ints) | level anchors (ints) | commandment anchors (ints) |
-| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations | dependency walks | equivalence arcs | technology chains | prepare→compile pipelines | confess→absolve→quiet arcs |
-| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures | paired needs | twin recollections | write‖fabricate | compose‖weave | bless‖forgive |
-| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises | chains & delays | citizens & thoughts | years & decades | stages & clauses | gods (three) |
-| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest | missing file→error | wage-need→anger | fabricate→illusion | unresolved name→error | blocked wish→guilt |
-| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power | fuel limits | hunger vs rule | truth vs winner | imposition vs substitution | idol vs god; miracle vs rule |
-| relation | `need`/`later`/`correlate`/`prefer` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present | need chains, cpp-after-meta | prefer chords of maturity |
-| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter | — | other ↔ self | — | composition ↔ weaving, meta ↔ self | god ↔ father, analyst ↔ priest |
+| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics | deps | parallels | times | meta | religion | nature | body | law | space |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting | supply chains | recalling | record-editing | prep & derivation ops | worship & confession | foraging & fishing | eating, drinking & healing | accusation, arrest & defense | shining, reflecting & observing |
+| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness | broken/finite sources | lone self | modernity | potential↔actual declarations | sacredness & tension | ice, wetness & greenery | tiredness, sickness & health | guilt & innocence | brightness & darkness |
+| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms | source wiring | identity | era anchors (ints) | level anchors (ints) | commandment anchors (ints) | — | — | — | year anchor (int) |
+| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations | dependency walks | equivalence arcs | technology chains | prepare→compile pipelines | confess→absolve→quiet arcs | harvest walks & season rotation | meal-to-coffee & sick-to-well arcs | witness→judge→verdict chains | diurnal sequences |
+| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures | paired needs | twin recollections | write‖fabricate | compose‖weave | bless‖forgive | paired harvests | food‖drink & tired‖sore chords | prosecution‖defense pairings | day‖night brightness chords |
+| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises | chains & delays | citizens & thoughts | years & decades | stages & clauses | gods (three) | berries & stones | coffees & meals | witnesses | planets, stars & comets |
+| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest | missing file→error | wage-need→anger | fabricate→illusion | unresolved name→error | blocked wish→guilt | cold snow→famine | salt→thirst | arrest→verdict | observation→evidence |
+| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power | fuel limits | hunger vs rule | truth vs winner | imposition vs substitution | idol vs god; miracle vs rule | fisher vs ice, berry vs frost | sleep vs coffee | thief & crime vs right | moon vs sun; day vs clouds |
+| relation | `need`/`later`/`correlate`/`prefer` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present | need chains, cpp-after-meta | prefer chords of maturity | mushroom–rain coupling & season order | pain–symptom pairing & blood–heart ties | evidence–truth chains | orbit–gravity needs & dawn→dusk order |
+| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter | — | other ↔ self | — | composition ↔ weaving, meta ↔ self | god ↔ father, analyst ↔ priest | frost ↔ ice | hunger ↔ wish, sauna ↔ church | judge ↔ priest, court ↔ temple, thief ↔ sin | star ↔ sun |
 
 ## Morphology & numerals
 
@@ -103,6 +105,7 @@ An item is fusion when it composes roots from another domain non-trivially
 symptom counting = psych×math, tax-hike→anger = politics×psych). Fusion tags
 feed the glue matrix in `tools/stats.py`. The original four slices cover all
 six mutual pairs; the extension slices (history, cs, sailing, physics,
-politics, deps, parallels, times, meta, religion) glue into the core and each
+politics, deps, parallels, times, meta, religion, nature, body, law, space)
+glue into the core and each
 other wherever content calls for it —
 direction coverage is a measurement, not a claim (run `tools/stats.py`).

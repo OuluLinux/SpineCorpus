@@ -425,4 +425,99 @@ mature	psych	noun	the	--	grown past needing the father-imago
 immature	psych	noun	the	--	still living for the father-imago
 psychoanalysis	psych	noun	none	--	the talking cure that reads symptoms
 populist-religion	religion	noun	none	--	belief sold to the crowd as its own
+church	religion	noun	the	churches	congregation house
 enjoy	psych	verb	-	-	take pleasure in
+# --- nature: Finnish outdoors, seasons, berry_and_mushroom talk ---
+rain	nature	noun	the	rains	water from the sky
+snow	nature	noun	the	snows	falling frozen water
+ice	nature	noun	the	--	frozen water surface (uncountable)
+summer	nature	noun	the	summers	hot season
+autumn	nature	noun	the	autumns	turning season
+spring	nature	noun	the	springs	thawing season
+forest	nature	noun	the	forests	wooded land
+lake	nature	noun	the	lakes	inland water body
+stone	nature	noun	the	stones	hard rock
+moss	nature	noun	the	mosses	soft ground cover
+berry	nature	noun	the	berries	small forest fruit
+mushroom	nature	noun	the	mushrooms	forest cap fungus
+ground	nature	noun	the	grounds	earth surface underfoot
+frost	nature	noun	the	frosts	white edge of cold
+freeze	nature	verb	-	-	turn to ice
+melt	nature	verb	-	-	turn back to water
+gather	nature	verb	-	-	pick from the wild
+fish	nature	verb	-	-	catch in water
+walk	nature	verb	-	-	go on foot
+grow	nature	verb	-	-	come up and increase
+wet	nature	adj	-	-	covered in water
+dry	nature	adj	-	-	free of moisture
+warm	nature	adj	-	-	mildly hot
+green	nature	adj	-	-	full of leaf
+bare	nature	adj	-	-	stripped of leaf
+sweet	nature	adj	-	-	sugared to the tongue
+icy	nature	adj	-	-	turned to ice-feel
+# --- body: eating, drinking, aching, mending, the sauna ---
+body	body	noun	the	bodies	whole frame
+head	body	noun	the	heads	top seat
+heart	body	noun	the	hearts	blood pump
+blood	body	noun	none	--	life fluid (uncountable)
+breath	body	noun	the	breaths	pulled air
+eye	body	noun	the	eyes	seeing organ
+tooth	body	noun	the	teeth	chewing plates
+bone	body	noun	the	bones	dry frame rods
+skin	body	noun	the	skins	outer wrap
+pain	body	noun	the	pains	hurt felt
+meal	body	noun	the	meals	eaten time
+bread	body	noun	the	breads	loaf staple
+coffee	body	noun	the	coffees	dark brew cup
+salt	body	noun	none	--	seasoned mineral (uncountable)
+sauna	body	noun	the	saunas	heat room of the folk
+thirst	body	noun	none	--	wanting of drink (uncountable)
+doctor	body	noun	the	doctors	mender of flesh
+water	body	noun	the	waters	drinking fluid
+eat	body	verb	-	-	take food in
+drink	body	verb	-	-	take liquid in
+heal	body	verb	-	-	mend without help
+sick	body	adj	-	-	needing cure
+tired	body	adj	-	-	needing rest
+hungry	body	adj	-	-	wanting food
+healthy	body	adj	-	-	running well
+sore	body	adj	-	-	aching-to-touch
+# --- law: court, witness, verdict — institutions read like religion ---
+judge	law	noun	the	judges	keeper of verdict
+court	law	noun	the	courts	hall of judgment
+trial	law	noun	the	trials	weighing event
+witness	law	noun	the	witnesses	seen-it-one
+verdict	law	noun	the	verdicts	settled word
+crime	law	noun	the	crimes	broken law
+thief	law	noun	the	thieves	taker-in-dark
+right	law	noun	the	rights	owed claim
+evidence	law	noun	the	evidences	what points at crime
+accuse	law	verb	-	-	name as wrongdoer
+defend	law	verb	-	-	speak for
+arrest	law	verb	-	-	seize and hold
+innocent	law	adj	-	-	not-guilty
+guilty	law	adj	-	-	owed-pain true
+fair	law	adj	-	-	even-handed
+# --- space: sky above, sun_and_moon machinery, the far gatherers ---
+star	space	noun	the	stars	sun-kin lights
+moon	space	noun	the	moons	night-light
+sun	space	noun	the	suns	day-fire
+sky	space	noun	the	skies	overhead reach
+earth	space	noun	proper	--	the grounded planet we stand on
+orbit	space	noun	the	orbits	circling paths
+comet	space	noun	the	comets	tailed visitors
+planet	space	noun	the	planets	wandering lights
+dawn	space	noun	none	--	first light (uncountable)
+dusk	space	noun	none	--	last light (uncountable)
+cloud	space	noun	the	clouds	gathered vapor
+gravity	space	noun	none	--	pulling of masses (uncountable)
+telescope	space	noun	the	telescopes	far-gatherer
+astronomer	space	noun	the	astronomers	star readers
+day	space	noun	the	days	lighted span
+spin	space	verb	-	-	turn around
+circle	space	verb	-	-	travel around
+shine	space	verb	-	-	send light
+reflect	space	verb	-	-	throw light back
+bright	space	adj	-	-	full of light
+black	space	adj	-	-	absence of light
+distant	space	adj	-	-	far off

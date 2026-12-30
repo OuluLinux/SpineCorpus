@@ -1,0 +1,45 @@
+body-001	The body is tired.
+body-002	The head is sore.
+body-003	The body is sick.
+body-004	The heart is healthy.
+body-005	The person is tired.
+body-006	The sauna is warm.
+body-007	The body is healthy.
+body-008	The eye is tired.
+body-009	The person is hungry.
+body-010	The bread is dry.
+body-011	The skin is bare.
+body-012	The pain correlates with a symptom.
+body-013	The hunger is the same as a wish.
+body-014	The sauna is the same as the church.
+body-015	The tooth is the same as the stone.
+body-016	The meal is the same as the ritual.
+body-017	The body needs the food.
+body-018	The person needs thirst.
+body-019	The pain needs the doctor.
+body-020	The breath needs the body.
+body-021	The person eats salt. This causes thirst.
+body-022	Blood correlates with the heart.
+body-023	The coffee correlates with the sleep.
+body-024	The illness correlates with the pain.
+body-025	The sleep pushes, but the coffee blocks it.
+body-026	The person eats the bread.
+body-027	The person drinks the coffee.
+body-028	The person drinks the water.
+body-029	The person eats salt.
+body-030	The doctor heals the pain.
+body-031	The doctor heals the breath.
+body-032	The body heals the pain.
+body-033	Two coffees.
+body-034	Three meals.
+body-035	The doctor checks the bone.
+body-036	The person eats the meal. At the same time, the person drinks the coffee.
+body-037	The body is tired. At the same time, the head is sore.
+body-038	The body is healthy. At the same time, the body is tired.
+body-039	The body needs the food. At the same time, the body needs the water.
+body-040	The person is hungry. At the same time, the body is tired.
+body-041	First, the person eats the meal. Then, the person drinks the coffee.
+body-042	First, the body is sick. Then, the doctor heals the pain. Finally, the body is healthy.
+body-043	First, the person drinks the coffee. Then, the person walks the forest.
+body-044	First, the person eats salt. Then, the person drinks the water.
+body-045	First, the person drinks the coffee. Then, the doctor heals the pain.

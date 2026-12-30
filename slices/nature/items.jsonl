@@ -1,0 +1,45 @@
+{"id": "nature-001", "domain": "nature", "dense": "later(spring,winter)"}
+{"id": "nature-002", "domain": "nature", "dense": "later(summer,spring)"}
+{"id": "nature-003", "domain": "nature", "dense": "later(autumn,summer)"}
+{"id": "nature-004", "domain": "nature", "dense": "later(winter,autumn)", "fusion": ["history"]}
+{"id": "nature-005", "domain": "nature", "dense": "seq(later(spring,winter),later(summer,spring),later(autumn,summer),later(winter,autumn))", "fusion": ["history"]}
+{"id": "nature-006", "domain": "nature", "dense": "have(lake,icy)"}
+{"id": "nature-007", "domain": "nature", "dense": "have(forest,green)"}
+{"id": "nature-008", "domain": "nature", "dense": "have(ground,wet)"}
+{"id": "nature-009", "domain": "nature", "dense": "have(snow,cold)", "fusion": ["history"]}
+{"id": "nature-010", "domain": "nature", "dense": "have(forest,bare)"}
+{"id": "nature-011", "domain": "nature", "dense": "have(spring,warm)"}
+{"id": "nature-012", "domain": "nature", "dense": "have(berry,sweet)"}
+{"id": "nature-013", "domain": "nature", "dense": "have(moss,wet)"}
+{"id": "nature-014", "domain": "nature", "dense": "have(stone,dry)"}
+{"id": "nature-015", "domain": "nature", "dense": "do(person,gather,berry)", "fusion": ["religion"]}
+{"id": "nature-016", "domain": "nature", "dense": "do(group,gather,mushroom)"}
+{"id": "nature-017", "domain": "nature", "dense": "do(fisher,fish,lake)", "fusion": ["sailing"]}
+{"id": "nature-018", "domain": "nature", "dense": "do(person,walk,forest)", "fusion": ["religion"]}
+{"id": "nature-019", "domain": "nature", "dense": "do(winter,freeze,lake)", "fusion": ["history"]}
+{"id": "nature-020", "domain": "nature", "dense": "do(sun,melt,ice)", "fusion": ["space"]}
+{"id": "nature-021", "domain": "nature", "dense": "do(forest,grow,mushroom)"}
+{"id": "nature-022", "domain": "nature", "dense": "cause(have(snow,cold),famine)", "fusion": ["history"]}
+{"id": "nature-023", "domain": "nature", "dense": "need(fisher,lake)", "fusion": ["sailing"]}
+{"id": "nature-024", "domain": "nature", "dense": "correlate(mushroom,rain)"}
+{"id": "nature-025", "domain": "nature", "dense": "correlate(ground,rain)"}
+{"id": "nature-026", "domain": "nature", "dense": "correlate(forest,lake)"}
+{"id": "nature-027", "domain": "nature", "dense": "correlate(snow,ice)"}
+{"id": "nature-028", "domain": "nature", "dense": "quant(3,berry)"}
+{"id": "nature-029", "domain": "nature", "dense": "quant(4,stone)"}
+{"id": "nature-030", "domain": "nature", "dense": "ban(fisher,ice)", "fusion": ["sailing"]}
+{"id": "nature-031", "domain": "nature", "dense": "ban(berry,frost)"}
+{"id": "nature-032", "domain": "nature", "dense": "same(frost,ice)"}
+{"id": "nature-033", "domain": "nature", "dense": "par(have(lake,icy),have(ground,wet))"}
+{"id": "nature-034", "domain": "nature", "dense": "par(do(person,walk,forest),do(fisher,fish,lake))", "fusion": ["religion", "sailing"]}
+{"id": "nature-035", "domain": "nature", "dense": "par(do(person,gather,berry),do(group,gather,mushroom))", "fusion": ["religion"]}
+{"id": "nature-036", "domain": "nature", "dense": "par(need(fisher,lake),correlate(mushroom,rain))", "fusion": ["sailing"]}
+{"id": "nature-037", "domain": "nature", "dense": "seq(do(person,walk,forest),do(person,gather,berry))", "fusion": ["religion"]}
+{"id": "nature-038", "domain": "nature", "dense": "seq(do(person,gather,berry),do(person,eat,berry))", "fusion": ["body"]}
+{"id": "nature-039", "domain": "nature", "dense": "seq(have(ground,wet),do(forest,grow,mushroom))"}
+{"id": "nature-040", "domain": "nature", "dense": "seq(do(fisher,fish,lake),do(person,gather,berry))", "fusion": ["sailing", "religion"]}
+{"id": "nature-041", "domain": "nature", "dense": "seq(have(snow,cold),do(person,walk,forest))", "fusion": ["history", "religion"]}
+{"id": "nature-042", "domain": "nature", "dense": "need(berry,forest)"}
+{"id": "nature-043", "domain": "nature", "dense": "correlate(stone,moss)"}
+{"id": "nature-044", "domain": "nature", "dense": "par(do(winter,freeze,lake),do(person,walk,forest))", "fusion": ["history", "religion"]}
+{"id": "nature-045", "domain": "nature", "dense": "seq(later(autumn,summer),later(winter,autumn))", "fusion": ["history"]}

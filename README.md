@@ -6,13 +6,14 @@ tiny model can look *seriously smart* on stage.
 The idea: natural language like English is information-dense per syllable but
 wasteful for machines (ambiguity, function words, irregular morphology). So we
 synthesized a **shared spine grammar** — thirteen universal frames over a
-closed vocabulary — and instantiated it in fourteen **domain-native
+closed vocabulary — and instantiated it in eighteen **domain-native
 vocabularies**:
 math, code, music, psychoanalysis, history, computer science, sailing,
 particle physics, political commentary, dependencies, parallels, times, meta
 (the prep stage to C++ — substitution levels, derivation rules,
-composition/weaving), and religion (shallow surface belief read through
-psychoanalysis — god as father-imago, prayer as wished, ritual as habit).
+composition/weaving), religion (shallow surface belief read through
+psychoanalysis — god as father-imago, prayer as wished, ritual as habit),
+nature & seasons, body & food, law & court, and space & sky.
 Every item exists twice: once as
 compact dense notation (source of truth), once as mechanically rendered
 canonical English (`tools/render.py` generates it; nothing is hand-written
@@ -54,21 +55,25 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 690 items across fourteen slices: math 45, code 43, music 44, psych 69,
+- 870 items across eighteen slices: math 45, code 43, music 44, psych 69,
   history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
-  parallels 45, times 45, meta 57, religion 72
-- 411 vocabulary roots (hyphenated compounds allowed); 98.5% used anywhere
+  parallels 45, times 45, meta 57, religion 72, nature 45, body 45,
+  law 45, space 45
+- 502 vocabulary roots (hyphenated compounds allowed); 98.8% used anywhere
   (6 dormant reserved roots)
-- Round-trip: 690/690 passed, 0 invalid, 0 render failures
+- Round-trip: 870/870 passed, 0 invalid, 0 render failures
 - meta was the first slice using all twelve frames; religion now spans all
   thirteen (it carries the `prefer` frame: "the immature prefers the god
   over collective-illusion");
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 225 fusion-tagged items (cross-domain glue); the original four slices still
+- 299 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
-  calls for it (full matrix in `tools/stats.py` output)
+  calls for it — e.g. `same(sauna,church)` (body↔religion),
+  `need(verdict,evidence)`+`do(astronomer,check,telescope)` chains
+  (law↔space), frost↔ice parity (nature) (full matrix in `tools/stats.py`
+  output)
 
 ## Grammar restrictions (skeleton v0)
 

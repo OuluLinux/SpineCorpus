@@ -1,0 +1,45 @@
+law-001	First, the witness accuses the thief. Then, the judge checks the evidence. Finally, the verdict is fair.
+law-002	The verdict needs the evidence.
+law-003	The crime correlates with the punishment.
+law-004	The thief is the same as the sin.
+law-005	The witness is the same as the eye.
+law-006	The judge is the same as the priest.
+law-007	The court is the same as the temple.
+law-008	The law is the same as the right.
+law-009	The trial comes after the crime.
+law-010	The verdict comes after the trial.
+law-011	The right needs the evidence.
+law-012	The thief pushes, but the right blocks it.
+law-013	The crime pushes, but the right blocks it.
+law-014	The thief is guilty.
+law-015	The thief is innocent.
+law-016	The judge is fair.
+law-017	The verdict is fair.
+law-018	The judge checks the evidence.
+law-019	The witness describes the crime.
+law-020	The judge arrests the thief.
+law-021	The witness accuses the thief.
+law-022	The judge defends the right.
+law-023	The judge arrests the thief. This causes the verdict.
+law-024	The trial needs the witness.
+law-025	The judge needs the right.
+law-026	The evidence needs the witness.
+law-027	The evidence correlates with the truth.
+law-028	The crime correlates with guilt.
+law-029	The verdict correlates with the truth.
+law-030	The thief correlates with the night.
+law-031	The thief correlates with the risk.
+law-032	Three witnesses.
+law-033	The thief is innocent. At the same time, the thief is guilty.
+law-034	The thief pushes, but the right blocks it. At the same time, the crime pushes, but the right blocks it.
+law-035	The verdict needs the evidence. At the same time, the trial needs the witness.
+law-036	The witness accuses the thief. At the same time, the judge defends the right.
+law-037	The judge defends the right. At the same time, the witness describes the crime.
+law-038	First, the witness accuses the thief. Then, the judge arrests the thief. Finally, the thief is guilty.
+law-039	First, the judge defends the right. Then, the judge checks the evidence.
+law-040	First, the verdict comes after the trial. Then, the trial comes after the crime.
+law-041	The witness accuses the thief. At the same time, the judge checks the evidence.
+law-042	The judge is the same as the priest. At the same time, the court is the same as the temple.
+law-043	The verdict is fair. At the same time, the judge is fair.
+law-044	First, the witness describes the crime. Then, the judge checks the evidence. Finally, the verdict is fair.
+law-045	The witness accuses the thief. This causes the trial.

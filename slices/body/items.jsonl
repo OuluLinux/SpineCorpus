@@ -1,0 +1,45 @@
+{"id": "body-001", "domain": "body", "dense": "have(body,tired)"}
+{"id": "body-002", "domain": "body", "dense": "have(head,sore)"}
+{"id": "body-003", "domain": "body", "dense": "have(body,sick)"}
+{"id": "body-004", "domain": "body", "dense": "have(heart,healthy)"}
+{"id": "body-005", "domain": "body", "dense": "have(person,tired)", "fusion": ["religion"]}
+{"id": "body-006", "domain": "body", "dense": "have(sauna,warm)", "fusion": ["nature"]}
+{"id": "body-007", "domain": "body", "dense": "have(body,healthy)"}
+{"id": "body-008", "domain": "body", "dense": "have(eye,tired)"}
+{"id": "body-009", "domain": "body", "dense": "have(person,hungry)", "fusion": ["religion"]}
+{"id": "body-010", "domain": "body", "dense": "have(bread,dry)", "fusion": ["nature"]}
+{"id": "body-011", "domain": "body", "dense": "have(skin,bare)", "fusion": ["nature"]}
+{"id": "body-012", "domain": "body", "dense": "correlate(pain,symptom)", "fusion": ["psych"]}
+{"id": "body-013", "domain": "body", "dense": "same(hunger,wish)", "fusion": ["parallels", "psych"]}
+{"id": "body-014", "domain": "body", "dense": "same(sauna,church)", "fusion": ["religion"]}
+{"id": "body-015", "domain": "body", "dense": "same(tooth,stone)", "fusion": ["nature"]}
+{"id": "body-016", "domain": "body", "dense": "same(meal,ritual)", "fusion": ["religion"]}
+{"id": "body-017", "domain": "body", "dense": "need(body,food)", "fusion": ["deps"]}
+{"id": "body-018", "domain": "body", "dense": "need(person,thirst)", "fusion": ["religion"]}
+{"id": "body-019", "domain": "body", "dense": "need(pain,doctor)"}
+{"id": "body-020", "domain": "body", "dense": "need(breath,body)"}
+{"id": "body-021", "domain": "body", "dense": "cause(do(person,eat,salt),thirst)"}
+{"id": "body-022", "domain": "body", "dense": "correlate(blood,heart)"}
+{"id": "body-023", "domain": "body", "dense": "correlate(coffee,sleep)", "fusion": ["deps"]}
+{"id": "body-024", "domain": "body", "dense": "correlate(illness,pain)", "fusion": ["times"]}
+{"id": "body-025", "domain": "body", "dense": "ban(sleep,coffee)", "fusion": ["deps"]}
+{"id": "body-026", "domain": "body", "dense": "do(person,eat,bread)"}
+{"id": "body-027", "domain": "body", "dense": "do(person,drink,coffee)"}
+{"id": "body-028", "domain": "body", "dense": "do(person,drink,water)"}
+{"id": "body-029", "domain": "body", "dense": "do(person,eat,salt)"}
+{"id": "body-030", "domain": "body", "dense": "do(doctor,heal,pain)"}
+{"id": "body-031", "domain": "body", "dense": "do(doctor,heal,breath)"}
+{"id": "body-032", "domain": "body", "dense": "do(body,heal,pain)"}
+{"id": "body-033", "domain": "body", "dense": "quant(2,coffee)"}
+{"id": "body-034", "domain": "body", "dense": "quant(3,meal)"}
+{"id": "body-035", "domain": "body", "dense": "do(doctor,check,bone)", "fusion": ["code"]}
+{"id": "body-036", "domain": "body", "dense": "par(do(person,eat,meal),do(person,drink,coffee))"}
+{"id": "body-037", "domain": "body", "dense": "par(have(body,tired),have(head,sore))"}
+{"id": "body-038", "domain": "body", "dense": "par(have(body,healthy),have(body,tired))"}
+{"id": "body-039", "domain": "body", "dense": "par(need(body,food),need(body,water))", "fusion": ["deps"]}
+{"id": "body-040", "domain": "body", "dense": "par(have(person,hungry),have(body,tired))", "fusion": ["religion"]}
+{"id": "body-041", "domain": "body", "dense": "seq(do(person,eat,meal),do(person,drink,coffee))"}
+{"id": "body-042", "domain": "body", "dense": "seq(have(body,sick),do(doctor,heal,pain),have(body,healthy))"}
+{"id": "body-043", "domain": "body", "dense": "seq(do(person,drink,coffee),do(person,walk,forest))", "fusion": ["nature"]}
+{"id": "body-044", "domain": "body", "dense": "seq(do(person,eat,salt),do(person,drink,water))"}
+{"id": "body-045", "domain": "body", "dense": "seq(do(person,drink,coffee),do(doctor,heal,pain))"}

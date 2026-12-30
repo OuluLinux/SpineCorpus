@@ -1,0 +1,45 @@
+nature-001	The spring comes after the winter.
+nature-002	The summer comes after the spring.
+nature-003	The autumn comes after the summer.
+nature-004	The winter comes after the autumn.
+nature-005	First, the spring comes after the winter. Then, the summer comes after the spring. Then, the autumn comes after the summer. Finally, the winter comes after the autumn.
+nature-006	The lake is icy.
+nature-007	The forest is green.
+nature-008	The ground is wet.
+nature-009	The snow is cold.
+nature-010	The forest is bare.
+nature-011	The spring is warm.
+nature-012	The berry is sweet.
+nature-013	The moss is wet.
+nature-014	The stone is dry.
+nature-015	The person gathers the berry.
+nature-016	The group gathers the mushroom.
+nature-017	The fisher fishes the lake.
+nature-018	The person walks the forest.
+nature-019	The winter freezes the lake.
+nature-020	The sun melts the ice.
+nature-021	The forest grows the mushroom.
+nature-022	The snow is cold. This causes the famine.
+nature-023	The fisher needs the lake.
+nature-024	The mushroom correlates with the rain.
+nature-025	The ground correlates with the rain.
+nature-026	The forest correlates with the lake.
+nature-027	The snow correlates with the ice.
+nature-028	Three berries.
+nature-029	Four stones.
+nature-030	The fisher pushes, but the ice blocks it.
+nature-031	The berry pushes, but the frost blocks it.
+nature-032	The frost is the same as the ice.
+nature-033	The lake is icy. At the same time, the ground is wet.
+nature-034	The person walks the forest. At the same time, the fisher fishes the lake.
+nature-035	The person gathers the berry. At the same time, the group gathers the mushroom.
+nature-036	The fisher needs the lake. At the same time, the mushroom correlates with the rain.
+nature-037	First, the person walks the forest. Then, the person gathers the berry.
+nature-038	First, the person gathers the berry. Then, the person eats the berry.
+nature-039	First, the ground is wet. Then, the forest grows the mushroom.
+nature-040	First, the fisher fishes the lake. Then, the person gathers the berry.
+nature-041	First, the snow is cold. Then, the person walks the forest.
+nature-042	The berry needs the forest.
+nature-043	The stone correlates with the moss.
+nature-044	The winter freezes the lake. At the same time, the person walks the forest.
+nature-045	First, the autumn comes after the summer. Then, the winter comes after the autumn.
