@@ -153,6 +153,10 @@ class RoundTripper:
     def _parse_frame_text(self, t, top=True):
         t = t.strip()
 
+        # questions: a "?" closes the block; ask stands alone at top level
+        if t.endswith("?"):
+            return self._parse_question(t)
+
         # if: "If <test>, then <b1>, otherwise <b2>."  (conditional operator;
         # branches render as period-stripped single sentences, so re-append
         # the period before parsing each clause back)
@@ -351,6 +355,47 @@ class RoundTripper:
                         continue
 
         raise ParseFail(f"unrecognized pattern: {t!r}")
+
+    def _parse_question(self, t):
+        """Parse a canonical yes/no question ending in '?' into ask(...)."""
+        # ask(same(...)): "Is <a> the same as <b>?"  (check first: its tail
+        # would otherwise be mistaken for a bare have-question)
+        m = re.fullmatch(r"[Ii]s (.+) the same as (.+)\?", t)
+        if m:
+            a, b = (self.parse_np(g) for g in m.groups())
+            for node in (a, b):
+                if node[0] != "atom" or self.v[node[1]].type != "noun":
+                    raise ParseFail(f"ask/same args must be noun atoms: {t!r}")
+            return ("frame", "ask", [("frame", "same", [a, b])])
+
+        # ask(have(...)): "Is <x> <adj>?"
+        m = re.fullmatch(r"[Ii]s (.+) ([a-z][a-z0-9_-]*)\?", t)
+        if m and m.group(2) in self.adjs:
+            subj = self.parse_np(m.group(1))
+            if subj[0] == "atom" and self.v[subj[1]].type == "noun":
+                return ("frame", "ask", [("frame", "have", [subj, ("atom", m.group(2))])])
+
+        # ask(do(...)): "Does <subj> <verb-base> <obj>?"  (token scan so
+        # multi-word NPs on either side resolve like the affirmative do path)
+        toks = t[:-1].split(" ")
+        if toks[0].lower() == "does" and len(toks) >= 4:
+            for i in range(2, len(toks) - 1):
+                verb = toks[i].lower()
+                if verb not in self.verbs:
+                    continue
+                try:
+                    subj = self.parse_np(" ".join(toks[1:i]))
+                    obj = self.parse_np(" ".join(toks[i + 1:]))
+                except ParseFail:
+                    continue
+                cand = ("frame", "ask", [("frame", "do", [subj, ("atom", verb), obj])])
+                try:
+                    spine.validate(cand, self.v)
+                    return cand
+                except spine.SpineError:
+                    continue
+
+        raise ParseFail(f"unrecognized question: {t!r}")
 
     # ---------------------------------------------------------------- driver
 

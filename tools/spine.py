@@ -28,6 +28,10 @@ Relation frames (args are noun atoms, like ban):
 Logic frames:
 
     not(frame)                    negation; operand is a do/have/same frame
+    ask(frame)                    yes/no question over the same do/have/same
+                                  operands; stands ALONE at top level (the
+                                  sentence splitter is period-based, and a
+                                  question closes its block with "?")
     if(test, then, else)          conditional; operands are single-sentence
                                   leaf frames (never cause, never nested if)
     and(a, b) / or(a, b)          conjunction / disjunction over the same
@@ -96,6 +100,7 @@ FRAME_ARITY = {
     "prefer": (3, 3),
     "view": (3, 3),
     "not": (1, 1),
+    "ask": (1, 1),
     "if": (3, 3),
     "and": (2, 2),
     "or": (2, 2),
@@ -108,7 +113,7 @@ FRAME_ARITY = {
 # relation frames: arguments are noun atoms (like ban); view/b may also be an adj
 RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer", "view")
 
-# frames whose operand `not` may wrap
+# frames whose operand `not`/`ask` may wrap
 NEGATABLE_FRAMES = ("do", "have", "same")
 
 # frames usable as if()/and()/or() operands: single-sentence leaves only.
@@ -321,6 +326,18 @@ def _validate(node, vocab, top, trail):
                 f"not/operand must be a {'/'.join(NEGATABLE_FRAMES)} frame at {where}, "
                 f"got {_brief(inner)}")
         _validate(inner, vocab, False, trail + (name,))
+    elif name == "ask":
+        if not top:
+            raise SpineError(
+                f"ask must stand alone at top level -- the sentence splitter "
+                f"is period-based and a question closes its block with '?' "
+                f"(at {where})")
+        inner = args[0]
+        if inner[0] != "frame" or inner[1] not in NEGATABLE_FRAMES:
+            raise SpineError(
+                f"ask/operand must be a {'/'.join(NEGATABLE_FRAMES)} frame at {where}, "
+                f"got {_brief(inner)}")
+        _validate(inner, vocab, False, trail + (name,))
     elif name == "if":
         role = ("test", "then", "else")
         for idx, a in enumerate(args):
@@ -509,6 +526,17 @@ class Renderer:
                 return f"{cap(self.np(ent[1]))} is not {prop[1]}."
             a, b = iargs
             return f"{cap(self.np(a[1]))} is not the same as {self.np(b[1])}."
+        if name == "ask":
+            inner = args[0]
+            iname, iargs = inner[1], inner[2]
+            if iname == "do":
+                agent, action, target = iargs
+                return f"Does {self.np(agent[1])} {action[1]} {self.np(target[1])}?"
+            if iname == "have":
+                ent, prop = iargs
+                return f"Is {self.np(ent[1])} {prop[1]}?"
+            a, b = iargs
+            return f"Is {self.np(a[1])} the same as {self.np(b[1])}?"
         if name == "if":
             parts = [self._lower_first(self._render(a)[:-1]) for a in args]
             return f"If {parts[0]}, then {parts[1]}, otherwise {parts[2]}."

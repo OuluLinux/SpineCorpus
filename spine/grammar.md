@@ -31,6 +31,7 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `prefer` | a, b, c | all: noun atoms | `A prefers B over C.` |
 | `view` | from, a, b | from/a: noun atoms; b: noun or adj atom | `From F, A appears as B.` |
 | `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
+| `ask` | operand | operand: `do`/`have`/`same` frame; stands alone at top level | `Does X V Y?` / `Is X P?` / `Is A the same as B?` |
 | `if` | test, then, else | each operand: single-sentence leaf frame | `If A, then B, otherwise C.` |
 | `and` / `or` | a, b | both: single-sentence leaf frames | `A, and B.` / `A, or B.` |
 | `plus`/`minus`/`times`/`divide` | a, b | both: int atoms | `A plus B is R.` … `A divided by B is R.` |
@@ -60,6 +61,14 @@ frames; `cause` is excluded because its surface is two sentences
 ("... This causes R.") that cannot join into one comma-linked conditional,
 and nested `if` is forbidden until recursion lifts. `if` is a legal
 `seq`/`par` member but not a `cause` source.
+
+`ask(frame)` interrogates a proposition with the same operand discipline as
+`not` — *"Does X V Y?"* / *"Is X P?"* / *"Is A the same as B?"*. One
+structural rule differs: the sentence splitter is period-based, and a
+question closes its block with `?`, so `ask` must stand alone at top level —
+it is rejected inside `seq`/`par` and as a `cause` source until the splitter
+generalizes to `?`. Only yes/no questions exist; wh-questions and value
+questions ("Is three times four twelve?") await the same lift.
 
 `and(a,b)` and `or(a,b)` join two propositions with the same operand
 discipline — *"A, and B."* Binary only; longer chains lift when recursion

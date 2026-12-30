@@ -55,3 +55,4 @@ meta-054	The session is tense.
 meta-055	The patient recalls the definition.
 meta-056	A wish correlates with the substitution.
 meta-057	The patient recalls the definition. At the same time, the machine resolves the name.
+meta-058	Is meta the same as self?

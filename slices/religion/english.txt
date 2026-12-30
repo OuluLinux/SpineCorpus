@@ -74,3 +74,4 @@ religion-073	From the immature, the god appears as the father. At the same time,
 religion-074	From the crowd, demagogy appears as the truth.
 religion-075	Demagogy is not the same as psychoanalysis.
 religion-076	The immature is not the same as the mature.
+religion-077	Is the god the same as the father?
