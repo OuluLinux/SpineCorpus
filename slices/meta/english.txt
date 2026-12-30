@@ -43,3 +43,15 @@ meta-042	The machine resolves the name. This causes the error.
 meta-043	The preprocessor derives the declaration. This causes the hierarchy.
 meta-044	The name correlates with the definition.
 meta-045	The preprocessor expands the reference. At the same time, the machine resolves the name.
+meta-046	The analyst is the same as the machine.
+meta-047	The reference is the same as a symptom.
+meta-048	The rule is the same as the habit.
+meta-049	The name needs the mind.
+meta-050	The declaration is subconscious.
+meta-051	The preprocessor represses the reference.
+meta-052	The stage correlates with the session.
+meta-053	The preprocessor represses the reference. This causes the error.
+meta-054	The session is tense.
+meta-055	The patient recalls the definition.
+meta-056	A wish correlates with the substitution.
+meta-057	The patient recalls the definition. At the same time, the machine resolves the name.

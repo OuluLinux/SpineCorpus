@@ -43,3 +43,15 @@
 {"id": "meta-043", "domain": "meta", "dense": "cause(do(preprocessor,derive,declaration),hierarchy)"}
 {"id": "meta-044", "domain": "meta", "dense": "correlate(name,definition)"}
 {"id": "meta-045", "domain": "meta", "dense": "par(do(preprocessor,expand,reference),do(machine,resolve,name))"}
+{"id": "meta-046", "domain": "meta", "dense": "same(analyst,machine)", "fusion": ["psych"]}
+{"id": "meta-047", "domain": "meta", "dense": "same(reference,symptom)", "fusion": ["psych"]}
+{"id": "meta-048", "domain": "meta", "dense": "same(rule,habit)", "fusion": ["psych"]}
+{"id": "meta-049", "domain": "meta", "dense": "need(name,mind)", "fusion": ["psych"]}
+{"id": "meta-050", "domain": "meta", "dense": "have(declaration,subconscious)", "fusion": ["psych"]}
+{"id": "meta-051", "domain": "meta", "dense": "do(preprocessor,repress,reference)", "fusion": ["psych"]}
+{"id": "meta-052", "domain": "meta", "dense": "correlate(stage,session)", "fusion": ["psych"]}
+{"id": "meta-053", "domain": "meta", "dense": "cause(do(preprocessor,repress,reference),error)", "fusion": ["psych", "code"]}
+{"id": "meta-054", "domain": "meta", "dense": "have(session,tense)", "fusion": ["psych"]}
+{"id": "meta-055", "domain": "meta", "dense": "do(patient,recall,definition)", "fusion": ["psych"]}
+{"id": "meta-056", "domain": "meta", "dense": "correlate(wish,substitution)", "fusion": ["psych"]}
+{"id": "meta-057", "domain": "meta", "dense": "par(do(patient,recall,definition),do(machine,resolve,name))", "fusion": ["psych"]}
