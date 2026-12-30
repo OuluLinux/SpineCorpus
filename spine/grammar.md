@@ -28,6 +28,16 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `quant` | count, kind | count: int ≥1; kind: countable noun | `<numword> <plurals>.` |
 | `cause` | source, result | source: leaf frame; result: noun atom | `<source>. This causes R.` |
 | `ban` | force, rule | both: noun atoms | `F pushes, but R blocks it.` |
+| `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
+| `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
+| `correlate` | a, b: paired factors | both: noun atoms | `The X correlates with the Y.` |
+| `same` | a, b: equivalent kinds | both: noun atoms | `The X is the same as the Y.` |
+
+The four relation frames (`need`/`later`/`correlate`/`same`) are binary over
+noun atoms like `ban`, and are full leaf citizens: legal `seq`/`par` members
+and legal `cause` sources. Their canonical English surfaces contain no frame
+keyword collisions with the older templates (verified against every committed
+`english.txt`).
 
 Frames map onto the universal spine primitives:
 
@@ -41,6 +51,8 @@ Frames map onto the universal spine primitives:
 | quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises |
 | causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest |
 | constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power |
+| relation | `need`/`later`/`correlate` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs |
+| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter |
 
 ## Morphology & numerals
 

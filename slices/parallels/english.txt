@@ -1,0 +1,45 @@
+parallels-001	Finland is the same as Sweden.
+parallels-002	The ruler is the same as the ruled.
+parallels-003	The worker is the same as the ruler.
+parallels-004	The worker is the same as the citizen.
+parallels-005	The tv is the same as the model.
+parallels-006	The toilet is the same as the throne.
+parallels-007	Self is the same as the friend.
+parallels-008	The citizen is the same as the voter.
+parallels-009	Other is the same as self.
+parallels-010	Self needs the food.
+parallels-011	The citizen needs the law.
+parallels-012	The worker needs the wage.
+parallels-013	Self needs the toilet.
+parallels-014	The hunger needs the food.
+parallels-015	The company correlates with the stock.
+parallels-016	The price correlates with the wage.
+parallels-017	The tv correlates with the night.
+parallels-018	The hunger correlates with the toilet.
+parallels-019	The scandal comes after the election.
+parallels-020	The hunger comes after the winter.
+parallels-021	Self is lone.
+parallels-022	Finland is quiet.
+parallels-023	The thought is fast.
+parallels-024	The hunger is strong.
+parallels-025	Set self to Finland.
+parallels-026	Set thought to the friend.
+parallels-027	Set self to strong.
+parallels-028	Two citizens.
+parallels-029	Three tvs.
+parallels-030	Four thoughts.
+parallels-031	Five workers.
+parallels-032	Self recalls the friend. At the same time, the friend recalls self.
+parallels-033	Finland is the same as Sweden. At the same time, the citizen is the same as the voter.
+parallels-034	Self needs the food. At the same time, the worker needs the wage.
+parallels-035	The patient feels the hunger. At the same time, the patient feels the anger.
+parallels-036	First, self needs the toilet. Then, self needs the food. Finally, the worker needs the wage.
+parallels-037	First, self recalls the friend. Then, the friend recalls self. Finally, self is lone.
+parallels-038	First, the ruler is the same as the ruled. Then, the worker is the same as the citizen. Finally, other is the same as self.
+parallels-039	First, the company correlates with the stock. Then, the price correlates with the wage. Finally, the citizen is the same as the voter.
+parallels-040	The worker needs the wage. This causes the anger.
+parallels-041	The ruler is the same as the ruled. This causes the memory.
+parallels-042	The price correlates with the wage. This causes the protest.
+parallels-043	The patient feels the hunger. This causes the anger.
+parallels-044	The hunger pushes, but the rule blocks it.
+parallels-045	The throne pushes, but the law blocks it.

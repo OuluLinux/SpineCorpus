@@ -1,0 +1,45 @@
+{"id": "deps-001", "domain": "deps", "dense": "need(machine,engine)", "fusion": ["cs"]}
+{"id": "deps-002", "domain": "deps", "dense": "need(package,file)", "fusion": ["code"]}
+{"id": "deps-003", "domain": "deps", "dense": "need(fire,oxygen)", "fusion": ["history"]}
+{"id": "deps-004", "domain": "deps", "dense": "need(boat,fuel)", "fusion": ["sailing"]}
+{"id": "deps-005", "domain": "deps", "dense": "need(patient,sleep)", "fusion": ["psych"]}
+{"id": "deps-006", "domain": "deps", "dense": "need(sail,wind)", "fusion": ["sailing"]}
+{"id": "deps-007", "domain": "deps", "dense": "need(chain,support)"}
+{"id": "deps-008", "domain": "deps", "dense": "need(ingredient,source)"}
+{"id": "deps-009", "domain": "deps", "dense": "need(patient,food)", "fusion": ["psych"]}
+{"id": "deps-010", "domain": "deps", "dense": "need(program,function)", "fusion": ["code"]}
+{"id": "deps-011", "domain": "deps", "dense": "later(famine,winter)", "fusion": ["history"]}
+{"id": "deps-012", "domain": "deps", "dense": "later(event,change)"}
+{"id": "deps-013", "domain": "deps", "dense": "later(scandal,election)", "fusion": ["politics"]}
+{"id": "deps-014", "domain": "deps", "dense": "later(protest,tax)", "fusion": ["politics"]}
+{"id": "deps-015", "domain": "deps", "dense": "correlate(chain,delay)"}
+{"id": "deps-016", "domain": "deps", "dense": "correlate(tax,debt)", "fusion": ["politics"]}
+{"id": "deps-017", "domain": "deps", "dense": "correlate(fog,storm)", "fusion": ["sailing"]}
+{"id": "deps-018", "domain": "deps", "dense": "correlate(winter,famine)", "fusion": ["history"]}
+{"id": "deps-019", "domain": "deps", "dense": "correlate(sleep,dream)", "fusion": ["psych"]}
+{"id": "deps-020", "domain": "deps", "dense": "have(package,broken)", "fusion": ["code"]}
+{"id": "deps-021", "domain": "deps", "dense": "have(source,finite)", "fusion": ["cs"]}
+{"id": "deps-022", "domain": "deps", "dense": "have(support,weak)", "fusion": ["politics"]}
+{"id": "deps-023", "domain": "deps", "dense": "have(package,empty)", "fusion": ["cs"]}
+{"id": "deps-024", "domain": "deps", "dense": "set(source,package)"}
+{"id": "deps-025", "domain": "deps", "dense": "set(cap,quant(3,delay))"}
+{"id": "deps-026", "domain": "deps", "dense": "set(support,source)"}
+{"id": "deps-027", "domain": "deps", "dense": "quant(3,chain)"}
+{"id": "deps-028", "domain": "deps", "dense": "quant(2,package)"}
+{"id": "deps-029", "domain": "deps", "dense": "quant(4,delay)"}
+{"id": "deps-030", "domain": "deps", "dense": "quant(5,ingredient)"}
+{"id": "deps-031", "domain": "deps", "dense": "par(need(fire,oxygen),need(boat,fuel))", "fusion": ["history", "sailing"]}
+{"id": "deps-032", "domain": "deps", "dense": "par(need(machine,engine),need(package,file))", "fusion": ["cs", "code"]}
+{"id": "deps-033", "domain": "deps", "dense": "par(later(famine,winter),later(protest,tax))", "fusion": ["history", "politics"]}
+{"id": "deps-034", "domain": "deps", "dense": "par(need(patient,sleep),need(patient,food))", "fusion": ["psych"]}
+{"id": "deps-035", "domain": "deps", "dense": "seq(need(machine,engine),need(package,file),need(fire,oxygen))", "fusion": ["cs", "code", "history"]}
+{"id": "deps-036", "domain": "deps", "dense": "seq(have(package,broken),need(package,file),do(storm,break,chain))", "fusion": ["code", "sailing"]}
+{"id": "deps-037", "domain": "deps", "dense": "seq(need(citizen,law),need(worker,wage),need(self,food))", "fusion": ["politics", "parallels"]}
+{"id": "deps-038", "domain": "deps", "dense": "seq(correlate(fog,storm),need(boat,fuel),do(storm,break,chain))", "fusion": ["sailing"]}
+{"id": "deps-039", "domain": "deps", "dense": "cause(need(package,file),error)", "fusion": ["code"]}
+{"id": "deps-040", "domain": "deps", "dense": "cause(need(machine,engine),delay)", "fusion": ["cs"]}
+{"id": "deps-041", "domain": "deps", "dense": "cause(do(storm,break,chain),delay)", "fusion": ["sailing"]}
+{"id": "deps-042", "domain": "deps", "dense": "cause(have(source,finite),limit)", "fusion": ["math"]}
+{"id": "deps-043", "domain": "deps", "dense": "cause(correlate(tax,debt),protest)", "fusion": ["politics"]}
+{"id": "deps-044", "domain": "deps", "dense": "ban(source,rule)"}
+{"id": "deps-045", "domain": "deps", "dense": "ban(fuel,limit)", "fusion": ["math"]}

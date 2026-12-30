@@ -173,6 +173,19 @@ class RoundTripper:
                     raise ParseFail(f"ban args must be noun atoms: {t!r}")
             return ("frame", "ban", [force, rule])
 
+        # relation frames: "<a> <phrase> <b>."
+        for phrase, fname in (("needs", "need"), ("comes after", "later"),
+                              ("correlates with", "correlate"),
+                              ("is the same as", "same")):
+            m = re.fullmatch(rf"(.+) {re.escape(phrase)} (.+)\.", t)
+            if m:
+                left = self.parse_np(m.group(1))
+                right = self.parse_np(m.group(2))
+                for node in (left, right):
+                    if node[0] != "atom" or self.v[node[1]].type != "noun":
+                        raise ParseFail(f"{fname} args must be noun atoms: {t!r}")
+                return ("frame", fname, [left, right])
+
         # set: "Set <name> to <value>."  (connector-lowering may give "set ...")
         m = re.fullmatch(r"[Ss]et ([A-Za-z_][A-Za-z0-9_]*) to (.+)\.", t)
         if m:

@@ -1,0 +1,45 @@
+deps-001	The machine needs the engine.
+deps-002	The package needs the file.
+deps-003	The fire needs the oxygen.
+deps-004	The boat needs the fuel.
+deps-005	The patient needs the sleep.
+deps-006	The sail needs the wind.
+deps-007	The chain needs the support.
+deps-008	The ingredient needs the source.
+deps-009	The patient needs the food.
+deps-010	The program needs the function.
+deps-011	The famine comes after the winter.
+deps-012	The event comes after the change.
+deps-013	The scandal comes after the election.
+deps-014	The protest comes after the tax.
+deps-015	The chain correlates with the delay.
+deps-016	The tax correlates with the debt.
+deps-017	The fog correlates with the storm.
+deps-018	The winter correlates with the famine.
+deps-019	The sleep correlates with the dream.
+deps-020	The package is broken.
+deps-021	The source is finite.
+deps-022	The support is weak.
+deps-023	The package is empty.
+deps-024	Set source to the package.
+deps-025	Set cap to three delays.
+deps-026	Set support to the source.
+deps-027	Three chains.
+deps-028	Two packages.
+deps-029	Four delays.
+deps-030	Five ingredients.
+deps-031	The fire needs the oxygen. At the same time, the boat needs the fuel.
+deps-032	The machine needs the engine. At the same time, the package needs the file.
+deps-033	The famine comes after the winter. At the same time, the protest comes after the tax.
+deps-034	The patient needs the sleep. At the same time, the patient needs the food.
+deps-035	First, the machine needs the engine. Then, the package needs the file. Finally, the fire needs the oxygen.
+deps-036	First, the package is broken. Then, the package needs the file. Finally, the storm breaks the chain.
+deps-037	First, the citizen needs the law. Then, the worker needs the wage. Finally, self needs the food.
+deps-038	First, the fog correlates with the storm. Then, the boat needs the fuel. Finally, the storm breaks the chain.
+deps-039	The package needs the file. This causes the error.
+deps-040	The machine needs the engine. This causes the delay.
+deps-041	The storm breaks the chain. This causes the delay.
+deps-042	The source is finite. This causes the limit.
+deps-043	The tax correlates with the debt. This causes the protest.
+deps-044	The source pushes, but the rule blocks it.
+deps-045	The fuel pushes, but the limit blocks it.

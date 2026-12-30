@@ -2,7 +2,7 @@
 # columns: root	domain	type	det	plural	gloss
 # type: noun|verb|adj   det: the|a|none|proper (nouns) or "-"   plural: "--" = uncountable
 # proper nouns render capitalized everywhere; parse back case-insensitively
-# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics
+# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics|deps|parallels
 thing	spine	noun	the	things	generic object
 part	spine	noun	the	parts	component
 group	spine	noun	the	groups	collection
@@ -271,3 +271,32 @@ expensive	politics	adj	-	-	high in price
 false	politics	adj	-	-	not true
 poor	politics	adj	-	-	holding little wealth
 weak	politics	adj	-	-	lacking strength
+# --- deps: dependencies across every area, nothing else ---
+chain	deps	noun	the	chains	ordered series of dependents
+package	deps	noun	the	packages	bundled dependency unit
+food	deps	noun	the	--	nourishment (uncountable)
+oxygen	deps	noun	the	--	combustion-supporting gas (uncountable)
+sleep	deps	noun	the	--	nighttime repair (uncountable)
+fuel	deps	noun	the	--	consumed energy store (uncountable)
+ingredient	deps	noun	the	ingredients	component of a mixture
+support	deps	noun	the	supports	bearing help
+source	deps	noun	the	sources	origin a thing draws from
+delay	deps	noun	the	delays	lost time
+engine	deps	noun	the	engines	power plant that drives things
+# --- parallels: everything is somehow the same as everything else ---
+citizen	parallels	noun	the	citizens	member of a polity
+finland	parallels	noun	proper	--	finnish nation
+sweden	parallels	noun	proper	--	swedish nation
+tv	parallels	noun	the	tvs	household receiving set
+company	parallels	noun	the	companies	business association employing people
+stock	parallels	noun	the	stocks	tradable ownership share
+worker	parallels	noun	the	workers	person selling labour
+hunger	parallels	noun	the	--	need for food (uncountable)
+toilet	parallels	noun	the	toilets	where the private ritual happens
+self	parallels	noun	none	--	the one doing the speaking
+thought	parallels	noun	the	thoughts	mental content
+ruled	parallels	noun	the	--	those under rule (collective)
+model	parallels	noun	the	models	shared serial design
+throne	parallels	noun	the	thrones	seat of power
+other	parallels	noun	none	--	the not-self
+strong	parallels	adj	-	-	high in intensity

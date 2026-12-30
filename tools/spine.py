@@ -15,6 +15,13 @@ Frames (skeleton v0):
     cause(source, result)         causation / temporal depth
     ban(force, rule)              constraint / inhibition
 
+Relation frames (binary over noun atoms, like ban):
+
+    need(a, b)                    a requires b
+    later(a, b)                   a comes after b
+    correlate(a, b)               a goes together with b
+    same(a, b)                    a is equivalent to b
+
 Canonical dense form: no whitespace, e.g.  do(engineer,fix,server)
 The parser is whitespace-tolerant; canonical() always emits the compact form.
 
@@ -46,7 +53,8 @@ NUMWORDS = {
 
 IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
 
-LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause")
+LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause",
+               "need", "later", "correlate", "same")
 COMPOUND_FRAMES = ("seq", "par")
 
 # frame name -> (min_args, max_args or None)
@@ -59,7 +67,14 @@ FRAME_ARITY = {
     "quant": (2, 2),
     "cause": (2, 2),
     "ban": (2, 2),
+    "need": (2, 2),
+    "later": (2, 2),
+    "correlate": (2, 2),
+    "same": (2, 2),
 }
+
+# relation frames: both arguments are noun atoms (like ban)
+RELATION_FRAMES = ("need", "later", "correlate", "same")
 
 
 class SpineError(Exception):
@@ -246,9 +261,10 @@ def _validate(node, vocab, top, trail):
             raise SpineError(f"quant/kind '{kindv[1]}' is uncountable at {where}")
     elif name == "cause":
         src, res = args
-        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban"):
+        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban") + RELATION_FRAMES:
             raise SpineError(
-                f"cause/source must be a leaf frame (do/have/set/quant/ban) at {where}, got {_brief(src)}")
+                f"cause/source must be a leaf frame (do/have/set/quant/ban/"
+                f"{'/'.join(RELATION_FRAMES)}) at {where}, got {_brief(src)}")
         _validate(src, vocab, False, trail + (name, "source"))
         if res[0] != "atom" or res[1] not in vocab or vocab[res[1]].type != "noun":
             raise SpineError(f"cause/result must be a known noun atom at {where}, got {_brief(res)}")
@@ -256,6 +272,9 @@ def _validate(node, vocab, top, trail):
         force, rule = args
         _require_noun(force, vocab, f"{where}/force")
         _require_noun(rule, vocab, f"{where}/rule")
+    elif name in RELATION_FRAMES:
+        for idx, a in enumerate(args):
+            _require_noun(a, vocab, f"{where}/arg{idx}")
 
     for idx, a in enumerate(args if name not in COMPOUND_FRAMES else args):
         if a[0] == "frame":
@@ -374,6 +393,14 @@ class Renderer:
         if name == "ban":
             force, rule = args
             return f"{cap(self.np(force[1]))} pushes, but {self.np(rule[1])} blocks it."
+        if name == "need":
+            return f"{cap(self.np(args[0][1]))} needs {self.np(args[1][1])}."
+        if name == "later":
+            return f"{cap(self.np(args[0][1]))} comes after {self.np(args[1][1])}."
+        if name == "correlate":
+            return f"{cap(self.np(args[0][1]))} correlates with {self.np(args[1][1])}."
+        if name == "same":
+            return f"{cap(self.np(args[0][1]))} is the same as {self.np(args[1][1])}."
         if name == "cause":
             src, res = args
             return self._render(src) + f" This causes {self.np(res[1])}."
@@ -442,7 +469,8 @@ def reverse_tables(vocab):
 
 
 SLICES = ("math", "code", "music", "psych",
-          "history", "cs", "sailing", "physics", "politics")
+          "history", "cs", "sailing", "physics", "politics",
+          "deps", "parallels")
 
 
 def slice_dir(name):

@@ -1,0 +1,45 @@
+{"id": "parallels-001", "domain": "parallels", "dense": "same(finland,sweden)"}
+{"id": "parallels-002", "domain": "parallels", "dense": "same(ruler,ruled)", "fusion": ["politics"]}
+{"id": "parallels-003", "domain": "parallels", "dense": "same(worker,ruler)", "fusion": ["politics"]}
+{"id": "parallels-004", "domain": "parallels", "dense": "same(worker,citizen)"}
+{"id": "parallels-005", "domain": "parallels", "dense": "same(tv,model)"}
+{"id": "parallels-006", "domain": "parallels", "dense": "same(toilet,throne)"}
+{"id": "parallels-007", "domain": "parallels", "dense": "same(self,friend)", "fusion": ["sailing"]}
+{"id": "parallels-008", "domain": "parallels", "dense": "same(citizen,voter)", "fusion": ["politics"]}
+{"id": "parallels-009", "domain": "parallels", "dense": "same(other,self)"}
+{"id": "parallels-010", "domain": "parallels", "dense": "need(self,food)", "fusion": ["deps"]}
+{"id": "parallels-011", "domain": "parallels", "dense": "need(citizen,law)", "fusion": ["politics"]}
+{"id": "parallels-012", "domain": "parallels", "dense": "need(worker,wage)", "fusion": ["politics"]}
+{"id": "parallels-013", "domain": "parallels", "dense": "need(self,toilet)"}
+{"id": "parallels-014", "domain": "parallels", "dense": "need(hunger,food)", "fusion": ["deps"]}
+{"id": "parallels-015", "domain": "parallels", "dense": "correlate(company,stock)"}
+{"id": "parallels-016", "domain": "parallels", "dense": "correlate(price,wage)", "fusion": ["politics"]}
+{"id": "parallels-017", "domain": "parallels", "dense": "correlate(tv,night)", "fusion": ["sailing"]}
+{"id": "parallels-018", "domain": "parallels", "dense": "correlate(hunger,toilet)"}
+{"id": "parallels-019", "domain": "parallels", "dense": "later(scandal,election)", "fusion": ["politics"]}
+{"id": "parallels-020", "domain": "parallels", "dense": "later(hunger,winter)", "fusion": ["history"]}
+{"id": "parallels-021", "domain": "parallels", "dense": "have(self,lone)", "fusion": ["sailing"]}
+{"id": "parallels-022", "domain": "parallels", "dense": "have(finland,quiet)", "fusion": ["psych"]}
+{"id": "parallels-023", "domain": "parallels", "dense": "have(thought,fast)", "fusion": ["music"]}
+{"id": "parallels-024", "domain": "parallels", "dense": "have(hunger,strong)"}
+{"id": "parallels-025", "domain": "parallels", "dense": "set(self,finland)"}
+{"id": "parallels-026", "domain": "parallels", "dense": "set(thought,friend)", "fusion": ["sailing"]}
+{"id": "parallels-027", "domain": "parallels", "dense": "set(self,strong)"}
+{"id": "parallels-028", "domain": "parallels", "dense": "quant(2,citizen)"}
+{"id": "parallels-029", "domain": "parallels", "dense": "quant(3,tv)"}
+{"id": "parallels-030", "domain": "parallels", "dense": "quant(4,thought)"}
+{"id": "parallels-031", "domain": "parallels", "dense": "quant(5,worker)"}
+{"id": "parallels-032", "domain": "parallels", "dense": "par(do(self,recall,friend),do(friend,recall,self))", "fusion": ["psych"]}
+{"id": "parallels-033", "domain": "parallels", "dense": "par(same(finland,sweden),same(citizen,voter))", "fusion": ["politics"]}
+{"id": "parallels-034", "domain": "parallels", "dense": "par(need(self,food),need(worker,wage))", "fusion": ["deps", "politics"]}
+{"id": "parallels-035", "domain": "parallels", "dense": "par(do(patient,feel,hunger),do(patient,feel,anger))", "fusion": ["psych"]}
+{"id": "parallels-036", "domain": "parallels", "dense": "seq(need(self,toilet),need(self,food),need(worker,wage))", "fusion": ["deps", "politics"]}
+{"id": "parallels-037", "domain": "parallels", "dense": "seq(do(self,recall,friend),do(friend,recall,self),have(self,lone))", "fusion": ["psych", "sailing"]}
+{"id": "parallels-038", "domain": "parallels", "dense": "seq(same(ruler,ruled),same(worker,citizen),same(other,self))", "fusion": ["politics"]}
+{"id": "parallels-039", "domain": "parallels", "dense": "seq(correlate(company,stock),correlate(price,wage),same(citizen,voter))", "fusion": ["politics"]}
+{"id": "parallels-040", "domain": "parallels", "dense": "cause(need(worker,wage),anger)", "fusion": ["politics", "psych"]}
+{"id": "parallels-041", "domain": "parallels", "dense": "cause(same(ruler,ruled),memory)", "fusion": ["psych"]}
+{"id": "parallels-042", "domain": "parallels", "dense": "cause(correlate(price,wage),protest)", "fusion": ["politics"]}
+{"id": "parallels-043", "domain": "parallels", "dense": "cause(do(patient,feel,hunger),anger)", "fusion": ["psych"]}
+{"id": "parallels-044", "domain": "parallels", "dense": "ban(hunger,rule)"}
+{"id": "parallels-045", "domain": "parallels", "dense": "ban(throne,law)", "fusion": ["politics"]}
