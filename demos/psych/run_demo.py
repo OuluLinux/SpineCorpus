@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Psych compression/expansion demo (demos/README.md recipe 4).
 
-Trains one tiny character-level transformer (net.py, pure numpy) on the psych
-slice. Each item becomes one episode:
+Trains one tiny character-level transformer (net.py, pure numpy) on the
+full corpus (every slice in spine.SLICES). Each item becomes one episode:
 
     <<E>>\n<english>\n<<D>>\n<dense>\n
 
@@ -38,6 +38,8 @@ from net import (CharVocab, TinyTransformer, MARK_E, MARK_D, episode,  # noqa: E
                  load_pairs, adam_step, lr_at, log, softmax_ce_grad)
 
 # Deterministic held-out split (hard-coded ids => reproducible across runs).
+# Kept inside psych so results stay comparable with the psych-only era; the
+# TRAINING stream now spans every slice, which is the cross-domain question.
 HELD_OUT = ["psych-008", "psych-018", "psych-023", "psych-027", "psych-031",
             "psych-036", "psych-040", "psych-042", "psych-045"]
 # Train-set probes for the memorization-vs-generalization contrast.
@@ -277,8 +279,9 @@ def build_report(args, vocab, pairs, rows, ref_asts, t_train, t_total, params_st
     A(f"- Training: {args.steps} steps, batch {args.batch}, random windows "
       f"{args.winlen} chars, Adam lr {args.lr} (warmup {args.warmup}, cosine), "
       f"grad clip 1.0, wall {t_train:.0f}s")
-    A(f"- Data: psych slice, {len(pairs)} items; train stream excludes the "
-      f"{len(HELD_OUT)} held-out items; vocab {len(vocab)} chars built from train episodes")
+    A(f"- Data: full corpus ({len(spine.SLICES)} slices), {len(pairs)} items; "
+      f"train stream excludes the {len(HELD_OUT)} held-out items; vocab "
+      f"{len(vocab)} chars built from train episodes")
     A(f"- Held-out: {', '.join(HELD_OUT)}")
     A(f"- Train probes: {', '.join(TRAIN_PROBES)} (memorization contrast)")
     A(f"- Backprop verified by finite-difference gradcheck (`--gradcheck`, "
@@ -346,9 +349,9 @@ def build_report(args, vocab, pairs, rows, ref_asts, t_train, t_total, params_st
     A("")
     A(f"- The train-probe vs held-out gap is the memorization/generalization "
       f"story: probes sit at {pct(te, nt)} exact while held-out sits at "
-      f"{pct(ne, nh)}. With 36 training episodes any character model can "
-      f"regurgitate; what transfers is structure, and the skeleton/validity "
-      f"columns measure exactly that.")
+      f"{pct(ne, nh)}. With {len(pairs) - len(HELD_OUT)} training episodes "
+      f"any character model can regurgitate; what transfers is structure, "
+      f"and the skeleton/validity columns measure exactly that.")
     A(f"- Grammar validity on held-out compression: neural {pct(nv, nh)} vs "
       f"baseline {pct(bv, nh)} — the share of generated dense strings that "
       f"parse and validate under `tools/spine.py`.")
@@ -385,7 +388,9 @@ def main():
     if args.gradcheck:
         sys.exit(0 if gradcheck() else 1)
 
-    pairs = load_pairs("psych")
+    pairs = {}
+    for name in spine.SLICES:
+        pairs.update(load_pairs(name))
     VOCAB_GLOBAL = spine.load_vocab()
 
     train_ids = [i for i in pairs if i not in HELD_OUT]
