@@ -62,7 +62,7 @@ model trains in minutes on a laptop — which is itself part of the show
 - Character-level RNN/transformer or a small ConvNet char-CNN both work at
   this scale; ConvNetCpp can serve the tensors, plain Python/torch is fine
   for the trainer.
-- Vocabulary is closed (339 roots + frames): the model's effective output
+- Vocabulary is closed (338 roots + frames): the model's effective output
   space is tiny, which is exactly why coherence looks impressive.
 - Always run `tools/render.py --check && tools/roundtrip.py` before a demo —
   the corpus you present is the corpus that was verified.

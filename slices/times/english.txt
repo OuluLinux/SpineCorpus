@@ -36,7 +36,7 @@ times-035	First, set war to 1939. Then, six years. Finally, set peace to 1945.
 times-036	First, set computer to 1980. Then, three decades.
 times-037	First, the winner writes history. Then, the winner fabricates history. Finally, the winner replaces history.
 times-038	First, present comes after past. Then, future comes after present. Finally, future correlates with progress.
-times-039	The illness is hidden. This causes a symptom.
+times-039	The illness is subconscious. This causes a symptom.
 times-040	The winner fabricates history. This causes the illusion.
 times-041	Future correlates with progress. This causes the freedom.
 times-042	The winner pushes, but the truth blocks it.

@@ -36,7 +36,7 @@
 {"id": "times-036", "domain": "times", "dense": "seq(set(computer,1980),quant(3,decade))"}
 {"id": "times-037", "domain": "times", "dense": "seq(do(winner,write,history),do(winner,fabricate,history),do(winner,replace,history))", "fusion": ["code"]}
 {"id": "times-038", "domain": "times", "dense": "seq(later(present,past),later(future,present),correlate(future,progress))"}
-{"id": "times-039", "domain": "times", "dense": "cause(have(illness,hidden),symptom)", "fusion": ["psych"]}
+{"id": "times-039", "domain": "times", "dense": "cause(have(illness,subconscious),symptom)", "fusion": ["psych"]}
 {"id": "times-040", "domain": "times", "dense": "cause(do(winner,fabricate,history),illusion)"}
 {"id": "times-041", "domain": "times", "dense": "cause(correlate(future,progress),freedom)", "fusion": ["politics"]}
 {"id": "times-042", "domain": "times", "dense": "ban(winner,truth)"}
