@@ -67,3 +67,6 @@ religion-066	Ten fingers. At the same time, ten toes.
 religion-067	The commandment is the same as the hack.
 religion-068	The god is the same as the ruler.
 religion-069	The god correlates with the crowd.
+religion-070	The immature prefers the god over collective-illusion.
+religion-071	The mature prefers psychoanalysis over populist-religion.
+religion-072	The mature enjoys collective-illusion. At the same time, the immature enjoys collective-illusion.

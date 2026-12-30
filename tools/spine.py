@@ -19,6 +19,7 @@ Relation frames (binary over noun atoms, like ban):
 
     need(a, b)                    a requires b
     later(a, b)                   a comes after b
+    prefer(a, b, c)               a prefers b over c
     correlate(a, b)               a goes together with b
     same(a, b)                    a is equivalent to b
 
@@ -54,7 +55,7 @@ NUMWORDS = {
 IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
 
 LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause",
-               "need", "later", "correlate", "same")
+               "need", "later", "correlate", "same", "prefer")
 COMPOUND_FRAMES = ("seq", "par")
 
 # frame name -> (min_args, max_args or None)
@@ -71,10 +72,11 @@ FRAME_ARITY = {
     "later": (2, 2),
     "correlate": (2, 2),
     "same": (2, 2),
+    "prefer": (3, 3),
 }
 
-# relation frames: both arguments are noun atoms (like ban)
-RELATION_FRAMES = ("need", "later", "correlate", "same")
+# relation frames: all arguments are noun atoms (like ban)
+RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer")
 
 
 class SpineError(Exception):
@@ -401,6 +403,9 @@ class Renderer:
             return f"{cap(self.np(args[0][1]))} correlates with {self.np(args[1][1])}."
         if name == "same":
             return f"{cap(self.np(args[0][1]))} is the same as {self.np(args[1][1])}."
+        if name == "prefer":
+            return (f"{cap(self.np(args[0][1]))} prefers {self.np(args[1][1])} "
+                    f"over {self.np(args[2][1])}.")
         if name == "cause":
             src, res = args
             return self._render(src) + f" This causes {self.np(res[1])}."

@@ -5,8 +5,9 @@ tiny model can look *seriously smart* on stage.
 
 The idea: natural language like English is information-dense per syllable but
 wasteful for machines (ambiguity, function words, irregular morphology). So we
-synthesized a **shared spine grammar** — eleven universal frames over a closed
-vocabulary — and instantiated it in thirteen **domain-native vocabularies**:
+synthesized a **shared spine grammar** — thirteen universal frames over a
+closed vocabulary — and instantiated it in fourteen **domain-native
+vocabularies**:
 math, code, music, psychoanalysis, history, computer science, sailing,
 particle physics, political commentary, dependencies, parallels, times, meta
 (the prep stage to C++ — substitution levels, derivation rules,
@@ -53,17 +54,19 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 687 items across fourteen slices: math 45, code 43, music 44, psych 69,
+- 690 items across fourteen slices: math 45, code 43, music 44, psych 69,
   history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
-  parallels 45, times 45, meta 57, religion 69
-- 406 vocabulary roots (hyphenated compounds allowed); 98.5% used anywhere
+  parallels 45, times 45, meta 57, religion 72
+- 411 vocabulary roots (hyphenated compounds allowed); 98.5% used anywhere
   (6 dormant reserved roots)
-- Round-trip: 687/687 passed, 0 invalid, 0 render failures
-- meta is the first slice using all twelve frames (religion joins it);
+- Round-trip: 690/690 passed, 0 invalid, 0 render failures
+- meta was the first slice using all twelve frames; religion now spans all
+  thirteen (it carries the `prefer` frame: "the immature prefers the god
+  over collective-illusion");
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 222 fusion-tagged items (cross-domain glue); the original four slices still
+- 225 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it (full matrix in `tools/stats.py` output)
 

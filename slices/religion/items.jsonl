@@ -67,3 +67,6 @@
 {"id": "religion-067", "domain": "religion", "dense": "same(commandment,hack)"}
 {"id": "religion-068", "domain": "religion", "dense": "same(god,ruler)", "fusion": ["politics"]}
 {"id": "religion-069", "domain": "religion", "dense": "correlate(god,crowd)", "fusion": ["politics"]}
+{"id": "religion-070", "domain": "religion", "dense": "prefer(immature,god,collective-illusion)", "fusion": ["psych"]}
+{"id": "religion-071", "domain": "religion", "dense": "prefer(mature,psychoanalysis,populist-religion)", "fusion": ["psych"]}
+{"id": "religion-072", "domain": "religion", "dense": "par(do(mature,enjoy,collective-illusion),do(immature,enjoy,collective-illusion))", "fusion": ["psych"]}

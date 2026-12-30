@@ -173,6 +173,15 @@ class RoundTripper:
                     raise ParseFail(f"ban args must be noun atoms: {t!r}")
             return ("frame", "ban", [force, rule])
 
+        # prefer: "<a> prefers <b> over <c>."  (ternary relation)
+        m = re.fullmatch(r"(.+) prefers (.+) over (.+)\.", t)
+        if m:
+            lhs, mid, rhs = (self.parse_np(g) for g in m.groups())
+            for node in (lhs, mid, rhs):
+                if node[0] != "atom" or self.v[node[1]].type != "noun":
+                    raise ParseFail(f"prefer args must be noun atoms: {t!r}")
+            return ("frame", "prefer", [lhs, mid, rhs])
+
         # relation frames: "<a> <phrase> <b>."
         for phrase, fname in (("needs", "need"), ("comes after", "later"),
                               ("correlates with", "correlate"),
