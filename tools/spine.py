@@ -30,6 +30,17 @@ Logic frames:
     not(frame)                    negation; operand is a do/have/same frame
     if(test, then, else)          conditional; operands are single-sentence
                                   leaf frames (never cause, never nested if)
+    and(a, b) / or(a, b)          conjunction / disjunction over the same
+                                  single-sentence leaf operands
+
+Arithmetic frames (int atoms only; the renderer computes the result, the
+validator enforces exactness -- results must be non-negative, divide is
+exact with a nonzero divisor):
+
+    plus(a, b)                    "A plus B is R."
+    minus(a, b)                   "A minus B is R."
+    times(a, b)                   "A times B is R."
+    divide(a, b)                  "A divided by B is R."
 
 Canonical dense form: no whitespace, e.g.  do(engineer,fix,server)
 The parser is whitespace-tolerant; canonical() always emits the compact form.
@@ -63,8 +74,10 @@ NUMWORDS = {
 IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
 
 LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause", "not", "if",
+               "and", "or",
                "need", "later", "correlate", "same", "prefer", "view")
 COMPOUND_FRAMES = ("seq", "par")
+ARITH_FRAMES = ("plus", "minus", "times", "divide")
 
 # frame name -> (min_args, max_args or None)
 FRAME_ARITY = {
@@ -84,6 +97,12 @@ FRAME_ARITY = {
     "view": (3, 3),
     "not": (1, 1),
     "if": (3, 3),
+    "and": (2, 2),
+    "or": (2, 2),
+    "plus": (2, 2),
+    "minus": (2, 2),
+    "times": (2, 2),
+    "divide": (2, 2),
 }
 
 # relation frames: arguments are noun atoms (like ban); view/b may also be an adj
@@ -92,9 +111,10 @@ RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer", "view")
 # frames whose operand `not` may wrap
 NEGATABLE_FRAMES = ("do", "have", "same")
 
-# frames usable as if()-operands: single-sentence leaves only. `cause` is
-# excluded because its surface is two sentences ("... This causes R.") which
-# cannot join into one comma-linked conditional; nested `if` forbidden too.
+# frames usable as if()/and()/or() operands: single-sentence leaves only.
+# `cause` is excluded because its surface is two sentences ("... This causes
+# R.") which cannot join into one comma-linked statement; nested logic
+# frames (if/and/or) are forbidden too.
 IF_OPERAND_FRAMES = ("do", "have", "set", "quant", "ban", "not",
                      "need", "later", "correlate", "same", "prefer", "view")
 
@@ -309,6 +329,30 @@ def _validate(node, vocab, top, trail):
                     f"if/{role[idx]} must be a single-sentence leaf frame "
                     f"(at {where}), got {_brief(a)}")
             _validate(a, vocab, False, trail + (name, f"#{idx}"))
+    elif name in ("and", "or"):
+        role = ("a", "b")
+        for idx, a in enumerate(args):
+            if a[0] != "frame" or a[1] not in IF_OPERAND_FRAMES:
+                raise SpineError(
+                    f"{name}/{role[idx]} must be a single-sentence leaf frame "
+                    f"(at {where}), got {_brief(a)}")
+            _validate(a, vocab, False, trail + (name, f"#{idx}"))
+    elif name in ARITH_FRAMES:
+        a, b = args
+        for side, node in (("a", a), ("b", b)):
+            if node[0] != "int":
+                raise SpineError(f"{name}/{side} must be an integer atom at {where}, got {_brief(node)}")
+        x, y = a[1], b[1]
+        result = {"plus": x + y, "minus": x - y, "times": x * y}.get(name)
+        if name == "divide":
+            if y == 0:
+                raise SpineError(f"divide/b is zero at {where}")
+            if x % y != 0:
+                raise SpineError(f"divide must be exact: {x} / {y} leaves a remainder at {where}")
+            result = x // y
+        if result < 0:
+            raise SpineError(
+                f"negative results are not renderable yet ({name}({x},{y}) = {result}) at {where}")
     elif name == "view":
         # perspective relation: from/a are noun standpoints; b may also be an
         # adjective ("From above, the river appears shallow.")
@@ -468,6 +512,23 @@ class Renderer:
         if name == "if":
             parts = [self._lower_first(self._render(a)[:-1]) for a in args]
             return f"If {parts[0]}, then {parts[1]}, otherwise {parts[2]}."
+        if name in ("and", "or"):
+            joiner = "and" if name == "and" else "or"
+            parts = [self._lower_first(self._render(a)[:-1]) for a in args]
+            return f"{cap(parts[0])}, {joiner} {parts[1]}."
+        if name in ARITH_FRAMES:
+            x, y = args[0][1], args[1][1]
+            if name == "plus":
+                result = x + y
+            elif name == "minus":
+                result = x - y
+            elif name == "times":
+                result = x * y
+            else:
+                result = x // y   # exactness and nonzero divisor enforced by validator
+            phrase = {"plus": "plus", "minus": "minus", "times": "times",
+                      "divide": "divided by"}[name]
+            return f"{cap(numword(x))} {phrase} {numword(y)} is {numword(result)}."
         if name == "cause":
             src, res = args
             return self._render(src) + f" This causes {self.np(res[1])}."

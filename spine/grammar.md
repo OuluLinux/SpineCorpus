@@ -32,6 +32,8 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `view` | from, a, b | from/a: noun atoms; b: noun or adj atom | `From F, A appears as B.` |
 | `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
 | `if` | test, then, else | each operand: single-sentence leaf frame | `If A, then B, otherwise C.` |
+| `and` / `or` | a, b | both: single-sentence leaf frames | `A, and B.` / `A, or B.` |
+| `plus`/`minus`/`times`/`divide` | a, b | both: int atoms | `A plus B is R.` … `A divided by B is R.` |
 | `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
 | `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
 | `correlate` | a, b: paired factors | both: noun atoms | `The X correlates with the Y.` |
@@ -57,9 +59,16 @@ assert facts between noun atoms. Its operands must be single-sentence leaf
 frames; `cause` is excluded because its surface is two sentences
 ("... This causes R.") that cannot join into one comma-linked conditional,
 and nested `if` is forbidden until recursion lifts. `if` is a legal
-`seq`/`par` member but not a `cause` source. Negating other frame shapes
-would need one new template per shape; conjunctions (`and`/`or`) and
-arithmetic remain the roadmap beyond skeleton v0.
+`seq`/`par` member but not a `cause` source.
+
+`and(a,b)` and `or(a,b)` join two propositions with the same operand
+discipline — *"A, and B."* Binary only; longer chains lift when recursion
+does. Arithmetic frames (`plus`/`minus`/`times`/`divide`) operate on integer
+atoms: the dense form stays minimal (`plus(3,4)`), the renderer computes and
+shows the result (*"Three plus four is seven."*), and validation enforces
+exactness — nonzero divisor, no remainder in `divide`, and no negative
+results yet (signed integers are roadmap). Questions and recursion remain
+the open frontier beyond skeleton v0.
 
 Negation governance: an occurrence of `not` signals a property whose positive
 term may be missing. `tools/notlint.py` censuses every negation against

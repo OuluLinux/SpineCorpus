@@ -47,3 +47,4 @@
 {"id": "politics-047", "domain": "politics", "dense": "need(demagogy,crowd)"}
 {"id": "politics-048", "domain": "politics", "dense": "do(ruler,fabricate,demagogy)", "fusion": ["times"]}
 {"id": "politics-049", "domain": "politics", "dense": "correlate(demagogy,power)"}
+{"id": "politics-050", "domain": "politics", "dense": "and(ban(demagogy,truth),need(demagogy,crowd))", "fusion": ["times"]}

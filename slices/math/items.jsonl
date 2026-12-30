@@ -43,3 +43,7 @@
 {"id": "math-043", "domain": "math", "dense": "do(sequence,measure,tempo)", "fusion": ["music"]}
 {"id": "math-044", "domain": "math", "dense": "set(bar,quant(4,beat))", "fusion": ["music"]}
 {"id": "math-045", "domain": "math", "dense": "set(index,p)", "fusion": ["code"]}
+{"id": "math-046", "domain": "math", "dense": "plus(3,4)"}
+{"id": "math-047", "domain": "math", "dense": "minus(9,4)"}
+{"id": "math-048", "domain": "math", "dense": "times(3,4)"}
+{"id": "math-049", "domain": "math", "dense": "divide(12,3)"}

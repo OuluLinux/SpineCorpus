@@ -43,3 +43,7 @@ math-042	The pattern counts the beat.
 math-043	The sequence measures the tempo.
 math-044	Set bar to four beats.
 math-045	Set index to p.
+math-046	Three plus four is seven.
+math-047	Nine minus four is five.
+math-048	Three times four is twelve.
+math-049	Twelve divided by three is four.

@@ -169,6 +169,46 @@ class RoundTripper:
                 parts.append(node)
             return ("frame", "if", parts)
 
+        # and / or: "<a>, and <b>." / "<a>, or <b>."  (binary conjunctions;
+        # operands render period-stripped, so re-append per clause)
+        m = re.fullmatch(r"(.+), (and|or) (.+)\.", t)
+        if m:
+            joiner = m.group(2)
+            parts = []
+            for g in (m.group(1), m.group(3)):
+                clause = g.strip()
+                node = self.parse_block(clause if clause.endswith(".") else clause + ".",
+                                        top=False)
+                if node[0] != "frame" or node[1] not in spine.IF_OPERAND_FRAMES:
+                    raise ParseFail(
+                        f"{joiner} operands must be single-sentence leaf frames: {t!r}")
+                parts.append(node)
+            return ("frame", joiner, parts)
+
+        # arithmetic: "<num> <op> <num> is <num>."  (renderer computes the
+        # result; the parser re-checks exactness before emitting the frame)
+        op_texts = (("plus", "plus"), ("minus", "minus"), ("times", "times"),
+                    ("divided by", "divide"))
+        for phrase, fname in op_texts:
+            m = re.fullmatch(rf"({NUMBER_RE.pattern}) {phrase} ({NUMBER_RE.pattern}) is ({NUMBER_RE.pattern})\.",
+                             t, re.IGNORECASE)
+            if m:
+                nums = []
+                for g in m.groups()[:2]:
+                    g = g.lower()
+                    nums.append(int(g) if g.isdigit() else self.t["numword_to_int"][g])
+                shown = m.group(3).lower()
+                shown_n = int(shown) if shown.isdigit() else self.t["numword_to_int"][shown]
+                x, y = nums
+                expect = {"plus": x + y, "minus": x - y, "times": x * y}.get(fname)
+                if fname == "divide":
+                    if y == 0 or x % y != 0:
+                        raise ParseFail(f"inexact divide: {t!r}")
+                    expect = x // y
+                if expect != shown_n:
+                    raise ParseFail(f"arith mismatch: {t!r} (computed {expect})")
+                return ("frame", fname, [("int", x), ("int", y)])
+
         # cause: "<source> This causes <result>."
         if CAUSE_SEP in t:
             left, _, right = t.rpartition(CAUSE_SEP)
