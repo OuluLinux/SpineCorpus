@@ -46,3 +46,4 @@
 {"id": "nature-046", "domain": "nature", "dense": "par(view(summer,forest,green),view(winter,forest,bare))"}
 {"id": "nature-047", "domain": "nature", "dense": "view(above,river,shallow)", "fusion": ["sailing", "space"]}
 {"id": "nature-048", "domain": "nature", "dense": "if(do(sun,melt,ice),have(ground,wet),have(ground,dry))", "fusion": ["space"]}
+{"id": "nature-049", "domain": "nature", "dense": "and(have(forest,green),have(lake,icy),have(ground,wet))"}

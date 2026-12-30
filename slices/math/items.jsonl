@@ -47,3 +47,4 @@
 {"id": "math-047", "domain": "math", "dense": "minus(9,4)"}
 {"id": "math-048", "domain": "math", "dense": "times(3,4)"}
 {"id": "math-049", "domain": "math", "dense": "divide(12,3)"}
+{"id": "math-050", "domain": "math", "dense": "set(sum,plus(3,4))"}

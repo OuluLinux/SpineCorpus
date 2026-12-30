@@ -69,3 +69,4 @@
 {"id": "psych-069", "domain": "psych", "dense": "par(do(analyst,notice,reference),do(patient,repress,name))", "fusion": ["meta"]}
 {"id": "psych-070", "domain": "psych", "dense": "if(ban(wish,rule),do(patient,feel,symptom),have(patient,healthy))"}
 {"id": "psych-071", "domain": "psych", "dense": "ask(same(dream,literal))"}
+{"id": "psych-072", "domain": "psych", "dense": "seq(ask(have(patient,sick)),do(doctor,heal,pain))", "fusion": ["body"]}

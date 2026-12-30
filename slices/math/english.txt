@@ -47,3 +47,4 @@ math-046	Three plus four is seven.
 math-047	Nine minus four is five.
 math-048	Three times four is twelve.
 math-049	Twelve divided by three is four.
+math-050	Set sum to three plus four.

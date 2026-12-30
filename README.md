@@ -63,13 +63,13 @@ python3 tools/notlint.py         # census of negations; flags vocabulary gaps
 
 ## Skeleton status (measured 2026-12-30)
 
-- 896 items across eighteen slices: math 49, code 43, music 44, psych 71,
+- 899 items across eighteen slices: math 50, code 43, music 44, psych 72,
   history 45, cs 45, sailing 46, physics 45, politics 50, deps 45,
-  parallels 45, times 45, meta 58, religion 77, nature 48, body 45,
+  parallels 45, times 45, meta 58, religion 77, nature 49, body 45,
   law 48, space 47
 - 506 vocabulary roots (hyphenated compounds allowed); 98.8% used anywhere
   (6 dormant reserved roots)
-- Round-trip: 896/896 passed, 0 invalid, 0 render failures
+- Round-trip: 899/899 passed, 0 invalid, 0 render failures
 - meta was the first slice using all twelve frames; religion now spans all
   fifteen (it carries `prefer`, `view` and `not`: "From the immature, the
   god appears as the father. At the same time, from the mature, the god
@@ -78,7 +78,7 @@ python3 tools/notlint.py         # census of negations; flags vocabulary gaps
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 311 fusion-tagged items (cross-domain glue); the original four slices still
+- 312 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it — e.g. `same(sauna,church)` (body↔religion),
   `need(verdict,evidence)`+`do(astronomer,check,telescope)` chains
@@ -90,12 +90,15 @@ python3 tools/notlint.py         # census of negations; flags vocabulary gaps
 Deliberately narrow, because unambiguous beats expressive at toy scale:
 
 - top level is a single frame
-- `seq`/`par` members are leaf frames only (no compound nesting)
+- `seq`/`par`/`and`/`or` are associative: same-kind nesting collapses
+  automatically (`seq(seq(a,b),c)` **is** `seq(a,b,c)`); cross-kind nesting
+  stays out because flat prose cannot disambiguate it
 - `cause` sources are leaf frames only — otherwise
   `seq(A, cause(B,R))` and `cause(seq(A,B), R)` would render identically
 - `do` agents/targets are noun atoms; numerals render as words up to twenty
-- `not` negates only `do`/`have`/`same` operands (other frames would need new
-  templates); no questions or recursion yet
+- `not` negates only `do`/`have`/`same` operands; questions stand alone or
+  open a sequence step but never feed `cause`/`if`/`and`/`or`; no wh-
+  questions or nested arithmetic values yet
 
 Full specification with the ambiguity argument: [spine/grammar.md](spine/grammar.md).
 

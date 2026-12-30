@@ -69,3 +69,4 @@ psych-068	The analyst expands a symptom.
 psych-069	The analyst notices the reference. At the same time, the patient represses the name.
 psych-070	If a wish pushes, but the rule blocks it, then the patient feels a symptom, otherwise the patient is healthy.
 psych-071	Is the dream the same as the literal?
+psych-072	First, is the patient sick? Then, the doctor heals the pain.

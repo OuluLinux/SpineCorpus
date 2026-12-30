@@ -23,7 +23,7 @@ class ParseFail(Exception):
     pass
 
 
-SENT_SPLIT_RE = re.compile(r"(?<=\.)\s+")
+SENT_SPLIT_RE = re.compile(r"(?<=[.?])\s+")
 SEQ_MARKERS = ("First, ", "Then, ", "Finally, ")
 PAR_MARKER = "At the same time, "
 CAUSE_SEP = " This causes "
@@ -64,13 +64,29 @@ class RoundTripper:
         raise ParseFail(f"not a noun phrase: {s!r}")
 
     def parse_value(self, s):
-        """Parse a set() value: int | adj | noun-with-det | bare-none-noun | quant phrase."""
+        """Parse a set() value: int | adj | noun-with-det | bare-none-noun | quant phrase | arith expr."""
         s = s.strip().lower()
         if NUMBER_RE.fullmatch(s):
             n = int(s) if s.isdigit() else self.t["numword_to_int"][s]
             return ("int", n)
         if s in self.adjs:
             return ("atom", s)
+        # arithmetic expression value: "three plus four" (flat, exactness checked)
+        for phrase, fname in (("plus", "plus"), ("minus", "minus"),
+                              ("times", "times"), ("divided by", "divide")):
+            m = re.fullmatch(rf"({NUMBER_RE.pattern}) {phrase} ({NUMBER_RE.pattern})", s)
+            if m:
+                x_s, y_s = m.group(1), m.group(2)
+                x = int(x_s) if x_s.isdigit() else self.t["numword_to_int"][x_s]
+                y = int(y_s) if y_s.isdigit() else self.t["numword_to_int"][y_s]
+                expect = {"plus": x + y, "minus": x - y, "times": x * y}.get(fname)
+                if fname == "divide":
+                    if y == 0 or x % y != 0:
+                        raise ParseFail(f"inexact divide value: {s!r}")
+                    expect = x // y
+                if expect < 0:
+                    raise ParseFail(f"negative arithmetic value: {s!r}")
+                return ("frame", fname, [("int", x), ("int", y)])
         try:
             node = self.parse_np(s)
         except ParseFail:
@@ -173,13 +189,15 @@ class RoundTripper:
                 parts.append(node)
             return ("frame", "if", parts)
 
-        # and / or: "<a>, and <b>." / "<a>, or <b>."  (binary conjunctions;
-        # operands render period-stripped, so re-append per clause)
-        m = re.fullmatch(r"(.+), (and|or) (.+)\.", t)
+        # and / or chains: "<a>, <joiner> <b>[, <joiner> <c>...]."
+        # (normalize() flattens same-kind nesting, so every ", <joiner> " in
+        # a well-formed block is a true boundary -- whitelisted leaf operands
+        # never emit that separator themselves)
+        m = re.search(r", (and|or) ", t)
         if m:
-            joiner = m.group(2)
+            joiner = m.group(1)
             parts = []
-            for g in (m.group(1), m.group(3)):
+            for g in re.split(rf", {joiner} ", t):
                 clause = g.strip()
                 node = self.parse_block(clause if clause.endswith(".") else clause + ".",
                                         top=False)

@@ -51,11 +51,16 @@ The parser is whitespace-tolerant; canonical() always emits the compact form.
 
 Skeleton restrictions (see spine/grammar.md):
   * top level is a single frame (no bare juxtaposition lists)
-  * seq/par members are leaf frames only: do/have/set/quant/ban/cause
-  * cause sources are leaf frames only (never seq/par) -- otherwise
-    "First, A. Then, B. This causes R." would be ambiguous between
-    seq(A, cause(B, R)) and cause(seq(A, B), R)
+  * seq/par members may nest their OWN kind -- normalize() collapses the
+    associative chains, so seq(seq(a,b),c) is seq(a,b,c); cross-kind
+    nesting (e.g. par inside seq) stays rejected: flat prose cannot
+    disambiguate it
+  * cause sources are leaf frames only (never seq/par, never ask/not/if)
+    -- otherwise "First, A. Then, B. This causes R." would be ambiguous
+    between seq(A, cause(B, R)) and cause(seq(A, B), R)
   * do agents/targets are noun atoms (no quant frames inside do)
+  * questions may stand inside seq/par (the splitter breaks on '.' and '?')
+    but never as cause sources or if/and/or operands
   * numerals render as words up to twenty, digits above
 """
 
@@ -102,8 +107,8 @@ FRAME_ARITY = {
     "not": (1, 1),
     "ask": (1, 1),
     "if": (3, 3),
-    "and": (2, 2),
-    "or": (2, 2),
+    "and": (2, None),
+    "or": (2, None),
     "plus": (2, 2),
     "minus": (2, 2),
     "times": (2, 2),
@@ -190,6 +195,11 @@ def parse_dense(s):
     """Parse a dense string into an AST.
 
     AST nodes: ("int", n) | ("atom", word) | ("frame", name, [values])
+
+    Compound trees are normalized on the way out: seq/par/and/or flatten
+    same-kind nesting (they are associative, so seq(seq(a,b),c) and
+    seq(a,b,c) denote the same structure), which keeps the canonical string
+    -- and therefore the round-trip -- unambiguous.
     """
     toks = _tokenize(s)
     if not toks:
@@ -198,7 +208,27 @@ def parse_dense(s):
     ast = _parse_value(toks, state)
     if state["i"] != len(toks):
         raise SpineError(f"trailing tokens after frame: {toks[state['i']:]!r}")
-    return ast
+    return normalize(ast)
+
+
+ASSOC_FRAMES = ("seq", "par", "and", "or")
+
+
+def normalize(ast):
+    """Flatten same-kind compound nesting (associative collapse)."""
+    if ast[0] != "frame":
+        return ast
+    name = ast[1]
+    args = [normalize(a) for a in ast[2]]
+    if name in ASSOC_FRAMES:
+        flat = []
+        for a in args:
+            if a[0] == "frame" and a[1] == name:
+                flat.extend(a[2])
+            else:
+                flat.append(a)
+        args = flat
+    return ("frame", name, args)
 
 
 def _parse_value(toks, state):
@@ -295,8 +325,9 @@ def _validate(node, vocab, top, trail):
                 raise SpineError(f"{name} member {idx} must be a frame at {where}, got {_brief(a)}")
             if a[1] in COMPOUND_FRAMES:
                 raise SpineError(
-                    f"{name} member {idx} must be a leaf frame "
-                    f"(nested {a[1]} forbidden in skeleton) at {where}")
+                    f"{name} member {idx} must not nest {a[1]} -- same-kind "
+                    f"nesting flattens automatically, but flat prose cannot "
+                    f"disambiguate {a[1]} inside {name} at {where}")
             _validate(a, vocab, False, trail + (name, f"#{idx}"))
     elif name == "quant":
         cnt, kindv = args
@@ -327,11 +358,6 @@ def _validate(node, vocab, top, trail):
                 f"got {_brief(inner)}")
         _validate(inner, vocab, False, trail + (name,))
     elif name == "ask":
-        if not top:
-            raise SpineError(
-                f"ask must stand alone at top level -- the sentence splitter "
-                f"is period-based and a question closes its block with '?' "
-                f"(at {where})")
         inner = args[0]
         if inner[0] != "frame" or inner[1] not in NEGATABLE_FRAMES:
             raise SpineError(
@@ -405,7 +431,10 @@ def _check_settable(val, vocab, where):
     if k == "frame" and val[1] == "quant":
         _validate(val, vocab, False, ("set", "value"))
         return
-    raise SpineError(f"set/value must be noun/adj/int/quant at {where}, got {_brief(val)}")
+    if k == "frame" and val[1] in ARITH_FRAMES:
+        _validate(val, vocab, False, ("set", "value"))
+        return
+    raise SpineError(f"set/value must be noun/adj/int/quant/arith at {where}, got {_brief(val)}")
 
 
 def _brief(node):
@@ -479,6 +508,11 @@ class Renderer:
             return node[1]  # adj bare
         if k == "frame" and node[1] == "quant":
             return self.quant_phrase(node[2][0][1], node[2][1][1])
+        if k == "frame" and node[1] in ARITH_FRAMES:
+            x, y = node[2][0][1], node[2][1][1]
+            phrase = {"plus": "plus", "minus": "minus", "times": "times",
+                      "divide": "divided by"}[node[1]]
+            return f"{numword(x)} {phrase} {numword(y)}"
         raise SpineError(f"cannot render value {_brief(node)}")
 
     def _render(self, ast):
@@ -543,7 +577,10 @@ class Renderer:
         if name in ("and", "or"):
             joiner = "and" if name == "and" else "or"
             parts = [self._lower_first(self._render(a)[:-1]) for a in args]
-            return f"{cap(parts[0])}, {joiner} {parts[1]}."
+            out = cap(parts[0])
+            for p in parts[1:]:
+                out += f", {joiner} {p}"
+            return out + "."
         if name in ARITH_FRAMES:
             x, y = args[0][1], args[1][1]
             if name == "plus":

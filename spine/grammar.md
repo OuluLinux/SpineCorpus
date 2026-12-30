@@ -22,7 +22,7 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 |---|---|---|---|
 | `do` | agent, action, target | agent/target: noun atoms; action: verb atom | `The X <verb>s the Y.` |
 | `have` | entity, property | entity: noun; property: adj | `The X is P.` |
-| `set` | name, value | name: identifier or noun atom; value: int/noun/adj/quant | `Set N to V.` |
+| `set` | name, value | name: identifier or noun atom; value: int/noun/adj/quant/arith | `Set N to V.` |
 | `seq` | members ≥2 | each member: leaf frame | `First, M1. Then, M2. Finally, M3.` |
 | `par` | members ≥2 | each member: leaf frame | `M1. At the same time, M2.` |
 | `quant` | count, kind | count: int ≥1; kind: countable noun | `<numword> <plurals>.` |
@@ -31,9 +31,9 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `prefer` | a, b, c | all: noun atoms | `A prefers B over C.` |
 | `view` | from, a, b | from/a: noun atoms; b: noun or adj atom | `From F, A appears as B.` |
 | `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
-| `ask` | operand | operand: `do`/`have`/`same` frame; stands alone at top level | `Does X V Y?` / `Is X P?` / `Is A the same as B?` |
+| `ask` | operand | operand: `do`/`have`/`same` frame; standalone or seq/par member | `Does X V Y?` / `Is X P?` / `Is A the same as B?` |
 | `if` | test, then, else | each operand: single-sentence leaf frame | `If A, then B, otherwise C.` |
-| `and` / `or` | a, b | both: single-sentence leaf frames | `A, and B.` / `A, or B.` |
+| `and` / `or` | operands ≥2 | single-sentence leaf frames; same-kind nesting flattens | `A, and B[, and C...].` / `A, or B[, or C...].` |
 | `plus`/`minus`/`times`/`divide` | a, b | both: int atoms | `A plus B is R.` … `A divided by B is R.` |
 | `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
 | `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
@@ -63,21 +63,24 @@ and nested `if` is forbidden until recursion lifts. `if` is a legal
 `seq`/`par` member but not a `cause` source.
 
 `ask(frame)` interrogates a proposition with the same operand discipline as
-`not` — *"Does X V Y?"* / *"Is X P?"* / *"Is A the same as B?"*. One
-structural rule differs: the sentence splitter is period-based, and a
-question closes its block with `?`, so `ask` must stand alone at top level —
-it is rejected inside `seq`/`par` and as a `cause` source until the splitter
-generalizes to `?`. Only yes/no questions exist; wh-questions and value
-questions ("Is three times four twelve?") await the same lift.
+`not` — *"Does X V Y?"* / *"Is X P?"* / *"Is A the same as B?"*. The sentence
+splitter breaks on `.` **and** `?`, so an `ask` may stand alone or open a
+sequence step (*"First, is the patient sick? Then, the doctor heals the
+pain."*); it is never a `cause` source nor an `if`/`and`/`or` operand. Only
+yes/no questions exist; wh-questions await their own templates.
 
-`and(a,b)` and `or(a,b)` join two propositions with the same operand
-discipline — *"A, and B."* Binary only; longer chains lift when recursion
-does. Arithmetic frames (`plus`/`minus`/`times`/`divide`) operate on integer
+`and(...)` and `or(...)` join two or more propositions with the same operand
+discipline — *"A, and B, and C."* They are associative: same-kind nesting
+flattens automatically (`and(and(a,b),c)` **is** `and(a,b,c)`), which keeps
+the comma-chain surface unambiguous.
+
+Arithmetic frames (`plus`/`minus`/`times`/`divide`) operate on integer
 atoms: the dense form stays minimal (`plus(3,4)`), the renderer computes and
 shows the result (*"Three plus four is seven."*), and validation enforces
 exactness — nonzero divisor, no remainder in `divide`, and no negative
-results yet (signed integers are roadmap). Questions and recursion remain
-the open frontier beyond skeleton v0.
+results yet (signed integers are roadmap). They double as `set` values:
+`set(sum,plus(3,4))` → *"Set sum to three plus four."* Nested arithmetic
+values await a recursive-descent parser.
 
 Negation governance: an occurrence of `not` signals a property whose positive
 term may be missing. `tools/notlint.py` censuses every negation against
@@ -121,8 +124,12 @@ Frames map onto the universal spine primitives:
 
 1. **Top level is a single frame.** Bare juxtaposition would need an implicit
    "also" connective — ambiguous surface, deferred.
-2. **`seq`/`par` members are leaves.** Nesting compounds makes the connector
-   markers (`First,` / `At the same time,`) ambiguous for the reparsing side.
+2. **`seq`/`par` members flatten by kind.** `seq`/`par`/`and`/`or` are
+   associative, so `parse_dense` normalizes same-kind nesting away
+   (`seq(seq(a,b),c)` becomes `seq(a,b,c)`) — nesting buys nothing and costs
+   ambiguity. Cross-kind nesting (e.g. `par` inside `seq`) stays forbidden:
+   flat prose cannot say whether *"At the same time,"* belongs to the inner
+   pair or resumes the outer sequence.
 3. **`cause` sources are leaves.** Decisive: `seq(A, cause(B,R))` and
    `cause(seq(A,B), R)` render to the *identical* sentence
    `"First, A. Then, B. This causes R."` One reading had to go; we kept the
