@@ -43,3 +43,5 @@ space-042	The astronomer checks the telescope. This causes the evidence.
 space-043	The telescope needs the evidence.
 space-044	The moon shines the sky.
 space-045	First, dusk is dark. Then, the night is black.
+space-046	From below, the star appears as bright.
+space-047	From the center, the sun appears as warm.

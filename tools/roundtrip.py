@@ -183,13 +183,22 @@ class RoundTripper:
                     raise ParseFail(f"prefer args must be noun atoms: {t!r}")
             return ("frame", "prefer", [lhs, mid, rhs])
 
-        # view: "From <x>, <a> appears as <b>."  (ternary perspective relation)
+        # view: "From <x>, <a> appears as <b>."  (perspective relation;
+        # b may be a bare adjective)
         m = re.fullmatch(r"[Ff]rom (.+?), (.+) appears as (.+)\.", t)
         if m:
-            frm, lhs, rhs = (self.parse_np(g) for g in m.groups())
-            for node in (frm, lhs, rhs):
+            frm = self.parse_np(m.group(1))
+            lhs = self.parse_np(m.group(2))
+            rhs_s = m.group(3).strip().lower()
+            if rhs_s in self.adjs:
+                rhs = ("atom", rhs_s)
+            else:
+                rhs = self.parse_np(rhs_s)
+            for node in (frm, lhs):
                 if node[0] != "atom" or self.v[node[1]].type != "noun":
-                    raise ParseFail(f"view args must be noun atoms: {t!r}")
+                    raise ParseFail(f"view from/a must be noun atoms: {t!r}")
+            if rhs[0] != "atom" or self.v[rhs[1]].type not in ("noun", "adj"):
+                raise ParseFail(f"view/b must be a noun or adj atom: {t!r}")
             return ("frame", "view", [frm, lhs, rhs])
 
         # not(same(...)): "<a> is not the same as <b>."

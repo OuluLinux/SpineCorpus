@@ -182,6 +182,7 @@ river	sailing	noun	the	rivers	inland waterway
 bank	sailing	noun	the	banks	river-edge land
 current	sailing	noun	the	currents	one-way water flow
 wind	sailing	noun	the	winds	moving air
+north	sailing	noun	the	--	compass point (cold-wind quarter)
 fog	sailing	noun	the	fogs	low visibility veil
 dock	sailing	noun	the	docks	mooring structure
 captain	sailing	noun	the	captains	boat commander
@@ -521,3 +522,6 @@ reflect	space	verb	-	-	throw light back
 bright	space	adj	-	-	full of light
 black	space	adj	-	-	absence of light
 distant	space	adj	-	-	far off
+above	space	noun	none	--	viewpoint looking down
+below	space	noun	none	--	viewpoint looking up from beneath
+center	space	noun	the	--	middle point of field or orbit

@@ -23,6 +23,7 @@ Relation frames (args are noun atoms, like ban):
     correlate(a, b)               a goes together with b
     same(a, b)                    a is equivalent to b
     view(from, a, b)              a appears as b from standpoint 'from'
+                                  (from/a: noun atoms; b: noun or adj atom)
 
 Logic frames:
 
@@ -82,7 +83,7 @@ FRAME_ARITY = {
     "not": (1, 1),
 }
 
-# relation frames: all arguments are noun atoms (like ban)
+# relation frames: arguments are noun atoms (like ban); view/b may also be an adj
 RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer", "view")
 
 # frames whose operand `not` may wrap
@@ -291,6 +292,14 @@ def _validate(node, vocab, top, trail):
                 f"not/operand must be a {'/'.join(NEGATABLE_FRAMES)} frame at {where}, "
                 f"got {_brief(inner)}")
         _validate(inner, vocab, False, trail + (name,))
+    elif name == "view":
+        # perspective relation: from/a are noun standpoints; b may also be an
+        # adjective ("From above, the river appears shallow.")
+        _require_noun(args[0], vocab, f"{where}/from")
+        _require_noun(args[1], vocab, f"{where}/a")
+        b = args[2]
+        if not (b[0] == "atom" and b[1] in vocab and vocab[b[1]].type in ("noun", "adj")):
+            raise SpineError(f"{where}/b must be a noun or adj atom, got {_brief(b)}")
     elif name in RELATION_FRAMES:
         for idx, a in enumerate(args):
             _require_noun(a, vocab, f"{where}/arg{idx}")
@@ -424,8 +433,10 @@ class Renderer:
             return (f"{cap(self.np(args[0][1]))} prefers {self.np(args[1][1])} "
                     f"over {self.np(args[2][1])}.")
         if name == "view":
+            b = args[2]
+            b_word = b[1] if self.v[b[1]].type == "adj" else self.np(b[1])
             return (f"From {self.np(args[0][1])}, {self.np(args[1][1])} "
-                    f"appears as {self.np(args[2][1])}.")
+                    f"appears as {b_word}.")
         if name == "not":
             inner = args[0]
             iname, iargs = inner[1], inner[2]

@@ -43,3 +43,5 @@
 {"id": "space-043", "domain": "space", "dense": "need(telescope,evidence)", "fusion": ["law"]}
 {"id": "space-044", "domain": "space", "dense": "do(moon,shine,sky)"}
 {"id": "space-045", "domain": "space", "dense": "seq(have(dusk,dark),have(night,black))", "fusion": ["sailing"]}
+{"id": "space-046", "domain": "space", "dense": "view(below,star,bright)"}
+{"id": "space-047", "domain": "space", "dense": "view(center,sun,warm)", "fusion": ["nature"]}

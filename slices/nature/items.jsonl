@@ -43,3 +43,5 @@
 {"id": "nature-043", "domain": "nature", "dense": "correlate(stone,moss)"}
 {"id": "nature-044", "domain": "nature", "dense": "par(do(winter,freeze,lake),do(person,walk,forest))", "fusion": ["history", "religion"]}
 {"id": "nature-045", "domain": "nature", "dense": "seq(later(autumn,summer),later(winter,autumn))", "fusion": ["history"]}
+{"id": "nature-046", "domain": "nature", "dense": "par(view(summer,forest,green),view(winter,forest,bare))"}
+{"id": "nature-047", "domain": "nature", "dense": "view(above,river,shallow)", "fusion": ["sailing", "space"]}

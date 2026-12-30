@@ -29,7 +29,7 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `cause` | source, result | source: leaf frame; result: noun atom | `<source>. This causes R.` |
 | `ban` | force, rule | both: noun atoms | `F pushes, but R blocks it.` |
 | `prefer` | a, b, c | all: noun atoms | `A prefers B over C.` |
-| `view` | from, a, b | all: noun atoms | `From F, A appears as B.` |
+| `view` | from, a, b | from/a: noun atoms; b: noun or adj atom | `From F, A appears as B.` |
 | `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
 | `need` | a: dependent, b: needed | both: noun atoms | `The X needs the Y.` |
 | `later` | a: later, b: earlier | both: noun atoms | `The X comes after the Y.` |
@@ -40,7 +40,8 @@ The relation frames ride the same rails: `need`/`later`/`correlate`/`same` are
 binary over noun atoms like `ban`; `prefer(A,B,C)` renders *"A prefers B over
 C."*; `view(from,a,b)` renders *"From F, A appears as B."* — perspective-
 relative predication tying a claim to a standpoint (an entity, a maturity
-stage), the anchor for statements that hold only relative to a position. All
+stage, a season, a position in space: `view(above,river,shallow)`), with `b`
+allowed to be an adjective as well as a noun. All
 six are full leaf citizens: legal `seq`/`par` members and legal `cause`
 sources. Their canonical English surfaces contain no frame keyword collisions
 with the older templates (verified against every committed `english.txt`).

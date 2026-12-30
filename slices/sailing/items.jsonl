@@ -43,3 +43,4 @@
 {"id": "sailing-043", "domain": "sailing", "dense": "do(sailor,recall,harbor)", "fusion": ["psych"]}
 {"id": "sailing-044", "domain": "sailing", "dense": "do(captain,measure,current)", "fusion": ["math"]}
 {"id": "sailing-045", "domain": "sailing", "dense": "par(do(sailor,navigate,river),do(sailor,play,flute))", "fusion": ["music"]}
+{"id": "sailing-046", "domain": "sailing", "dense": "view(north,river,icy)", "fusion": ["nature"]}

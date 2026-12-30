@@ -43,3 +43,4 @@ sailing-042	A wish pushes, but the harbor blocks it.
 sailing-043	The sailor recalls the harbor.
 sailing-044	The captain measures the current.
 sailing-045	The sailor navigates the river. At the same time, the sailor plays the flute.
+sailing-046	From the north, the river appears as icy.

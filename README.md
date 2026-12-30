@@ -55,13 +55,13 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 874 items across eighteen slices: math 45, code 43, music 44, psych 69,
-  history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
-  parallels 45, times 45, meta 57, religion 76, nature 45, body 45,
-  law 45, space 45
-- 502 vocabulary roots (hyphenated compounds allowed); 98.8% used anywhere
+- 883 items across eighteen slices: math 45, code 43, music 44, psych 69,
+  history 45, cs 45, sailing 46, physics 45, politics 49, deps 45,
+  parallels 45, times 45, meta 57, religion 76, nature 47, body 45,
+  law 45, space 47
+- 506 vocabulary roots (hyphenated compounds allowed); 98.8% used anywhere
   (6 dormant reserved roots)
-- Round-trip: 874/874 passed, 0 invalid, 0 render failures
+- Round-trip: 883/883 passed, 0 invalid, 0 render failures
 - meta was the first slice using all twelve frames; religion now spans all
   fifteen (it carries `prefer`, `view` and `not`: "From the immature, the
   god appears as the father. At the same time, from the mature, the god
@@ -70,7 +70,7 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 303 fusion-tagged items (cross-domain glue); the original four slices still
+- 308 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it — e.g. `same(sauna,church)` (body↔religion),
   `need(verdict,evidence)`+`do(astronomer,check,telescope)` chains

@@ -54,7 +54,7 @@ model trains in minutes on a laptop — which is itself part of the show
 
 - **Trick:** one trained model, all eighteen slices, plus a domain-guess head
   (mirrors the gate heads in ConvNetCpp `datasets/basic1`).
-- **Show:** fused items (303 across the corpus) route correctly because they
+- **Show:** fused items (308 across the corpus) route correctly because they
   carry both signatures; the domain head guesses right on held-out fusion
   items. This is the mixture-of-experts picture in miniature: shared trunk,
   per-expert heads, curated router signal.
@@ -64,7 +64,7 @@ model trains in minutes on a laptop — which is itself part of the show
 - Character-level RNN/transformer or a small ConvNet char-CNN both work at
   this scale; ConvNetCpp can serve the tensors, plain Python/torch is fine
   for the trainer.
-- Vocabulary is closed (502 roots + frames): the model's effective output
+- Vocabulary is closed (506 roots + frames): the model's effective output
   space is tiny, which is exactly why coherence looks impressive.
 - Always run `tools/render.py --check && tools/roundtrip.py` before a demo —
   the corpus you present is the corpus that was verified.

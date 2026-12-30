@@ -43,3 +43,7 @@ politics-042	The voter counts the promise.
 politics-043	The opposition measures the power.
 politics-044	The ruler recalls the scandal.
 politics-045	The opposition finds the error.
+politics-046	Demagogy pushes, but the truth blocks it.
+politics-047	Demagogy needs the crowd.
+politics-048	The ruler fabricates demagogy.
+politics-049	Demagogy correlates with the power.
