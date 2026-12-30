@@ -1,0 +1,45 @@
+{"id": "religion-001", "domain": "religion", "dense": "have(god,sacred)"}
+{"id": "religion-002", "domain": "religion", "dense": "have(temple,sacred)"}
+{"id": "religion-003", "domain": "religion", "dense": "have(faith,sacred)"}
+{"id": "religion-004", "domain": "religion", "dense": "do(citizen,worship,god)", "fusion": ["parallels"]}
+{"id": "religion-005", "domain": "religion", "dense": "do(priest,read,scripture)", "fusion": ["code"]}
+{"id": "religion-006", "domain": "religion", "dense": "do(priest,bless,crowd)", "fusion": ["politics"]}
+{"id": "religion-007", "domain": "religion", "dense": "do(citizen,obey,commandment)"}
+{"id": "religion-008", "domain": "religion", "dense": "do(citizen,confess,sin)"}
+{"id": "religion-009", "domain": "religion", "dense": "do(god,forgive,sin)"}
+{"id": "religion-010", "domain": "religion", "dense": "do(priest,forgive,sin)"}
+{"id": "religion-011", "domain": "religion", "dense": "do(god,curse,idol)"}
+{"id": "religion-012", "domain": "religion", "dense": "do(pharaoh,build,temple)", "fusion": ["history"]}
+{"id": "religion-013", "domain": "religion", "dense": "do(analyst,notice,idol)", "fusion": ["psych"]}
+{"id": "religion-014", "domain": "religion", "dense": "do(patient,recall,father)", "fusion": ["psych"]}
+{"id": "religion-015", "domain": "religion", "dense": "set(commandment,10)"}
+{"id": "religion-016", "domain": "religion", "dense": "quant(3,god)"}
+{"id": "religion-017", "domain": "religion", "dense": "need(soul,god)"}
+{"id": "religion-018", "domain": "religion", "dense": "same(god,father)", "fusion": ["psych"]}
+{"id": "religion-019", "domain": "religion", "dense": "same(prayer,wish)", "fusion": ["psych"]}
+{"id": "religion-020", "domain": "religion", "dense": "same(ritual,habit)", "fusion": ["psych"]}
+{"id": "religion-021", "domain": "religion", "dense": "same(soul,self)", "fusion": ["parallels"]}
+{"id": "religion-022", "domain": "religion", "dense": "same(miracle,illusion)", "fusion": ["times"]}
+{"id": "religion-023", "domain": "religion", "dense": "same(analyst,priest)", "fusion": ["psych"]}
+{"id": "religion-024", "domain": "religion", "dense": "correlate(sin,guilt)"}
+{"id": "religion-025", "domain": "religion", "dense": "correlate(heaven,father)", "fusion": ["psych"]}
+{"id": "religion-026", "domain": "religion", "dense": "correlate(god,power)", "fusion": ["politics"]}
+{"id": "religion-027", "domain": "religion", "dense": "correlate(guilt,civilization)", "fusion": ["times"]}
+{"id": "religion-028", "domain": "religion", "dense": "correlate(commandment,rule)"}
+{"id": "religion-029", "domain": "religion", "dense": "cause(ban(wish,god),guilt)", "fusion": ["psych"]}
+{"id": "religion-030", "domain": "religion", "dense": "cause(do(priest,forgive,sin),peace)", "fusion": ["times"]}
+{"id": "religion-031", "domain": "religion", "dense": "need(god,father)", "fusion": ["psych"]}
+{"id": "religion-032", "domain": "religion", "dense": "need(temple,city)", "fusion": ["history"]}
+{"id": "religion-033", "domain": "religion", "dense": "need(priest,temple)"}
+{"id": "religion-034", "domain": "religion", "dense": "later(scripture,speech)", "fusion": ["times"]}
+{"id": "religion-035", "domain": "religion", "dense": "ban(idol,god)"}
+{"id": "religion-036", "domain": "religion", "dense": "ban(miracle,rule)"}
+{"id": "religion-037", "domain": "religion", "dense": "have(citizen,tense)", "fusion": ["parallels", "psych"]}
+{"id": "religion-038", "domain": "religion", "dense": "seq(do(citizen,confess,sin),do(priest,forgive,sin),have(citizen,quiet))", "fusion": ["psych"]}
+{"id": "religion-039", "domain": "religion", "dense": "seq(do(priest,read,scripture),do(citizen,worship,god),do(priest,bless,crowd))", "fusion": ["code", "politics", "parallels"]}
+{"id": "religion-040", "domain": "religion", "dense": "seq(do(citizen,worship,god),do(citizen,obey,commandment),have(citizen,quiet))", "fusion": ["parallels", "psych"]}
+{"id": "religion-041", "domain": "religion", "dense": "par(do(priest,bless,crowd),do(god,forgive,sin))", "fusion": ["politics"]}
+{"id": "religion-042", "domain": "religion", "dense": "par(have(god,sacred),have(temple,sacred))"}
+{"id": "religion-043", "domain": "religion", "dense": "par(do(citizen,obey,commandment),do(citizen,worship,god))", "fusion": ["parallels"]}
+{"id": "religion-044", "domain": "religion", "dense": "par(do(god,curse,idol),do(analyst,notice,idol))", "fusion": ["psych"]}
+{"id": "religion-045", "domain": "religion", "dense": "par(same(god,father),same(analyst,priest))", "fusion": ["psych"]}

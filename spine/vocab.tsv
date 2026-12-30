@@ -2,7 +2,7 @@
 # columns: root	domain	type	det	plural	gloss
 # type: noun|verb|adj   det: the|a|none|proper (nouns) or "-"   plural: "--" = uncountable
 # proper nouns render capitalized everywhere; parse back case-insensitively
-# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics|deps|parallels|times
+# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics|deps|parallels|times|meta|religion
 thing	spine	noun	the	things	generic object
 part	spine	noun	the	parts	component
 group	spine	noun	the	groups	collection
@@ -381,3 +381,26 @@ weave	meta	verb	-	-	introduce declarations among existing ones
 derive	meta	verb	-	-	produce a child declaration by rule
 preprocess	meta	verb	-	-	prepare source ahead of compilation
 cpp	meta	noun	proper	--	the language that meta prepares for
+# --- religion: shallow surface belief, psychoanalysis mastering the concepts ---
+god	religion	noun	the	gods	worshipped supreme being
+prayer	religion	noun	the	prayers	wish spoken upward
+ritual	religion	noun	the	rituals	repeated sacred act
+priest	religion	noun	the	priests	keeper of the sacred exchange
+temple	religion	noun	the	temples	house built for god
+faith	religion	noun	none	--	believing held without seeing (uncountable)
+sin	religion	noun	the	sins	transgression against god
+guilt	religion	noun	none	--	debt felt inward (uncountable)
+soul	religion	noun	the	souls	inner seat the faith guards
+heaven	religion	noun	none	--	the up-place promised after death (uncountable)
+miracle	religion	noun	the	miracles	event said to break rule
+idol	religion	noun	the	idols	god made by hand
+scripture	religion	noun	the	scriptures	written word held sacred
+worship	religion	verb	-	-	serve as toward god
+obey	religion	verb	-	-	submit to command
+confess	religion	verb	-	-	admit sin aloud
+forgive	religion	verb	-	-	release the debt of sin
+bless	religion	verb	-	-	grant favor upon
+curse	religion	verb	-	-	invoke ill upon
+sacred	religion	adj	-	-	set apart for god
+commandment	religion	noun	the	commandments	numbered word of obedience
+father	psych	noun	the	fathers	one who begets; imago behind god

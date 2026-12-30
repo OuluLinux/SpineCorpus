@@ -41,7 +41,9 @@ model trains in minutes on a laptop — which is itself part of the show
 
 - **Trick:** bidirectional narrative↔formulation mapping (the strongest lay
   crowd-pleaser: input is recognizable pop-clinical prose).
-- **Data:** `slices/psych/english.txt` paired 1:1 with dense forms.
+- **Data:** every slice's `english.txt` paired 1:1 with dense forms — since
+  the 2026-12-30 retrain the trainer reads the full corpus (`spine.SLICES`),
+  held-out stays inside psych for comparability with the earlier runs.
 - **Show:** train two tiny mappings — English vignette → dense formulation
   (compression: "the rambling session becomes a diagram") and dense →
   vignette (expansion). The signature structure `cause(ban(wish,rule),symptom)`
@@ -50,9 +52,9 @@ model trains in minutes on a laptop — which is itself part of the show
 
 ## 5. Cross-domain — the glue reveal
 
-- **Trick:** one trained model, all thirteen slices, plus a domain-guess head
+- **Trick:** one trained model, all fourteen slices, plus a domain-guess head
   (mirrors the gate heads in ConvNetCpp `datasets/basic1`).
-- **Show:** fused items (185 across the corpus) route correctly because they
+- **Show:** fused items (213 across the corpus) route correctly because they
   carry both signatures; the domain head guesses right on held-out fusion
   items. This is the mixture-of-experts picture in miniature: shared trunk,
   per-expert heads, curated router signal.

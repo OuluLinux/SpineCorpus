@@ -1,0 +1,45 @@
+religion-001	The god is sacred.
+religion-002	The temple is sacred.
+religion-003	Faith is sacred.
+religion-004	The citizen worships the god.
+religion-005	The priest reads the scripture.
+religion-006	The priest blesses the crowd.
+religion-007	The citizen obeys the commandment.
+religion-008	The citizen confesses the sin.
+religion-009	The god forgives the sin.
+religion-010	The priest forgives the sin.
+religion-011	The god curses the idol.
+religion-012	The pharaoh builds the temple.
+religion-013	The analyst notices the idol.
+religion-014	The patient recalls the father.
+religion-015	Set commandment to ten.
+religion-016	Three gods.
+religion-017	The soul needs the god.
+religion-018	The god is the same as the father.
+religion-019	The prayer is the same as a wish.
+religion-020	The ritual is the same as the habit.
+religion-021	The soul is the same as self.
+religion-022	The miracle is the same as the illusion.
+religion-023	The analyst is the same as the priest.
+religion-024	The sin correlates with guilt.
+religion-025	Heaven correlates with the father.
+religion-026	The god correlates with the power.
+religion-027	Guilt correlates with the civilization.
+religion-028	The commandment correlates with the rule.
+religion-029	A wish pushes, but the god blocks it. This causes guilt.
+religion-030	The priest forgives the sin. This causes peace.
+religion-031	The god needs the father.
+religion-032	The temple needs the city.
+religion-033	The priest needs the temple.
+religion-034	The scripture comes after speech.
+religion-035	The idol pushes, but the god blocks it.
+religion-036	The miracle pushes, but the rule blocks it.
+religion-037	The citizen is tense.
+religion-038	First, the citizen confesses the sin. Then, the priest forgives the sin. Finally, the citizen is quiet.
+religion-039	First, the priest reads the scripture. Then, the citizen worships the god. Finally, the priest blesses the crowd.
+religion-040	First, the citizen worships the god. Then, the citizen obeys the commandment. Finally, the citizen is quiet.
+religion-041	The priest blesses the crowd. At the same time, the god forgives the sin.
+religion-042	The god is sacred. At the same time, the temple is sacred.
+religion-043	The citizen obeys the commandment. At the same time, the citizen worships the god.
+religion-044	The god curses the idol. At the same time, the analyst notices the idol.
+religion-045	The god is the same as the father. At the same time, the analyst is the same as the priest.
