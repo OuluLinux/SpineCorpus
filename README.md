@@ -6,9 +6,9 @@ tiny model can look *seriously smart* on stage.
 The idea: natural language like English is information-dense per syllable but
 wasteful for machines (ambiguity, function words, irregular morphology). So we
 synthesized a **shared spine grammar** — eleven universal frames over a closed
-vocabulary — and instantiated it in eleven **domain-native vocabularies**:
+vocabulary — and instantiated it in twelve **domain-native vocabularies**:
 math, code, music, psychoanalysis, history, computer science, sailing,
-particle physics, political commentary, dependencies, and parallels.
+particle physics, political commentary, dependencies, parallels, and times.
 Every item exists twice: once as
 compact dense notation (source of truth), once as mechanically rendered
 canonical English (`tools/render.py` generates it; nothing is hand-written
@@ -25,7 +25,7 @@ Chords, concurrency, and equation systems are all the same `par` frame wearing
 different domain vocabularies. That shared composition rule is the glue.
 Relations ride the same rails — `need(machine,engine)`, `later(famine,winter)`,
 `correlate(tax,debt)`, `same(ruler,ruled)` render as plain canonical English
-and reparse identically.
+and reparse identically. Even dates fit: `set(war,1939)` → *Set war to 1939.*
 
 ## Layout
 
@@ -50,11 +50,12 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 492 items across eleven slices: math 45, code 43, music 44, psych 45,
-  history 45, cs 45, sailing 45, physics 45, politics 45, deps 45, parallels 45
-- 290 vocabulary roots; 97.2% used anywhere (8 dormant reserved roots)
-- Round-trip: 492/492 passed, 0 invalid, 0 render failures
-- 130 fusion-tagged items (cross-domain glue); the original four slices still
+- 537 items across twelve slices: math 45, code 43, music 44, psych 45,
+  history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
+  parallels 45, times 45
+- 330 vocabulary roots; 97.6% used anywhere (8 dormant reserved roots)
+- Round-trip: 537/537 passed, 0 invalid, 0 render failures
+- 147 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it (full matrix in `tools/stats.py` output)
 

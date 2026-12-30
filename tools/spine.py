@@ -470,7 +470,7 @@ def reverse_tables(vocab):
 
 SLICES = ("math", "code", "music", "psych",
           "history", "cs", "sailing", "physics", "politics",
-          "deps", "parallels")
+          "deps", "parallels", "times")
 
 
 def slice_dir(name):

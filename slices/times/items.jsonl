@@ -1,0 +1,45 @@
+{"id": "times-001", "domain": "times", "dense": "set(war,1939)"}
+{"id": "times-002", "domain": "times", "dense": "set(peace,1945)"}
+{"id": "times-003", "domain": "times", "dense": "set(train,1800)"}
+{"id": "times-004", "domain": "times", "dense": "set(balloon,1783)"}
+{"id": "times-005", "domain": "times", "dense": "set(airplane,1903)"}
+{"id": "times-006", "domain": "times", "dense": "set(car,1886)"}
+{"id": "times-007", "domain": "times", "dense": "later(train,ship)"}
+{"id": "times-008", "domain": "times", "dense": "later(airplane,balloon)"}
+{"id": "times-009", "domain": "times", "dense": "later(engine,glider)", "fusion": ["deps"]}
+{"id": "times-010", "domain": "times", "dense": "later(car,boat)", "fusion": ["sailing"]}
+{"id": "times-011", "domain": "times", "dense": "later(car,balloon)"}
+{"id": "times-012", "domain": "times", "dense": "later(machine,beast)", "fusion": ["cs"]}
+{"id": "times-013", "domain": "times", "dense": "later(iron,bronze)"}
+{"id": "times-014", "domain": "times", "dense": "later(steel,iron)"}
+{"id": "times-015", "domain": "times", "dense": "later(writing,speech)"}
+{"id": "times-016", "domain": "times", "dense": "later(crucifix,jesus)"}
+{"id": "times-017", "domain": "times", "dense": "later(present,past)"}
+{"id": "times-018", "domain": "times", "dense": "later(future,present)"}
+{"id": "times-019", "domain": "times", "dense": "correlate(money,socialism)"}
+{"id": "times-020", "domain": "times", "dense": "correlate(future,progress)"}
+{"id": "times-021", "domain": "times", "dense": "correlate(woman,freedom)", "fusion": ["politics"]}
+{"id": "times-022", "domain": "times", "dense": "correlate(illness,system)"}
+{"id": "times-023", "domain": "times", "dense": "correlate(illusion,history)"}
+{"id": "times-024", "domain": "times", "dense": "do(constantinople,raise,christianity)", "fusion": ["politics"]}
+{"id": "times-025", "domain": "times", "dense": "do(winner,write,history)", "fusion": ["code"]}
+{"id": "times-026", "domain": "times", "dense": "do(winner,fabricate,history)"}
+{"id": "times-027", "domain": "times", "dense": "do(winner,replace,history)", "fusion": ["code"]}
+{"id": "times-028", "domain": "times", "dense": "do(analyst,treat,illness)", "fusion": ["psych"]}
+{"id": "times-029", "domain": "times", "dense": "have(civilization,modern)"}
+{"id": "times-030", "domain": "times", "dense": "quant(2,patient)", "fusion": ["psych"]}
+{"id": "times-031", "domain": "times", "dense": "par(have(civilization,modern),have(problem,modern))"}
+{"id": "times-032", "domain": "times", "dense": "par(do(analyst,read,patient),do(analyst,read,citizen))", "fusion": ["code", "parallels"]}
+{"id": "times-033", "domain": "times", "dense": "par(have(winner,evil),do(winner,replace,history))", "fusion": ["code"]}
+{"id": "times-034", "domain": "times", "dense": "par(do(winner,write,history),do(winner,fabricate,history))", "fusion": ["code"]}
+{"id": "times-035", "domain": "times", "dense": "seq(set(war,1939),quant(6,year),set(peace,1945))", "fusion": ["politics"]}
+{"id": "times-036", "domain": "times", "dense": "seq(set(computer,1980),quant(3,decade))"}
+{"id": "times-037", "domain": "times", "dense": "seq(do(winner,write,history),do(winner,fabricate,history),do(winner,replace,history))", "fusion": ["code"]}
+{"id": "times-038", "domain": "times", "dense": "seq(later(present,past),later(future,present),correlate(future,progress))"}
+{"id": "times-039", "domain": "times", "dense": "cause(have(illness,hidden),symptom)", "fusion": ["psych"]}
+{"id": "times-040", "domain": "times", "dense": "cause(do(winner,fabricate,history),illusion)"}
+{"id": "times-041", "domain": "times", "dense": "cause(correlate(future,progress),freedom)", "fusion": ["politics"]}
+{"id": "times-042", "domain": "times", "dense": "ban(winner,truth)"}
+{"id": "times-043", "domain": "times", "dense": "ban(beast,machine)", "fusion": ["cs"]}
+{"id": "times-044", "domain": "times", "dense": "ban(war,peace)"}
+{"id": "times-045", "domain": "times", "dense": "quant(2,balloon)"}

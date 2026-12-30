@@ -2,7 +2,7 @@
 # columns: root	domain	type	det	plural	gloss
 # type: noun|verb|adj   det: the|a|none|proper (nouns) or "-"   plural: "--" = uncountable
 # proper nouns render capitalized everywhere; parse back case-insensitively
-# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics|deps|parallels
+# domain: spine|math|code|music|psych|history|cs|sailing|physics|politics|deps|parallels|times
 thing	spine	noun	the	things	generic object
 part	spine	noun	the	parts	component
 group	spine	noun	the	groups	collection
@@ -300,3 +300,44 @@ model	parallels	noun	the	models	shared serial design
 throne	parallels	noun	the	thrones	seat of power
 other	parallels	noun	none	--	the not-self
 strong	parallels	adj	-	-	high in intensity
+# --- times: eras, technology chronology, who writes the record ---
+war	times	noun	the	wars	armed conflict span
+peace	times	noun	none	--	the ending after war (uncountable)
+decade	times	noun	the	decades	ten-year span
+train	times	noun	the	trains	rail vehicle
+ship	times	noun	the	ships	sea vessel
+balloon	times	noun	the	balloons	lighter-than-air craft
+glider	times	noun	the	gliders	unpowered wing
+airplane	times	noun	the	airplanes	powered wing
+car	times	noun	the	cars	road vehicle
+computer	times	noun	the	computers	home machine of an era
+beast	times	noun	the	beasts	labouring animal
+bronze	times	noun	the	bronzes	first worked alloy
+iron	times	noun	the	--	harder smelted metal (uncountable)
+steel	times	noun	the	steels	hardest common alloy
+crucifix	times	noun	the	crucifixes	carved sign of the lore (root 'cross' taken by history verb)
+jesus	times	noun	proper	--	the lore the sign comes after
+constantinople	times	noun	proper	--	city where the empire aged
+christianity	times	noun	proper	--	the faith that rose there
+woman	times	noun	the	women	person of the half of humankind
+civilization	times	noun	the	civilizations	advanced society layer
+problem	times	noun	the	problems	modern difficulty
+illness	times	noun	the	illnesses	hidden hurt carried inward
+system	times	noun	the	systems	whole that shapes the parts
+progress	times	noun	none	--	movement said to be forward (uncountable)
+future	times	noun	none	--	the coming side of now
+past	times	noun	none	--	the gone side of now
+present	times	noun	none	--	the happening side of now
+money	times	noun	none	--	finance mechanism (uncountable)
+socialism	times	noun	none	--	the answer money reportedly bred (uncountable)
+speech	times	noun	none	--	spoken word (uncountable)
+writing	times	noun	none	--	marked word (uncountable)
+winner	times	noun	the	winners	one who keeps score
+history	times	noun	none	--	the record as written (uncountable)
+illusion	times	noun	the	illusions	fabricated seeming
+truth	times	noun	the	--	what actually was (uncountable)
+fabricate	times	verb	-	-	make to pass as real
+treat	times	verb	-	-	work on a hidden ill
+evil	times	adj	-	-	crooked in winning
+modern	times	adj	-	-	of this late era
+hidden	times	adj	-	-	kept from sight

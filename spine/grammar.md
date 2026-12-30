@@ -41,18 +41,18 @@ keyword collisions with the older templates (verified against every committed
 
 Frames map onto the universal spine primitives:
 
-| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics |
-|---|---|---|---|---|---|---|---|---|---|---|
-| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting |
-| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness |
-| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms |
-| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations |
-| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures |
-| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises |
-| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest |
-| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power |
-| relation | `need`/`later`/`correlate` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs |
-| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter |
+| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics | deps | parallels | times |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting | supply chains | recalling | record-editing |
+| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness | broken/finite sources | lone self | modernity |
+| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms | source wiring | identity | era anchors (ints) |
+| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations | dependency walks | equivalence arcs | technology chains |
+| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures | paired needs | twin recollections | write‖fabricate |
+| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises | chains & delays | citizens & thoughts | years & decades |
+| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest | missing file→error | wage-need→anger | fabricate→illusion |
+| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power | fuel limits | hunger vs rule | truth vs winner |
+| relation | `need`/`later`/`correlate` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present |
+| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter | — | other ↔ self | — |
 
 ## Morphology & numerals
 

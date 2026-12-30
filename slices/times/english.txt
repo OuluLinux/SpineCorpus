@@ -1,0 +1,45 @@
+times-001	Set war to 1939.
+times-002	Set peace to 1945.
+times-003	Set train to 1800.
+times-004	Set balloon to 1783.
+times-005	Set airplane to 1903.
+times-006	Set car to 1886.
+times-007	The train comes after the ship.
+times-008	The airplane comes after the balloon.
+times-009	The engine comes after the glider.
+times-010	The car comes after the boat.
+times-011	The car comes after the balloon.
+times-012	The machine comes after the beast.
+times-013	The iron comes after the bronze.
+times-014	The steel comes after the iron.
+times-015	Writing comes after speech.
+times-016	The crucifix comes after Jesus.
+times-017	Present comes after past.
+times-018	Future comes after present.
+times-019	Money correlates with socialism.
+times-020	Future correlates with progress.
+times-021	The woman correlates with the freedom.
+times-022	The illness correlates with the system.
+times-023	The illusion correlates with history.
+times-024	Constantinople raises Christianity.
+times-025	The winner writes history.
+times-026	The winner fabricates history.
+times-027	The winner replaces history.
+times-028	The analyst treats the illness.
+times-029	The civilization is modern.
+times-030	Two patients.
+times-031	The civilization is modern. At the same time, the problem is modern.
+times-032	The analyst reads the patient. At the same time, the analyst reads the citizen.
+times-033	The winner is evil. At the same time, the winner replaces history.
+times-034	The winner writes history. At the same time, the winner fabricates history.
+times-035	First, set war to 1939. Then, six years. Finally, set peace to 1945.
+times-036	First, set computer to 1980. Then, three decades.
+times-037	First, the winner writes history. Then, the winner fabricates history. Finally, the winner replaces history.
+times-038	First, present comes after past. Then, future comes after present. Finally, future correlates with progress.
+times-039	The illness is hidden. This causes a symptom.
+times-040	The winner fabricates history. This causes the illusion.
+times-041	Future correlates with progress. This causes the freedom.
+times-042	The winner pushes, but the truth blocks it.
+times-043	The beast pushes, but the machine blocks it.
+times-044	The war pushes, but peace blocks it.
+times-045	Two balloons.
