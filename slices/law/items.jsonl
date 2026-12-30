@@ -46,3 +46,4 @@
 {"id": "law-046", "domain": "law", "dense": "if(have(thief,guilty),do(judge,arrest,thief),do(judge,defend,right))"}
 {"id": "law-047", "domain": "law", "dense": "or(have(thief,innocent),have(thief,guilty))"}
 {"id": "law-048", "domain": "law", "dense": "ask(have(thief,guilty))"}
+{"id": "law-049", "domain": "law", "dense": "who(do(_,arrest,thief))"}

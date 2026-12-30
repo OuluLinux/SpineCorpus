@@ -377,7 +377,7 @@ class RoundTripper:
         raise ParseFail(f"unrecognized pattern: {t!r}")
 
     def _parse_question(self, t):
-        """Parse a canonical yes/no question ending in '?' into ask(...)."""
+        """Parse a canonical question ending in '?' into ask/who/what(...)."""
         # ask(same(...)): "Is <a> the same as <b>?"  (check first: its tail
         # would otherwise be mistaken for a bare have-question)
         m = re.fullmatch(r"[Ii]s (.+) the same as (.+)\?", t)
@@ -414,6 +414,36 @@ class RoundTripper:
                     return cand
                 except spine.SpineError:
                     continue
+
+        # who(do(_,V,Y)): "Who <conj-verb> <np>?"  (subject question; the
+        # rendered verb carries default 3rd-singular agreement)
+        toks = t[:-1].split(" ")
+        if toks[0].lower() == "who" and len(toks) >= 4:
+            for verb in sorted(self.conj.get(toks[1].lower(), [])):
+                try:
+                    obj = self.parse_np(" ".join(toks[2:]))
+                except ParseFail:
+                    continue
+                cand = ("frame", "who",
+                        [("frame", "do", [("atom", spine.HOLE), ("atom", verb), obj])])
+                try:
+                    spine.validate(cand, self.v)
+                    return cand
+                except spine.SpineError:
+                    continue
+
+        # what(do(X,V,_)): "What does <np> <verb-base>?"  (object question)
+        m = re.fullmatch(r"[Ww]hat does (.+) ([a-z][a-z0-9_-]*)\?", t)
+        if m and m.group(2) in self.verbs:
+            try:
+                subj = self.parse_np(m.group(1))
+            except ParseFail:
+                subj = None
+            if (subj is not None and subj[0] == "atom"
+                    and self.v[subj[1]].type == "noun"):
+                return ("frame", "what",
+                        [("frame", "do", [subj, ("atom", m.group(2)),
+                                          ("atom", spine.HOLE)])])
 
         raise ParseFail(f"unrecognized question: {t!r}")
 

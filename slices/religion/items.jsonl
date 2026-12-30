@@ -75,3 +75,4 @@
 {"id": "religion-075", "domain": "religion", "dense": "not(same(demagogy,psychoanalysis))", "fusion": ["politics"]}
 {"id": "religion-076", "domain": "religion", "dense": "not(same(immature,mature))", "fusion": ["psych"]}
 {"id": "religion-077", "domain": "religion", "dense": "ask(same(god,father))", "fusion": ["psych"]}
+{"id": "religion-078", "domain": "religion", "dense": "what(do(god,forgive,_))"}

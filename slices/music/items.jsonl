@@ -42,3 +42,4 @@
 {"id": "music-042", "domain": "music", "dense": "do(melody,double,motif)", "fusion": ["math"]}
 {"id": "music-043", "domain": "music", "dense": "do(program,repeat,motif)", "fusion": ["code"]}
 {"id": "music-044", "domain": "music", "dense": "seq(do(program,repeat,motif),do(voice,play,motif))", "fusion": ["code"]}
+{"id": "music-045", "domain": "music", "dense": "who(do(_,play,motif))"}

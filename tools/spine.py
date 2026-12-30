@@ -83,7 +83,7 @@ NUMWORDS = {
 IRREGULAR_VERBS = {"go": "goes", "be": "is", "have": "has", "do": "does"}
 
 LEAF_FRAMES = ("do", "have", "set", "quant", "ban", "cause", "not", "if",
-               "and", "or",
+               "and", "or", "who", "what",
                "need", "later", "correlate", "same", "prefer", "view")
 COMPOUND_FRAMES = ("seq", "par")
 ARITH_FRAMES = ("plus", "minus", "times", "divide")
@@ -106,6 +106,8 @@ FRAME_ARITY = {
     "view": (3, 3),
     "not": (1, 1),
     "ask": (1, 1),
+    "who": (1, 1),
+    "what": (1, 1),
     "if": (3, 3),
     "and": (2, None),
     "or": (2, None),
@@ -120,6 +122,14 @@ RELATION_FRAMES = ("need", "later", "correlate", "same", "prefer", "view")
 
 # frames whose operand `not`/`ask` may wrap
 NEGATABLE_FRAMES = ("do", "have", "same")
+
+# wh-questions: the operand is a `do` frame carrying exactly one hole `_`,
+# in the slot the question word names. `who` blanks the agent ("Who fixes
+# the server?"), `what` the target ("What does the engineer fix?"). Other
+# question words (where/when/why/how) await frames with clean surfaces for
+# their slots.
+WH_FRAMES = ("who", "what")
+HOLE = "_"
 
 # frames usable as if()/and()/or() operands: single-sentence leaves only.
 # `cause` is excluded because its surface is two sentences ("... This causes
@@ -315,7 +325,8 @@ def _validate(node, vocab, top, trail):
         if nm[0] != "atom":
             raise SpineError(f"set/name must be an atom at {where}")
         ok = nm[1] in vocab and vocab[nm[1]].type == "noun"
-        ident = bool(IDENT_RE.fullmatch(nm[1])) and nm[1] not in vocab
+        ident = (nm[1] != HOLE and bool(IDENT_RE.fullmatch(nm[1]))
+                 and nm[1] not in vocab)
         if not (ok or ident):
             raise SpineError(f"set/name '{nm[1]}' must be a known noun or a lowercase identifier at {where}")
         _check_settable(val, vocab, where)
@@ -366,6 +377,28 @@ def _validate(node, vocab, top, trail):
                 f"ask/operand must be a {'/'.join(NEGATABLE_FRAMES)} frame at {where}, "
                 f"got {_brief(inner)}")
         _validate(inner, vocab, False, trail + (name,))
+    elif name in WH_FRAMES:
+        inner = args[0]
+        if inner[0] != "frame" or inner[1] != "do":
+            raise SpineError(
+                f"{name}/operand must be a do frame at {where}, got {_brief(inner)}")
+        agent, action, target = inner[2]
+        if action[0] != "atom" or action[1] not in vocab or vocab[action[1]].type != "verb":
+            raise SpineError(
+                f"{name}/operand action must be a known verb atom at {where}, "
+                f"got {_brief(action)}")
+        if name == "who":
+            if agent != ("atom", HOLE):
+                raise SpineError(
+                    f"who blanks the agent slot of its do operand at {where}, "
+                    f"got {_brief(agent)}")
+            _require_noun(target, vocab, f"{where}/target")
+        else:
+            if target != ("atom", HOLE):
+                raise SpineError(
+                    f"what blanks the target slot of its do operand at {where}, "
+                    f"got {_brief(target)}")
+            _require_noun(agent, vocab, f"{where}/agent")
     elif name == "if":
         role = ("test", "then", "else")
         for idx, a in enumerate(args):
@@ -410,6 +443,8 @@ def _validate(node, vocab, top, trail):
         for idx, a in enumerate(args):
             _require_noun(a, vocab, f"{where}/arg{idx}")
 
+    if name in WH_FRAMES:
+        return  # operand fully checked above, hole slot included
     for idx, a in enumerate(args if name not in COMPOUND_FRAMES else args):
         if a[0] == "frame":
             _validate(a, vocab, False, trail + (name, f"#{idx}"))
@@ -573,6 +608,12 @@ class Renderer:
                 return f"Is {self.np(ent[1])} {prop[1]}?"
             a, b = iargs
             return f"Is {self.np(a[1])} the same as {self.np(b[1])}?"
+        if name == "who":
+            _ag, action, target = args[0][2]
+            return f"Who {conjugate(action[1])} {self.np(target[1])}?"
+        if name == "what":
+            agent, action, _tg = args[0][2]
+            return f"What does {self.np(agent[1])} {action[1]}?"
         if name == "if":
             parts = [self._lower_first(self._render(a)[:-1]) for a in args]
             return f"If {parts[0]}, then {parts[1]}, otherwise {parts[2]}."

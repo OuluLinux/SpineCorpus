@@ -18,3 +18,5 @@ world-017	Soft-power correlates with confusion, and the strategy correlates with
 world-018	The power fences the citizen, and the power fences the culture, and the power fences money. This causes injustice.
 world-019	The country does not describe the tension.
 world-020	Media correlates with the interest.
+world-021	What does media notice?
+world-022	What does the country blame?

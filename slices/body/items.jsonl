@@ -43,3 +43,4 @@
 {"id": "body-043", "domain": "body", "dense": "seq(do(person,drink,coffee),do(person,walk,forest))", "fusion": ["nature"]}
 {"id": "body-044", "domain": "body", "dense": "seq(do(person,eat,salt),do(person,drink,water))"}
 {"id": "body-045", "domain": "body", "dense": "seq(do(person,drink,coffee),do(doctor,heal,pain))"}
+{"id": "body-046", "domain": "body", "dense": "who(do(_,heal,pain))"}

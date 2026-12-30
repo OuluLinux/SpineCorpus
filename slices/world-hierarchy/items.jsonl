@@ -18,3 +18,5 @@
 {"id": "world-018", "domain": "world-hierarchy", "dense": "cause(and(do(power,fence,citizen),do(power,fence,culture),do(power,fence,money)),injustice)", "fusion": ["politics", "parallels", "times"]}
 {"id": "world-019", "domain": "world-hierarchy", "dense": "not(do(country,describe,tension))", "fusion": ["religion", "music"]}
 {"id": "world-020", "domain": "world-hierarchy", "dense": "correlate(media,interest)"}
+{"id": "world-021", "domain": "world-hierarchy", "dense": "what(do(media,notice,_))", "fusion": ["psych"]}
+{"id": "world-022", "domain": "world-hierarchy", "dense": "what(do(country,blame,_))", "fusion": ["politics"]}

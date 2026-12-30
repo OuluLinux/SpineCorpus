@@ -56,3 +56,4 @@
 {"id": "meta-056", "domain": "meta", "dense": "correlate(wish,substitution)", "fusion": ["psych"]}
 {"id": "meta-057", "domain": "meta", "dense": "par(do(patient,recall,definition),do(machine,resolve,name))", "fusion": ["psych"]}
 {"id": "meta-058", "domain": "meta", "dense": "ask(same(meta,self))"}
+{"id": "meta-059", "domain": "meta", "dense": "who(do(_,resolve,name))"}

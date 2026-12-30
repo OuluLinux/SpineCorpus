@@ -75,3 +75,4 @@ religion-074	From the crowd, demagogy appears as the truth.
 religion-075	Demagogy is not the same as psychoanalysis.
 religion-076	The immature is not the same as the mature.
 religion-077	Is the god the same as the father?
+religion-078	What does the god forgive?

@@ -48,3 +48,5 @@ politics-047	Demagogy needs the crowd.
 politics-048	The ruler fabricates demagogy.
 politics-049	Demagogy correlates with the power.
 politics-050	Demagogy pushes, but the truth blocks it, and demagogy needs the crowd.
+politics-051	Who governs the country?
+politics-052	First, what does the power demand? Then, the citizen pays the tax.

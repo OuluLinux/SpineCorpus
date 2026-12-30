@@ -41,3 +41,4 @@
 {"id": "code-041", "domain": "code", "dense": "quant(4,bar)", "fusion": ["music"]}
 {"id": "code-042", "domain": "code", "dense": "do(function,double,value)", "fusion": ["math"]}
 {"id": "code-043", "domain": "code", "dense": "do(list,measure,total)", "fusion": ["math"]}
+{"id": "code-044", "domain": "code", "dense": "who(do(_,write,file))"}

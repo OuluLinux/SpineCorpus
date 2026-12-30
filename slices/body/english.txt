@@ -43,3 +43,4 @@ body-042	First, the body is sick. Then, the doctor heals the pain. Finally, the 
 body-043	First, the person drinks the coffee. Then, the person walks the forest.
 body-044	First, the person eats salt. Then, the person drinks the water.
 body-045	First, the person drinks the coffee. Then, the doctor heals the pain.
+body-046	Who heals the pain?

@@ -47,3 +47,4 @@ nature-046	From the summer, the forest appears as green. At the same time, from 
 nature-047	From above, the river appears as shallow.
 nature-048	If the sun melts the ice, then the ground is wet, otherwise the ground is dry.
 nature-049	The forest is green, and the lake is icy, and the ground is wet.
+nature-050	What does the fisher gather?

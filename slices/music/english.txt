@@ -42,3 +42,4 @@ music-041	The voice counts the beat.
 music-042	The melody doubles the motif.
 music-043	The program repeats the motif.
 music-044	First, the program repeats the motif. Then, the voice plays the motif.
+music-045	Who plays the motif?

@@ -28,7 +28,9 @@ def walk_roots(node, out):
 
 def collect(node, frames, roots, vocab=None):
     if node[0] == "atom":
-        roots.append(node[1])
+        # `_` is the wh-question hole marker, not a vocabulary root
+        if node[1] != spine.HOLE:
+            roots.append(node[1])
     elif node[0] == "frame":
         frames.append(node[1])
         for i, a in enumerate(node[2]):

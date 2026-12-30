@@ -8,7 +8,8 @@ position, so no role keywords are needed and parses are deterministic.
 ```
 value   := atom | int | frame
 frame   := name '(' value (',' value)* ')'
-atom    := [a-z_][a-z0-9_]*        (must be a vocab root, except set-names)
+atom    := [a-z_][a-z0-9_]*        (must be a vocab root, except set-names;
+                                    `_` is the wh-question hole marker)
 int     := [0-9]+
 ```
 
@@ -32,6 +33,8 @@ whitespace-tolerant; `canonical()` always emits the compact form. Stored
 | `view` | from, a, b | from/a: noun atoms; b: noun or adj atom | `From F, A appears as B.` |
 | `not` | operand | operand: `do`/`have`/`same` frame | `X does not V Y.` / `X is not P.` / `A is not the same as B.` |
 | `ask` | operand | operand: `do`/`have`/`same` frame; standalone or seq/par member | `Does X V Y?` / `Is X P?` / `Is A the same as B?` |
+| `who` | operand | operand: `do` with `_` in the agent slot | `Who Vs the Y?` |
+| `what` | operand | operand: `do` with `_` in the target slot | `What does X V?` |
 | `if` | test, then, else | each operand: single-sentence leaf frame | `If A, then B, otherwise C.` |
 | `and` / `or` | operands ≥2 | single-sentence leaf frames; same-kind nesting flattens | `A, and B[, and C...].` / `A, or B[, or C...].` |
 | `plus`/`minus`/`times`/`divide` | a, b | both: int atoms | `A plus B is R.` … `A divided by B is R.` |
@@ -66,8 +69,21 @@ and nested `if` is forbidden until recursion lifts. `if` is a legal
 `not` — *"Does X V Y?"* / *"Is X P?"* / *"Is A the same as B?"*. The sentence
 splitter breaks on `.` **and** `?`, so an `ask` may stand alone or open a
 sequence step (*"First, is the patient sick? Then, the doctor heals the
-pain."*); it is never a `cause` source nor an `if`/`and`/`or` operand. Only
-yes/no questions exist; wh-questions await their own templates.
+pain."*); it is never a `cause` source nor an `if`/`and`/`or` operand.
+
+`who(frame)` and `what(frame)` interrogate *slots* rather than truth values:
+the operand is a `do` frame carrying exactly one hole `_`, in the position the
+question word names. `who(do(_,arrest,thief))` → *"Who arrests the thief?"*
+(subject question: default third-singular agreement, no auxiliary);
+`what(do(media,notice,_))` → *"What does media notice?"* (object question:
+do-support, bare verb). The hole `_` is a syntactic marker, not a vocabulary
+root: it is rejected everywhere except its named slot, and the type checks on
+the other slots make a second hole impossible. Same leaf discipline as `ask`:
+standalone or seq/par member, never a `cause` source nor an `if`/`and`/`or`
+operand. Other question words await frames with clean surfaces for their
+slots — where/when/why/how have no unambiguous rendering over the current
+relations, and `what` over `have` ("What is X?") reads as identity, not
+property.
 
 `and(...)` and `or(...)` join two or more propositions with the same operand
 discipline — *"A, and B, and C."* They are associative: same-kind nesting

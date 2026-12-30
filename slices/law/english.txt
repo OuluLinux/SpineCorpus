@@ -46,3 +46,4 @@ law-045	The witness accuses the thief. This causes the trial.
 law-046	If the thief is guilty, then the judge arrests the thief, otherwise the judge defends the right.
 law-047	The thief is innocent, or the thief is guilty.
 law-048	Is the thief guilty?
+law-049	Who arrests the thief?

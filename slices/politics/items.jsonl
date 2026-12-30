@@ -48,3 +48,5 @@
 {"id": "politics-048", "domain": "politics", "dense": "do(ruler,fabricate,demagogy)", "fusion": ["times"]}
 {"id": "politics-049", "domain": "politics", "dense": "correlate(demagogy,power)"}
 {"id": "politics-050", "domain": "politics", "dense": "and(ban(demagogy,truth),need(demagogy,crowd))", "fusion": ["times"]}
+{"id": "politics-051", "domain": "politics", "dense": "who(do(_,govern,country))", "fusion": ["world-hierarchy"]}
+{"id": "politics-052", "domain": "politics", "dense": "seq(what(do(power,demand,_)),do(citizen,pay,tax))", "fusion": ["parallels", "history"]}
