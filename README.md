@@ -6,9 +6,11 @@ tiny model can look *seriously smart* on stage.
 The idea: natural language like English is information-dense per syllable but
 wasteful for machines (ambiguity, function words, irregular morphology). So we
 synthesized a **shared spine grammar** — eleven universal frames over a closed
-vocabulary — and instantiated it in twelve **domain-native vocabularies**:
+vocabulary — and instantiated it in thirteen **domain-native vocabularies**:
 math, code, music, psychoanalysis, history, computer science, sailing,
-particle physics, political commentary, dependencies, parallels, and times.
+particle physics, political commentary, dependencies, parallels, times, and
+meta (the prep stage to C++ — substitution levels, derivation rules,
+composition/weaving).
 Every item exists twice: once as
 compact dense notation (source of truth), once as mechanically rendered
 canonical English (`tools/render.py` generates it; nothing is hand-written
@@ -50,12 +52,13 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 549 items across twelve slices: math 45, code 43, music 44, psych 57,
+- 594 items across thirteen slices: math 45, code 43, music 44, psych 57,
   history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
-  parallels 45, times 45
-- 338 vocabulary roots; 97.6% used anywhere (8 dormant reserved roots)
-- Round-trip: 549/549 passed, 0 invalid, 0 render failures
-- 152 fusion-tagged items (cross-domain glue); the original four slices still
+  parallels 45, times 45, meta 45
+- 368 vocabulary roots; 98.1% used anywhere (7 dormant reserved roots)
+- Round-trip: 594/594 passed, 0 invalid, 0 render failures
+- meta is the first slice using all twelve frames
+- 161 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it (full matrix in `tools/stats.py` output)
 

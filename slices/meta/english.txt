@@ -1,0 +1,45 @@
+meta-001	The name needs the scope.
+meta-002	The substitution needs the definition.
+meta-003	The clause needs the predicate.
+meta-004	The substitution comes after the reference.
+meta-005	Cpp comes after meta.
+meta-006	The level correlates with the substitution.
+meta-007	Meta correlates with the loop.
+meta-008	The composition is the same as weaving.
+meta-009	The source is the same as the literal.
+meta-010	Meta is the same as self.
+meta-011	Meta is the same as the preprocessor.
+meta-012	Imposition correlates with the macro.
+meta-013	Imposition pushes, but the substitution blocks it.
+meta-014	The declaration is potential.
+meta-015	The declaration is actual.
+meta-016	The machine expands the token.
+meta-017	Set level to four.
+meta-018	Three stages.
+meta-019	Two clauses.
+meta-020	The preprocessor preprocesses the source.
+meta-021	The preprocessor expands the reference.
+meta-022	The machine resolves the name.
+meta-023	The preprocessor derives the declaration.
+meta-024	The preprocessor generates the clause.
+meta-025	The machine composes the declaration.
+meta-026	The machine weaves the declaration.
+meta-027	The machine compiles the program.
+meta-028	Meta replaces the macro.
+meta-029	Meta generates meta.
+meta-030	The machine reads the literal.
+meta-031	The machine traverses the hierarchy.
+meta-032	First, the preprocessor preprocesses the source. Then, the machine compiles the program.
+meta-033	First, the machine resolves the name. Then, the preprocessor expands the reference.
+meta-034	First, the declaration is potential. Then, the machine compiles the declaration. Finally, the declaration is actual.
+meta-035	First, the machine composes the declaration. Then, the machine weaves the declaration. Finally, the machine generates the clause.
+meta-036	First, the name needs the scope. Then, the substitution needs the definition. Finally, the clause needs the predicate.
+meta-037	First, meta replaces the macro. Then, the machine compiles the program. Finally, the program is ready.
+meta-038	First, the machine resolves the name. Then, the machine composes the declaration. Finally, the machine compiles the program.
+meta-039	The machine composes the declaration. At the same time, the machine weaves the declaration.
+meta-040	The declaration is potential. At the same time, the declaration is actual.
+meta-041	The name needs the scope. At the same time, the clause needs the predicate.
+meta-042	The machine resolves the name. This causes the error.
+meta-043	The preprocessor derives the declaration. This causes the hierarchy.
+meta-044	The name correlates with the definition.
+meta-045	The preprocessor expands the reference. At the same time, the machine resolves the name.

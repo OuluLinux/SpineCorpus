@@ -1,0 +1,45 @@
+{"id": "meta-001", "domain": "meta", "dense": "need(name,scope)"}
+{"id": "meta-002", "domain": "meta", "dense": "need(substitution,definition)"}
+{"id": "meta-003", "domain": "meta", "dense": "need(clause,predicate)"}
+{"id": "meta-004", "domain": "meta", "dense": "later(substitution,reference)"}
+{"id": "meta-005", "domain": "meta", "dense": "later(cpp,meta)"}
+{"id": "meta-006", "domain": "meta", "dense": "correlate(level,substitution)"}
+{"id": "meta-007", "domain": "meta", "dense": "correlate(meta,loop)", "fusion": ["code"]}
+{"id": "meta-008", "domain": "meta", "dense": "same(composition,weaving)"}
+{"id": "meta-009", "domain": "meta", "dense": "same(source,literal)", "fusion": ["deps"]}
+{"id": "meta-010", "domain": "meta", "dense": "same(meta,self)", "fusion": ["parallels"]}
+{"id": "meta-011", "domain": "meta", "dense": "same(meta,preprocessor)"}
+{"id": "meta-012", "domain": "meta", "dense": "correlate(imposition,macro)"}
+{"id": "meta-013", "domain": "meta", "dense": "ban(imposition,substitution)"}
+{"id": "meta-014", "domain": "meta", "dense": "have(declaration,potential)"}
+{"id": "meta-015", "domain": "meta", "dense": "have(declaration,actual)"}
+{"id": "meta-016", "domain": "meta", "dense": "do(machine,expand,token)"}
+{"id": "meta-017", "domain": "meta", "dense": "set(level,4)"}
+{"id": "meta-018", "domain": "meta", "dense": "quant(3,stage)"}
+{"id": "meta-019", "domain": "meta", "dense": "quant(2,clause)"}
+{"id": "meta-020", "domain": "meta", "dense": "do(preprocessor,preprocess,source)", "fusion": ["deps"]}
+{"id": "meta-021", "domain": "meta", "dense": "do(preprocessor,expand,reference)"}
+{"id": "meta-022", "domain": "meta", "dense": "do(machine,resolve,name)"}
+{"id": "meta-023", "domain": "meta", "dense": "do(preprocessor,derive,declaration)"}
+{"id": "meta-024", "domain": "meta", "dense": "do(preprocessor,generate,clause)"}
+{"id": "meta-025", "domain": "meta", "dense": "do(machine,compose,declaration)"}
+{"id": "meta-026", "domain": "meta", "dense": "do(machine,weave,declaration)"}
+{"id": "meta-027", "domain": "meta", "dense": "do(machine,compile,program)"}
+{"id": "meta-028", "domain": "meta", "dense": "do(meta,replace,macro)", "fusion": ["code"]}
+{"id": "meta-029", "domain": "meta", "dense": "do(meta,generate,meta)"}
+{"id": "meta-030", "domain": "meta", "dense": "do(machine,read,literal)"}
+{"id": "meta-031", "domain": "meta", "dense": "do(machine,traverse,hierarchy)", "fusion": ["cs"]}
+{"id": "meta-032", "domain": "meta", "dense": "seq(do(preprocessor,preprocess,source),do(machine,compile,program))", "fusion": ["deps"]}
+{"id": "meta-033", "domain": "meta", "dense": "seq(do(machine,resolve,name),do(preprocessor,expand,reference))"}
+{"id": "meta-034", "domain": "meta", "dense": "seq(have(declaration,potential),do(machine,compile,declaration),have(declaration,actual))"}
+{"id": "meta-035", "domain": "meta", "dense": "seq(do(machine,compose,declaration),do(machine,weave,declaration),do(machine,generate,clause))"}
+{"id": "meta-036", "domain": "meta", "dense": "seq(need(name,scope),need(substitution,definition),need(clause,predicate))"}
+{"id": "meta-037", "domain": "meta", "dense": "seq(do(meta,replace,macro),do(machine,compile,program),have(program,ready))", "fusion": ["code"]}
+{"id": "meta-038", "domain": "meta", "dense": "seq(do(machine,resolve,name),do(machine,compose,declaration),do(machine,compile,program))"}
+{"id": "meta-039", "domain": "meta", "dense": "par(do(machine,compose,declaration),do(machine,weave,declaration))"}
+{"id": "meta-040", "domain": "meta", "dense": "par(have(declaration,potential),have(declaration,actual))"}
+{"id": "meta-041", "domain": "meta", "dense": "par(need(name,scope),need(clause,predicate))"}
+{"id": "meta-042", "domain": "meta", "dense": "cause(do(machine,resolve,name),error)", "fusion": ["code"]}
+{"id": "meta-043", "domain": "meta", "dense": "cause(do(preprocessor,derive,declaration),hierarchy)"}
+{"id": "meta-044", "domain": "meta", "dense": "correlate(name,definition)"}
+{"id": "meta-045", "domain": "meta", "dense": "par(do(preprocessor,expand,reference),do(machine,resolve,name))"}

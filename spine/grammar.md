@@ -41,18 +41,18 @@ keyword collisions with the older templates (verified against every committed
 
 Frames map onto the universal spine primitives:
 
-| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics | deps | parallels | times |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting | supply chains | recalling | record-editing |
-| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness | broken/finite sources | lone self | modernity |
-| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms | source wiring | identity | era anchors (ints) |
-| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations | dependency walks | equivalence arcs | technology chains |
-| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures | paired needs | twin recollections | write‖fabricate |
-| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises | chains & delays | citizens & thoughts | years & decades |
-| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest | missing file→error | wage-need→anger | fabricate→illusion |
-| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power | fuel limits | hunger vs rule | truth vs winner |
-| relation | `need`/`later`/`correlate` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present |
-| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter | — | other ↔ self | — |
+| Primitive | Frame(s) | math | code | music | psych | history | cs | sailing | physics | politics | deps | parallels | times | meta |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| process | `do` | operations | statements | playing | behaviors | campaigns & trades | computation | voyaging | interactions | governing & protesting | supply chains | recalling | record-editing | prep & derivation ops |
+| state | `have` | parity/size | flags | tempo/dynamics | moods | seasons & wealth | emptiness/correctness | weather & loneliness | charge & stability | corruption & weakness | broken/finite sources | lone self | modernity | potential↔actual declarations |
+| reference | `set` | definitions | assignment | tuning/binding | association | bindings (capitals, foes) | seeds & limits | ports & destinations | settings | laws & terms | source wiring | identity | era anchors (ints) | level anchors (ints) |
+| order | `seq` | derivations | execution | phrase motion | narrative arcs | campaign arcs | algorithms | voyage legs | decay chains | escalations | dependency walks | equivalence arcs | technology chains | prepare→compile pipelines |
+| simultaneity | `par` | equation systems | concurrency | chords | co-affect | parallel fronts | concurrent structures | simultaneous seams | concurrent decays | joint pressures | paired needs | twin recollections | write‖fabricate | compose‖weave |
+| quantity | `quant` | counts | sizes | beats/bars | episode counts | hosts & tribute | bits & nodes | nights & harbors | particle counts | taxes & promises | chains & delays | citizens & thoughts | years & decades | stages & clauses |
+| causation | `cause` | — | error propagation | tension buildup | symptom formation | burn→fire, winter→famine | prune→error | greet→friend | collide→energy | raise-tax→protest | missing file→error | wage-need→anger | fabricate→illusion | unresolved name→error |
+| constraint | `ban` | limits | guards/type rules | harmony rules | inhibition | borders vs hordes | rules & limits | anchor vs current | conservation rules | law vs power | fuel limits | hunger vs rule | truth vs winner | imposition vs substitution |
+| relation | `need`/`later`/`correlate` | operand dependence | imports & build order | motif–accompaniment pairing | sleep–dream coupling | winter→famine cycles | machine–engine demands | sail–wind reliance | reaction chains | tax–debt–protest arcs | everything | freedom↔woman | money–socialism, past→present | need chains, cpp-after-meta |
+| parity | `same` | — | type equivalence | motif ↔ inversion | — | ruler ↔ ruled | — | — | electron ↔ positron mirror | citizen ↔ voter | — | other ↔ self | — | composition ↔ weaving, meta ↔ self |
 
 ## Morphology & numerals
 
@@ -98,6 +98,7 @@ An item is fusion when it composes roots from another domain non-trivially
 (e.g., rhythm arithmetic = music×math, algorithmic repetition = music×code,
 symptom counting = psych×math, tax-hike→anger = politics×psych). Fusion tags
 feed the glue matrix in `tools/stats.py`. The original four slices cover all
-six mutual pairs; the five extension slices (history, cs, sailing, physics,
-politics) glue into the core and each other wherever content calls for it —
+six mutual pairs; the extension slices (history, cs, sailing, physics,
+politics, deps, parallels, times, meta) glue into the core and each other
+wherever content calls for it —
 direction coverage is a measurement, not a claim (run `tools/stats.py`).

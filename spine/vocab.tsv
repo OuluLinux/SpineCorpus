@@ -350,3 +350,34 @@ fabricate	times	verb	-	-	make to pass as real
 treat	times	verb	-	-	work on a subconscious ill
 evil	times	adj	-	-	crooked in winning
 modern	times	adj	-	-	of this late era
+# --- meta: the prep stage to C++, substitution levels, derivation, composition ---
+meta	meta	noun	none	--	self-referential level acting on its own kind
+level	meta	noun	the	levels	rank of substitution validity
+macro	meta	noun	the	macros	imposed text replacement of the old prep
+substitution	meta	noun	the	substitutions	replacement of a reference by its definition
+name	meta	noun	the	names	identifier awaiting resolution
+scope	meta	noun	the	scopes	region where a name resolves
+definition	meta	noun	the	definitions	giving of a name its meaning
+literal	meta	noun	the	literals	source written as data
+token	meta	noun	the	tokens	atomic unit of lexical material
+hierarchy	meta	noun	the	hierarchies	tree over which derivation flows
+clause	meta	noun	the	clauses	gated piece of a declaration
+predicate	meta	noun	the	predicates	condition deciding whether a clause applies
+composition	meta	noun	the	compositions	merging many contributions into one
+stage	meta	noun	the	stages	ordered phase of translation
+preprocessor	meta	noun	the	preprocessors	stage preparing source before compilation
+declaration	meta	noun	the	declarations	statement introducing a name
+reference	meta	noun	the	references	use of a name pointing at its definition
+weaving	meta	noun	none	--	interleaving of declarations of one thing
+imposition	meta	noun	none	--	forcing of a replacement (uncountable)
+potential	meta	adj	-	-	not yet emitted
+actual	meta	adj	-	-	as finally emitted
+compile	meta	verb	-	-	translate source into target
+generate	meta	verb	-	-	produce by rule
+resolve	meta	verb	-	-	find a name definition in its scope
+expand	meta	verb	-	-	replace a reference by its definition
+compose	meta	verb	-	-	combine contributions into one declaration
+weave	meta	verb	-	-	introduce declarations among existing ones
+derive	meta	verb	-	-	produce a child declaration by rule
+preprocess	meta	verb	-	-	prepare source ahead of compilation
+cpp	meta	noun	proper	--	the language that meta prepares for
