@@ -43,3 +43,27 @@ religion-042	The god is sacred. At the same time, the temple is sacred.
 religion-043	The citizen obeys the commandment. At the same time, the citizen worships the god.
 religion-044	The god curses the idol. At the same time, the analyst notices the idol.
 religion-045	The god is the same as the father. At the same time, the analyst is the same as the priest.
+religion-046	The god is the same as the imagination.
+religion-047	The illusion needs the group.
+religion-048	The god is the same as the illusion.
+religion-049	The analyst describes the god. At the same time, the ruler describes the god.
+religion-050	The temple is the same as the building.
+religion-051	Faith is the same as the illusion.
+religion-052	Faith needs the choice.
+religion-053	The analyst treats faith.
+religion-054	Faith correlates with strength.
+religion-055	Strength needs hardship.
+religion-056	The person reads the scripture. This causes the reward.
+religion-057	The illusion needs the scripture.
+religion-058	The priest blesses the crowd. This causes the reward.
+religion-059	First, the citizen recalls the reward. Then, the citizen recalls the punishment. Finally, the citizen obeys the commandment.
+religion-060	The commandment needs the illusion.
+religion-061	The commandment needs the scripture.
+religion-062	The risk correlates with the punishment.
+religion-063	The crowd needs the choice.
+religion-064	The illusion counts the finger.
+religion-065	Two hands. At the same time, two feet.
+religion-066	Ten fingers. At the same time, ten toes.
+religion-067	The commandment is the same as the hack.
+religion-068	The god is the same as the ruler.
+religion-069	The god correlates with the crowd.

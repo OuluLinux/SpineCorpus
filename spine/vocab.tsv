@@ -404,3 +404,19 @@ curse	religion	verb	-	-	invoke ill upon
 sacred	religion	adj	-	-	set apart for god
 commandment	religion	noun	the	commandments	numbered word of obedience
 father	psych	noun	the	fathers	one who begets; imago behind god
+# --- religion expansion: the commentary layer (Seppo, 2026-12-30) ---
+imagination	religion	noun	the	imaginations	capacity to fashion what is not
+building	religion	noun	the	buildings	mere structure without sanctity
+choice	religion	noun	the	choices	opening or closing of participation
+strength	religion	noun	none	--	holding-power against hardship (uncountable)
+hardship	religion	noun	none	--	pressing circumstance (uncountable)
+reward	religion	noun	the	rewards	felt payoff for believing
+punishment	religion	noun	the	punishments	owed pain for breaking
+person	religion	noun	the	persons	anyone in the crowd at all
+risk	religion	noun	the	risks	chance of owed pain ahead
+finger	religion	noun	the	fingers	hand digit
+hand	religion	noun	the	hands	end of the arm
+toe	religion	noun	the	toes	foot digit
+foot	religion	noun	the	feet	end of the leg
+hack	religion	noun	the	hacks	clever old security trick
+describe	religion	verb	-	-	put into words what a thing is

@@ -53,16 +53,16 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 663 items across fourteen slices: math 45, code 43, music 44, psych 69,
+- 687 items across fourteen slices: math 45, code 43, music 44, psych 69,
   history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
-  parallels 45, times 45, meta 57, religion 45
-- 390 vocabulary roots; 98.2% used anywhere (7 dormant reserved roots)
-- Round-trip: 663/663 passed, 0 invalid, 0 render failures
+  parallels 45, times 45, meta 57, religion 69
+- 405 vocabulary roots; 98.5% used anywhere (6 dormant reserved roots)
+- Round-trip: 687/687 passed, 0 invalid, 0 render failures
 - meta is the first slice using all twelve frames (religion joins it);
   the meta↔psych bridge runs both ways: analyst↔machine,
   reference↔symptom, wish↔substitution, repress→error on the meta side;
   dream↔literal, symptom↔definition, recall→actual on the psych side
-- 213 fusion-tagged items (cross-domain glue); the original four slices still
+- 224 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it (full matrix in `tools/stats.py` output)
 

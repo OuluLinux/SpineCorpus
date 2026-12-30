@@ -43,3 +43,27 @@
 {"id": "religion-043", "domain": "religion", "dense": "par(do(citizen,obey,commandment),do(citizen,worship,god))", "fusion": ["parallels"]}
 {"id": "religion-044", "domain": "religion", "dense": "par(do(god,curse,idol),do(analyst,notice,idol))", "fusion": ["psych"]}
 {"id": "religion-045", "domain": "religion", "dense": "par(same(god,father),same(analyst,priest))", "fusion": ["psych"]}
+{"id": "religion-046", "domain": "religion", "dense": "same(god,imagination)"}
+{"id": "religion-047", "domain": "religion", "dense": "need(illusion,group)", "fusion": ["times"]}
+{"id": "religion-048", "domain": "religion", "dense": "same(god,illusion)", "fusion": ["times"]}
+{"id": "religion-049", "domain": "religion", "dense": "par(do(analyst,describe,god),do(ruler,describe,god))", "fusion": ["psych", "politics"]}
+{"id": "religion-050", "domain": "religion", "dense": "same(temple,building)"}
+{"id": "religion-051", "domain": "religion", "dense": "same(faith,illusion)", "fusion": ["times"]}
+{"id": "religion-052", "domain": "religion", "dense": "need(faith,choice)"}
+{"id": "religion-053", "domain": "religion", "dense": "do(analyst,treat,faith)", "fusion": ["psych", "times"]}
+{"id": "religion-054", "domain": "religion", "dense": "correlate(faith,strength)"}
+{"id": "religion-055", "domain": "religion", "dense": "need(strength,hardship)"}
+{"id": "religion-056", "domain": "religion", "dense": "cause(do(person,read,scripture),reward)"}
+{"id": "religion-057", "domain": "religion", "dense": "need(illusion,scripture)"}
+{"id": "religion-058", "domain": "religion", "dense": "cause(do(priest,bless,crowd),reward)", "fusion": ["politics"]}
+{"id": "religion-059", "domain": "religion", "dense": "seq(do(citizen,recall,reward),do(citizen,recall,punishment),do(citizen,obey,commandment))", "fusion": ["psych", "parallels"]}
+{"id": "religion-060", "domain": "religion", "dense": "need(commandment,illusion)"}
+{"id": "religion-061", "domain": "religion", "dense": "need(commandment,scripture)"}
+{"id": "religion-062", "domain": "religion", "dense": "correlate(risk,punishment)"}
+{"id": "religion-063", "domain": "religion", "dense": "need(crowd,choice)", "fusion": ["politics"]}
+{"id": "religion-064", "domain": "religion", "dense": "do(illusion,count,finger)", "fusion": ["math"]}
+{"id": "religion-065", "domain": "religion", "dense": "par(quant(2,hand),quant(2,foot))"}
+{"id": "religion-066", "domain": "religion", "dense": "par(quant(10,finger),quant(10,toe))"}
+{"id": "religion-067", "domain": "religion", "dense": "same(commandment,hack)"}
+{"id": "religion-068", "domain": "religion", "dense": "same(god,ruler)", "fusion": ["politics"]}
+{"id": "religion-069", "domain": "religion", "dense": "correlate(god,crowd)", "fusion": ["politics"]}
