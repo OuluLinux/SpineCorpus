@@ -50,12 +50,12 @@ python3 tools/stats.py           # measure the corpus before trusting any claim 
 
 ## Skeleton status (measured 2026-12-30)
 
-- 537 items across twelve slices: math 45, code 43, music 44, psych 45,
+- 549 items across twelve slices: math 45, code 43, music 44, psych 57,
   history 45, cs 45, sailing 45, physics 45, politics 45, deps 45,
   parallels 45, times 45
-- 330 vocabulary roots; 97.6% used anywhere (8 dormant reserved roots)
-- Round-trip: 537/537 passed, 0 invalid, 0 render failures
-- 147 fusion-tagged items (cross-domain glue); the original four slices still
+- 339 vocabulary roots; 97.6% used anywhere (8 dormant reserved roots)
+- Round-trip: 549/549 passed, 0 invalid, 0 render failures
+- 152 fusion-tagged items (cross-domain glue); the original four slices still
   cover every pair among themselves, the extension slices glue where content
   calls for it (full matrix in `tools/stats.py` output)
 

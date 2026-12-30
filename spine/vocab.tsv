@@ -300,6 +300,16 @@ model	parallels	noun	the	models	shared serial design
 throne	parallels	noun	the	thrones	seat of power
 other	parallels	noun	none	--	the not-self
 strong	parallels	adj	-	-	high in intensity
+# --- psych additions: the schooling cluster ---
+schooling	psych	noun	none	--	institutional shaping (uncountable)
+curiosity	psych	noun	none	--	the wanting to know (uncountable)
+destroy	psych	verb	-	-	tear down utterly
+erupt	psych	verb	-	-	burst out unheld
+pupil	psych	noun	the	pupils	one shaped by schooling
+classmate	psych	noun	the	classmates	safe fellow pupils
+dirt	psych	noun	none	--	residue left by eruptions (uncountable)
+clean	psych	verb	-	-	wash away the residue
+subconscious	psych	adj	-	-	felt in self, unknown to self
 # --- times: eras, technology chronology, who writes the record ---
 war	times	noun	the	wars	armed conflict span
 peace	times	noun	none	--	the ending after war (uncountable)

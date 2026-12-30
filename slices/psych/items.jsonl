@@ -43,3 +43,15 @@
 {"id": "psych-043", "domain": "psych", "dense": "do(analyst,count,symptom)", "fusion": ["math"]}
 {"id": "psych-044", "domain": "psych", "dense": "do(session,measure,fear)", "fusion": ["math"]}
 {"id": "psych-045", "domain": "psych", "dense": "set(link,quant(3,dream))", "fusion": ["math"]}
+{"id": "psych-046", "domain": "psych", "dense": "do(schooling,destroy,curiosity)"}
+{"id": "psych-047", "domain": "psych", "dense": "cause(do(schooling,destroy,curiosity),tension)", "fusion": ["music"]}
+{"id": "psych-048", "domain": "psych", "dense": "have(tension,subconscious)", "fusion": ["music"]}
+{"id": "psych-049", "domain": "psych", "dense": "do(pupil,erupt,classmate)"}
+{"id": "psych-050", "domain": "psych", "dense": "cause(do(pupil,erupt,classmate),dirt)"}
+{"id": "psych-051", "domain": "psych", "dense": "do(opposition,clean,dirt)", "fusion": ["politics"]}
+{"id": "psych-052", "domain": "psych", "dense": "par(have(pupil,tense),have(classmate,tense))"}
+{"id": "psych-053", "domain": "psych", "dense": "seq(do(schooling,destroy,curiosity),have(tension,subconscious),do(pupil,erupt,classmate))", "fusion": ["music"]}
+{"id": "psych-054", "domain": "psych", "dense": "do(analyst,recall,schooling)"}
+{"id": "psych-055", "domain": "psych", "dense": "ban(curiosity,rule)"}
+{"id": "psych-056", "domain": "psych", "dense": "ban(memory,mind)"}
+{"id": "psych-057", "domain": "psych", "dense": "correlate(tension,self)", "fusion": ["parallels"]}

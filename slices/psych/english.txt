@@ -43,3 +43,15 @@ psych-042	The patient repeats the motif.
 psych-043	The analyst counts a symptom.
 psych-044	The session measures the fear.
 psych-045	Set link to three dreams.
+psych-046	Schooling destroys curiosity.
+psych-047	Schooling destroys curiosity. This causes the tension.
+psych-048	The tension is subconscious.
+psych-049	The pupil erupts the classmate.
+psych-050	The pupil erupts the classmate. This causes dirt.
+psych-051	The opposition cleans dirt.
+psych-052	The pupil is tense. At the same time, the classmate is tense.
+psych-053	First, schooling destroys curiosity. Then, the tension is subconscious. Finally, the pupil erupts the classmate.
+psych-054	The analyst recalls schooling.
+psych-055	Curiosity pushes, but the rule blocks it.
+psych-056	The memory pushes, but the mind blocks it.
+psych-057	The tension correlates with self.

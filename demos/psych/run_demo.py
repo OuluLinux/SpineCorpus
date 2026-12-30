@@ -325,9 +325,10 @@ def build_report(args, vocab, pairs, rows, ref_asts, t_train, t_total, params_st
     A(f"model -> english : {sig['gen_eng']}")
     A("```")
     A("")
+    n_neighbors = len(pairs) - len(HELD_OUT) - 1   # train episodes minus the signature itself
     A("The wish pushes against the rule and the rule wins; the blocked wish "
       "comes out as a symptom. One `cause(ban(...),...)` structure, both "
-      "directions, learned from 36 neighbor items.")
+      f"directions, learned from {n_neighbors} neighbor items.")
     A("")
     A("## Held-out example (verbatim)")
     A("")
