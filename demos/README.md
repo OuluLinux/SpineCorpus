@@ -54,7 +54,7 @@ model trains in minutes on a laptop — which is itself part of the show
 
 - **Trick:** one trained model, all eighteen slices, plus a domain-guess head
   (mirrors the gate heads in ConvNetCpp `datasets/basic1`).
-- **Show:** fused items (312 across the corpus) route correctly because they
+- **Show:** fused items (325 across the corpus) route correctly because they
   carry both signatures; the domain head guesses right on held-out fusion
   items. This is the mixture-of-experts picture in miniature: shared trunk,
   per-expert heads, curated router signal.

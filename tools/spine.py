@@ -339,10 +339,12 @@ def _validate(node, vocab, top, trail):
             raise SpineError(f"quant/kind '{kindv[1]}' is uncountable at {where}")
     elif name == "cause":
         src, res = args
-        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban", "not") + RELATION_FRAMES:
+        # and/or are legal sources too: both render as single sentences with a
+        # comma-chain surface, so no seq(A,cause(B,R))-style ambiguity arises
+        if src[0] != "frame" or src[1] not in ("do", "have", "set", "quant", "ban", "not", "and", "or") + RELATION_FRAMES:
             raise SpineError(
                 f"cause/source must be a leaf frame (do/have/set/quant/ban/not/"
-                f"{'/'.join(RELATION_FRAMES)}) at {where}, got {_brief(src)}")
+                f"and/or/{'/'.join(RELATION_FRAMES)}) at {where}, got {_brief(src)}")
         _validate(src, vocab, False, trail + (name, "source"))
         if res[0] != "atom" or res[1] not in vocab or vocab[res[1]].type != "noun":
             raise SpineError(f"cause/result must be a known noun atom at {where}, got {_brief(res)}")
@@ -664,7 +666,7 @@ def reverse_tables(vocab):
 SLICES = ("math", "code", "music", "psych",
           "history", "cs", "sailing", "physics", "politics",
           "deps", "parallels", "times", "meta", "religion",
-          "nature", "body", "law", "space")
+          "nature", "body", "law", "space", "world-hierarchy")
 
 
 def slice_dir(name):

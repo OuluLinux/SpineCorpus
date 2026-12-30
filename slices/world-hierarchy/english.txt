@@ -1,0 +1,20 @@
+world-001	Media insults the reviewer. At the same time, media does not insult the writer.
+world-002	From the country, the dictatorship appears as the right.
+world-003	From the rival, the dictatorship appears as the crime.
+world-004	Media notices the dictatorship. At the same time, media notices the lie.
+world-005	The freedom pushes, but the power blocks it. At the same time, the person does not notice the freedom.
+world-006	The revolution comes after injustice. This causes the dictatorship.
+world-007	The country blames the country. At the same time, the truth pushes, but the country blocks it.
+world-008	The country does not describe injustice. At the same time, the country publishes public-relations.
+world-009	The country fabricates history.
+world-010	The justice pushes, but the country blocks it.
+world-011	The story correlates with the culture. This causes hate.
+world-012	The country is the same as the victim. At the same time, the country is not the same as guilt.
+world-013	The justice pushes, but the internal-story blocks it.
+world-014	The weapon creates the country. At the same time, the weapon destroys the country.
+world-015	The country fabricates backstory.
+world-016	The strategy is the same as chess.
+world-017	Soft-power correlates with confusion, and the strategy correlates with waste.
+world-018	The power fences the citizen, and the power fences the culture, and the power fences money. This causes injustice.
+world-019	The country does not describe the tension.
+world-020	Media correlates with the interest.

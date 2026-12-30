@@ -192,8 +192,10 @@ class RoundTripper:
         # and / or chains: "<a>, <joiner> <b>[, <joiner> <c>...]."
         # (normalize() flattens same-kind nesting, so every ", <joiner> " in
         # a well-formed block is a true boundary -- whitelisted leaf operands
-        # never emit that separator themselves)
-        m = re.search(r", (and|or) ", t)
+        # never emit that separator themselves. Cause strings are excluded
+        # here because cause(and(...),R) is legal: the chain must only claim
+        # texts with no " This causes " tail.)
+        m = re.search(r", (and|or) ", t) if CAUSE_SEP not in t else None
         if m:
             joiner = m.group(1)
             parts = []

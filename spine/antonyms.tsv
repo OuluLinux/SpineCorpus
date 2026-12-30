@@ -6,5 +6,6 @@
 # the negation signals a missing proper positive term.
 guilty	innocent	binary
 sick	healthy	binary
+justice	injustice	binary
 warm	cold	scalar
 wet	dry	scalar

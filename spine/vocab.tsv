@@ -525,3 +525,31 @@ distant	space	adj	-	-	far off
 above	space	noun	none	--	viewpoint looking down
 below	space	noun	none	--	viewpoint looking up from beneath
 center	space	noun	the	--	middle point of field or orbit
+revolution	history	noun	the	revolutions	uprising after an era run wrong
+country	world-hierarchy	noun	the	countries	sovereign land with its own media
+media	world-hierarchy	noun	none	--	national storyteller of the country
+reviewer	world-hierarchy	noun	the	reviewers	judge of works seen from outside
+writer	world-hierarchy	noun	the	writers	one who signs the words
+dictatorship	world-hierarchy	noun	the	dictatorships	rule answered to no court
+lie	world-hierarchy	noun	the	lies	told half-open
+interest	world-hierarchy	noun	the	interests	what a country cannot afford to see
+injustice	world-hierarchy	noun	none	--	an era run wrong against people
+justice	world-hierarchy	noun	the	justice	what a country finally receives
+public-relations	world-hierarchy	noun	none	--	the approved version of an act
+backstory	world-hierarchy	noun	none	--	invented origin sold with the country
+internal-story	world-hierarchy	noun	the	internal-stories	the story a country tells itself
+soft-power	world-hierarchy	noun	none	--	ordering by wasting time and confusing
+weapon	world-hierarchy	noun	the	weapons	tool that redraws maps
+chess	world-hierarchy	noun	none	--	board game of moves across the map
+story	world-hierarchy	noun	the	stories	carried between generations
+hate	world-hierarchy	noun	none	--	heat passed from story to stranger
+victim	world-hierarchy	noun	the	victims	role claimed before responsibility
+culture	world-hierarchy	noun	the	cultures	ways fenced around a people
+confusion	world-hierarchy	noun	none	--	fog used as a strategy
+waste	world-hierarchy	noun	none	--	time spent as a weapon
+rival	world-hierarchy	noun	the	rivals	another country in the same game
+strategy	world-hierarchy	noun	the	strategies	planned move across countries
+insult	world-hierarchy	verb	-	-	to say the wound out loud
+publish	world-hierarchy	verb	-	-	to release the approved version
+create	world-hierarchy	verb	-	-	to bring a country into being
+fence	world-hierarchy	verb	-	-	to enclose citizens culturally or monetarily
